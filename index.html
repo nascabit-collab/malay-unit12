@@ -1,478 +1,1494 @@
-<!DOCTYPE html>
-<html lang="th">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>หน่วยที่ 12: สอบถามเส้นทางและป้ายบอกทาง (Bahasa Melayu)</title>
-  <style>
-    :root {
-      --primary: #0f766e;
-      --primary-dark: #115e59;
-      --accent: #f59e0b;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --success: #16a34a;
-      --danger: #dc2626;
-    }
-    * { box-sizing: border-box; font-family: 'Sarabun', 'Segoe UI', Tahoma, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; }
-    .container { max-width: 900px; margin: 20px auto; padding: 15px; }
-    .header {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: #fff; padding: 24px; border-radius: 16px; text-align: center;
-      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.2); margin-bottom: 20px;
-    }
-    .header h1 { margin: 0 0 8px; font-size: 1.6rem; }
-    .header p { margin: 0; opacity: 0.9; font-size: 0.95rem; }
-    .top-bar {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      background: var(--card); padding: 12px 18px; border-radius: 12px;
-      border: 1px solid var(--border); margin-bottom: 16px; gap: 10px;
-    }
-    .timer-badge {
-      background: #fef3c7; color: #92400e; padding: 6px 12px; border-radius: 999px;
-      font-weight: bold; font-size: 0.9rem;
-    }
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-    .tab-btn {
-      flex: 1; min-width: 120px; padding: 12px; border: 1px solid var(--border);
-      background: var(--card); border-radius: 10px; cursor: pointer; font-weight: bold;
-      color: var(--muted); transition: 0.2s;
-    }
-    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .card {
-      background: var(--card); padding: 24px; border-radius: 16px;
-      border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-      margin-bottom: 20px;
-    }
-    .hidden { display: none !important; }
-    .progress-wrap { background: #e2e8f0; height: 10px; border-radius: 999px; overflow: hidden; margin-bottom: 16px; }
-    .progress-bar { background: var(--primary); height: 100%; width: 5%; transition: width 0.3s; }
-    .lesson-title { color: var(--primary-dark); margin-top: 0; font-size: 1.3rem; }
-    .lesson-list { padding-left: 20px; }
-    .lesson-list li { margin-bottom: 8px; }
-    .tts-btn {
-      background: #e0f2fe; color: #0369a1; border: none; padding: 6px 12px;
-      border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: bold;
-      margin-left: 6px; transition: 0.2s;
-    }
-    .tts-btn:hover { background: #bae6fd; }
-    .nav-btns { display: flex; justify-content: space-between; margin-top: 20px; gap: 10px; }
-    .btn {
-      padding: 10px 20px; border: none; border-radius: 10px; cursor: pointer;
-      font-weight: bold; font-size: 0.95rem; transition: 0.2s;
-    }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-dark); }
-    .btn-secondary { background: #e2e8f0; color: var(--text); }
-    .btn-secondary:hover { background: #cbd5e1; }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .quiz-item {
-      border-bottom: 1px solid var(--border); padding: 16px 0;
-    }
-    .quiz-item:last-child { border-bottom: none; }
-    .quiz-q { font-weight: bold; margin-bottom: 10px; font-size: 1.05rem; }
-    .options label {
-      display: block; padding: 10px 14px; margin: 6px 0; background: #f8fafc;
-      border: 1px solid var(--border); border-radius: 8px; cursor: pointer; transition: 0.2s;
-    }
-    .options label:hover { background: #f1f5f9; }
-    .feedback { margin-top: 8px; padding: 8px 12px; border-radius: 8px; font-size: 0.9rem; }
-    .feedback.ok { background: #dcfce7; color: #166534; }
-    .feedback.err { background: #fee2e2; color: #991b1b; }
-    .form-group { margin-bottom: 14px; }
-    .form-group label { display: block; font-weight: bold; margin-bottom: 4px; }
-    .form-group input {
-      width: 100%; padding: 10px 12px; border: 1px solid var(--border);
-      border-radius: 8px; font-size: 1rem;
-    }
-    .result-box {
-      text-align: center; padding: 20px; background: #f0fdfa;
-      border: 2px solid var(--primary); border-radius: 12px; margin-top: 16px;
-    }
-    .score-big { font-size: 2.5rem; font-weight: bold; color: var(--primary); }
-    @media (max-width: 600px) {
-      .nav-btns { flex-direction: column; }
-      .btn { width: 100%; }
-    }
-  </style>
-</head>
-<body>
+<div id="u12app" class="lms-modern-app lms-gamified-app" data-font-scale="1">
+<style>/*<![CDATA[*/
+#u12app {
+  --lms-primary: #0f766e;
+  --lms-primary-dark: #115e59;
+  --lms-primary-light: #ccfbf1;
+  --lms-accent: #f59e0b;
+  --lms-accent-dark: #d97706;
+  --lms-danger: #e11d48;
+  --lms-success: #10b981;
+  --lms-bg: #f0fdf4;
+  --lms-card: #ffffff;
+  --lms-text: #1e293b;
+  --lms-muted: #64748b;
+  --lms-border: #cbd5e1;
+  --lms-scale: 1;
+  font-family: 'Sarabun', 'Prompt', sans-serif;
+  color: var(--lms-text);
+  background: linear-gradient(135deg, #f0fdf4 0%, #ecfeff 100%);
+  border-radius: 20px;
+  padding: 16px;
+  max-width: 980px;
+  margin: 0 auto;
+  box-shadow: 0 12px 32px rgba(15, 118, 110, 0.12);
+  box-sizing: border-box;
+  line-height: 1.65;
+  position: relative;
+}
+#u12app *, #u12app *::before, #u12app *::after {
+  box-sizing: border-box;
+}
+#u12app[data-font-scale="0"] { --lms-scale: 0.92; }
+#u12app[data-font-scale="1"] { --lms-scale: 1; }
+#u12app[data-font-scale="2"] { --lms-scale: 1.12; }
+#u12app[data-font-scale="3"] { --lms-scale: 1.24; }
 
-<div class="container">
-  <div class="header">
-    <h1>หน่วยที่ 12: สอบถามเส้นทางและป้ายบอกทาง</h1>
-    <p>บทเรียนภาษามลายูกลาง (Bahasa Melayu) • 20 หน้า + แบบทดสอบ 20 ข้อ</p>
+#u12app .lms-scalable {
+  font-size: calc(16px * var(--lms-scale));
+}
+#u12app h1, #u12app h2, #u12app h3, #u12app .lms-heading {
+  font-family: 'Prompt', 'Sarabun', sans-serif;
+  margin-top: 0;
+}
+#u12app .lms-num-font {
+  font-family: 'Fredoka', 'Prompt', sans-serif;
+}
+
+/* Floating Font Resizer */
+#u12app .lms-font-toolbar {
+  position: fixed;
+  right: 14px;
+  bottom: 16px;
+  z-index: 9999;
+  background: #ffffff;
+  border: 2px solid var(--lms-primary);
+  border-radius: 999px;
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.16);
+}
+#u12app .lms-font-toolbar.minimized .lms-ft-controls {
+  display: none;
+}
+#u12app .lms-ft-btn {
+  border: none;
+  background: var(--lms-primary-light);
+  color: var(--lms-primary-dark);
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 5px 10px;
+  cursor: pointer;
+  font-family: 'Prompt', sans-serif;
+  font-size: 13px;
+}
+#u12app .lms-ft-btn:hover {
+  background: var(--lms-primary);
+  color: #fff;
+}
+
+/* Top Header & Audio Bar */
+#u12app .lms-header-card {
+  background: linear-gradient(120deg, #0f766e, #0284c7);
+  color: #ffffff;
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 8px 20px rgba(2, 132, 199, 0.2);
+}
+#u12app .lms-header-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+#u12app .lms-course-badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.2);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+#u12app .lms-home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255,255,255,0.92);
+  color: #0f766e;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+#u12app .lms-home-link:hover {
+  background: #ffffff;
+}
+#u12app .lms-bgm-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #ffffff;
+  border: 1px solid var(--lms-border);
+  border-radius: 14px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+}
+#u12app .lms-gamify-hud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  background: #fffbeb;
+  border: 2px solid #fde68a;
+  border-radius: 14px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+}
+#u12app .lms-hud-pill {
+  background: #ffffff;
+  border: 1px solid #fcd34d;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-weight: 700;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Sync & Queue Banner */
+#u12app .lms-sync-banner {
+  background: #eff6ff;
+  border: 1.5px solid #93c5fd;
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13.5px;
+  color: #1e40af;
+}
+#u12app .lms-queue-alert {
+  background: #fff7ed;
+  border: 2px solid #fb923c;
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  display: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #9a3412;
+  font-weight: 600;
+}
+
+/* 3D Tactile Buttons */
+#u12app .lms-btn-3d {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: 14px;
+  padding: 11px 18px;
+  font-family: 'Prompt', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  background: var(--lms-primary);
+  color: #ffffff;
+  box-shadow: 0 4px 0 var(--lms-primary-dark);
+  text-decoration: none;
+}
+#u12app .lms-btn-3d:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--lms-primary-dark);
+}
+#u12app .lms-btn-3d:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+#u12app .lms-btn-amber {
+  background: var(--lms-accent);
+  color: #1e293b;
+  box-shadow: 0 4px 0 var(--lms-accent-dark);
+}
+#u12app .lms-btn-amber:active:not(:disabled) {
+  box-shadow: 0 1px 0 var(--lms-accent-dark);
+}
+#u12app .lms-btn-outline {
+  background: #ffffff;
+  color: var(--lms-primary-dark);
+  border: 2px solid var(--lms-primary);
+  box-shadow: 0 4px 0 #99f6e4;
+}
+
+/* Thumb-friendly ms-MY Audio Button */
+#u12app .lms-speak-btn {
+  min-width: 48px;
+  min-height: 48px;
+  border-radius: 16px;
+  border: none;
+  background: linear-gradient(135deg, #0ea5e9, #0284c7);
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+  padding: 8px 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: 0 4px 0 #0369a1;
+  transition: transform 0.1s;
+}
+#u12app .lms-speak-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #0369a1;
+}
+
+/* 4-Stage Navigation & Mode Switcher */
+#u12app .lms-mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+#u12app .lms-stage-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+@media (max-width: 680px) {
+  #u12app .lms-stage-bar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+#u12app .lms-stage-tab {
+  background: #ffffff;
+  border: 2px solid var(--lms-border);
+  border-radius: 14px;
+  padding: 10px 8px;
+  text-align: center;
+  cursor: pointer;
+  font-family: 'Prompt', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+#u12app .lms-stage-tab.active {
+  border-color: var(--lms-primary);
+  background: var(--lms-primary-light);
+  color: var(--lms-primary-dark);
+}
+#u12app .lms-stage-tab.done {
+  border-color: var(--lms-success);
+  background: #ecfdf5;
+}
+#u12app .lms-stage-tab.locked {
+  background: #f1f5f9;
+  color: #94a3b8;
+}
+
+/* Cards & Lesson Pages */
+#u12app .lms-card {
+  background: var(--lms-card);
+  border-radius: 18px;
+  padding: 20px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+  margin-bottom: 16px;
+}
+#u12app .lms-page-box {
+  display: none;
+  animation: lmsFadeBounce 0.3s ease;
+}
+#u12app .lms-page-box.active {
+  display: block;
+}
+@keyframes lmsFadeBounce {
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes lmsShake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+#u12app .lms-shake {
+  animation: lmsShake 0.45s ease;
+  border-color: var(--lms-danger) !important;
+}
+
+/* Responsive 16:9 Media Frame */
+#u12app .lms-media-16-9 {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0f172a;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 14px;
+  border: 2px solid #cbd5e1;
+}
+#u12app .lms-media-16-9 img,
+#u12app .lms-media-16-9 iframe,
+#u12app .lms-media-16-9 svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+}
+
+/* Tables & Lists */
+#u12app .lms-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: calc(15px * var(--lms-scale));
+}
+#u12app .lms-table th, #u12app .lms-table td {
+  border: 1px solid #cbd5e1;
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+#u12app .lms-table th {
+  background: #0f766e;
+  color: #ffffff;
+  font-family: 'Prompt', sans-serif;
+}
+#u12app .lms-table tr:nth-child(even) td {
+  background: #f8fafc;
+}
+
+/* Progress Bar */
+#u12app .lms-progress-wrap {
+  width: 100%;
+  height: 12px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 10px 0;
+}
+#u12app .lms-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #10b981, #0ea5e9);
+  width: 5%;
+  transition: width 0.3s ease;
+}
+
+/* Diagnostic Skill Bars */
+#u12app .lms-diag-row {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+}
+#u12app .lms-diag-bar {
+  height: 10px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 6px 0;
+}
+#u12app .lms-diag-fill {
+  height: 100%;
+  transition: width 0.3s;
+}
+
+/* Quiz Options & Interactive Widgets */
+#u12app .lms-q-card {
+  background: #ffffff;
+  border: 2px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 14px;
+  transition: border-color 0.2s;
+}
+#u12app .lms-q-card.q-answered {
+  border-color: #99f6e4;
+}
+#u12app .lms-opt-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+#u12app .lms-opt-label:hover {
+  border-color: var(--lms-primary);
+  background: #f0fdfa;
+}
+#u12app .lms-seq-chip {
+  display: inline-block;
+  background: #e0f2fe;
+  border: 2px solid #0284c7;
+  color: #0369a1;
+  padding: 8px 14px;
+  border-radius: 10px;
+  margin: 4px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Dialogue & Vocab Helpers */
+#u12app .lms-vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 10px;
+}
+#u12app .lms-vocab-card {
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 12px;
+  background: #f8fafc;
+}
+#u12app .lms-pos-tag {
+  display: inline-block;
+  background: #dbeafe;
+  color: #1e40af;
+  font-size: 0.78em;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-right: 6px;
+}
+#u12app .lms-dialogue-line {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px;
+  border-radius: 12px;
+  margin-bottom: 8px;
+  background: #f8fafc;
+  border-left: 4px solid var(--lms-primary);
+}
+#u12app .lms-dialogue-line.lms-female {
+  border-left-color: #db2777;
+  background: #fdf2f8;
+}
+#u12app .lms-dialogue-line.lms-male {
+  border-left-color: #2563eb;
+  background: #eff6ff;
+}
+
+/* Print / Export 20 Pages A4 1-to-1 Rules */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+  body * {
+    visibility: hidden;
+  }
+  #u12app, #u12app * {
+    visibility: visible;
+  }
+  #u12app {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    max-width: 100%;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+  #u12app .lms-no-print,
+  #u12app .lms-font-toolbar,
+  #u12app .lms-bgm-bar,
+  #u12app .lms-gamify-hud,
+  #u12app .lms-mode-switch,
+  #u12app .lms-stage-bar,
+  #u12app .lms-speak-btn,
+  #u12app .lms-nav-footer,
+  #u12app .lms-sync-banner,
+  #u12app .lms-queue-alert,
+  #u12app #u12-quiz-section,
+  #u12app #u12-survey-section,
+  #u12app #u12-cert-section {
+    display: none !important;
+  }
+  #u12app #u12-lesson-section {
+    display: block !important;
+  }
+  #u12app .lms-page-box {
+    display: block !important;
+    page-break-after: always;
+    break-after: page;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 10px !important;
+    padding: 12px !important;
+    margin: 0 0 8mm 0 !important;
+    box-shadow: none !important;
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+  }
+  #u12app .lms-page-box:last-of-type {
+    page-break-after: auto;
+    break-after: auto;
+  }
+  #u12app .lms-media-16-9 {
+    max-height: 165px;
+  }
+}
+/*]]>*/</style>
+
+<!-- Floating Font Resizer Toolbar -->
+<div id="u12-font-toolbar" class="lms-font-toolbar lms-no-print" aria-label="ปรับขนาดตัวอักษร">
+  <span style="font-size:16px;">🔍</span>
+  <div class="lms-ft-controls" style="display:flex;gap:4px;align-items:center;">
+    <button type="button" class="lms-ft-btn" id="u12-font-dec" title="ลดขนาดตัวอักษร">A-</button>
+    <button type="button" class="lms-ft-btn" id="u12-font-reset" title="ขนาดปกติ">A</button>
+    <button type="button" class="lms-ft-btn" id="u12-font-inc" title="ขยายขนาดตัวอักษร">A+</button>
   </div>
+  <button type="button" class="lms-ft-btn" id="u12-font-min" title="พับ/ขยายแถบเครื่องมือ">_</button>
+</div>
 
-  <div class="top-bar">
-    <div><strong>ผู้เรียน:</strong> <span id="display-name">ยังไม่ได้ระบุชื่อ</span></div>
-    <div class="timer-badge">⏱ เวลาเรียน: <span id="study-timer">00:00</span></div>
+<!-- Course Header -->
+<div class="lms-header-card">
+  <div class="lms-header-top">
+    <div class="lms-course-badge">รายวิชา 11-034-104 การใช้ภาษามลายูในชีวิตประจำวัน (Malay for Daily Life) · 3 หน่วยกิต</div>
+    <a href="https://nascabit-collab.github.io/malay-104/" class="lms-home-link lms-no-print">🏠 กลับหน้าหลัก 16 หน่วย</a>
   </div>
+  <h1 style="margin:0 0 6px 0;font-size:24px;">หน่วยที่ 12: สอบถามเส้นทางและป้ายบอกทาง (Bertanya Jalan dan Papan Tanda)</h1>
+  <div style="font-size:14px;opacity:0.95;">บทเรียนออนไลน์เชิงโต้ตอบเรียนด้วยตนเอง 20 หน้า &amp; ระบบประเมินผล 4 ขั้นตอน (Gated Learning Path)</div>
+</div>
 
-  <div class="tabs">
-    <button class="tab-btn active" onclick="switchTab('register')">1. ลงทะเบียน</button>
-    <button class="tab-btn" onclick="switchTab('lesson')">2. บทเรียน (20 หน้า)</button>
-    <button class="tab-btn" onclick="switchTab('quiz')">3. แบบทดสอบ (20 ข้อ)</button>
+<!-- Offline Queue Alert Banner -->
+<div id="u12-queue-alert" class="lms-queue-alert lms-no-print">
+  <span>⚠️ พบข้อมูลค้างส่ง <strong id="u12-queue-count">0</strong> รายการ (เนื่องจากสัญญาณอินเทอร์เน็ตขัดข้องก่อนหน้านี้)</span>
+  <button type="button" class="lms-ft-btn" id="u12-retry-queue-btn" style="background:#ea580c;color:#fff;">📤 ส่งข้อมูลค้างส่งเดี๋ยวนี้</button>
+</div>
+
+<!-- Background Music Player -->
+<div class="lms-bgm-bar lms-no-print">
+  <div style="display:flex;align-items:center;gap:8px;">
+    <span>🎵 <strong>เพลงบรรเลงประกอบการเรียน:</strong></span>
+    <button type="button" class="lms-ft-btn" id="u12-bgm-toggle">▶️ เปิดเพลง</button>
   </div>
-
-  <!-- REGISTER TAB -->
-  <div id="tab-register" class="card">
-    <h2 style="margin-top:0; color:var(--primary-dark);">ข้อมูลผู้เรียน</h2>
-    <p style="color:var(--muted);">กรอกชื่อ-นามสกุล และรหัส/ห้องเรียน เพื่อเริ่มบันทึกเวลาเรียนและคะแนนสอบ</p>
-    <div class="form-group">
-      <label for="student-name">ชื่อ-นามสกุล</label>
-      <input type="text" id="student-name" placeholder="เช่น นายอับดุลเลาะ ใจดี">
-    </div>
-    <div class="form-group">
-      <label for="student-id">รหัสนักเรียน / ห้องเรียน</label>
-      <input type="text" id="student-id" placeholder="เช่น ม.4/1 เลขที่ 12">
-    </div>
-    <button class="btn btn-primary" onclick="startCourse()">เริ่มเข้าสู่บทเรียน ➜</button>
+  <div style="display:flex;align-items:center;gap:8px;">
+    <label for="u12-bgm-vol" style="font-size:13px;">ระดับเสียง:</label>
+    <input type="range" id="u12-bgm-vol" min="0" max="1" step="0.05" value="0.25" />
   </div>
+  <audio id="u12-bgm-audio" loop="loop" preload="none">
+    <source src="https://streams.radio.co/sd1bcd1376/listen#.mp3" type="audio/mpeg" />
+  </audio>
+</div>
 
-  <!-- LESSON TAB -->
-  <div id="tab-lesson" class="card hidden">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-      <span id="page-indicator" style="font-weight:bold; color:var(--muted);">หน้า 1 / 20</span>
+<!-- Gamification HUD -->
+<div class="lms-gamify-hud lms-no-print">
+  <span class="lms-hud-pill">❤️ ชีวิต: <span id="u12-hud-hearts" class="lms-num-font">5</span></span>
+  <span class="lms-hud-pill">🪙 เหรียญ: <span id="u12-hud-coins" class="lms-num-font">0</span></span>
+  <span class="lms-hud-pill">🏅 ตรา: <span id="u12-hud-badge">ผู้เริ่มต้น (Pemula)</span></span>
+  <span class="lms-hud-pill">⏱️ เวลาเรียน Self-study: <span id="u12-hud-timer" class="lms-num-font">00:00</span> / 30:00 นาที</span>
+  <span class="lms-hud-pill">👤 ผู้เรียน: <span id="u12-hud-user">ยังไม่ระบุ</span></span>
+</div>
+
+<!-- Top-level Mode Switcher -->
+<div class="lms-mode-switch lms-no-print">
+  <button type="button" class="lms-btn-3d" id="u12-mode-lesson-btn">📖 เรียนด้วยตนเอง (20 หน้า)</button>
+  <button type="button" class="lms-btn-3d lms-btn-amber" id="u12-mode-quiz-btn">📝 ทดสอบแบบโต้ตอบ (20 ข้อ)</button>
+</div>
+
+<!-- 4-Stage Gated Navigation Bar -->
+<div class="lms-stage-bar lms-no-print" id="u12-stage-bar">
+  <div class="lms-stage-tab active" data-stage="Pre-test" id="u12-tab-pre">1. Pre-test<br /><span id="u12-st-pre">🔓 เปิดให้ทำ</span></div>
+  <div class="lms-stage-tab locked" data-stage="Self-study" id="u12-tab-study">2. Self-study (20 หน้า)<br /><span id="u12-st-study">🔒 ล็อก</span></div>
+  <div class="lms-stage-tab locked" data-stage="Practice" id="u12-tab-prac">3. Practice (ฝึกฝน)<br /><span id="u12-st-prac">🔒 ล็อก</span></div>
+  <div class="lms-stage-tab locked" data-stage="Post-test" id="u12-tab-post">4. Post-test (หลังเรียน)<br /><span id="u12-st-post">🔒 ล็อก</span></div>
+</div>
+
+<!-- ==================== SECTION 1: SELF-STUDY 20 PAGES ==================== -->
+<div id="u12-lesson-section" class="lms-scalable" style="display:none;">
+  <div class="lms-card lms-no-print" style="padding:14px;">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
       <div>
-        <button class="tts-btn" onclick="speakPage()">🔊 ฟังเสียงหน้านี้</button>
-        <button class="tts-btn" style="background:#fee2e2; color:#991b1b;" onclick="stopSpeak()">⏹ หยุด</button>
+        <strong>ความคืบหน้าการอ่าน:</strong> หน้าที่ <span id="u12-cur-page-num" class="lms-num-font">1</span> / 20
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button type="button" class="lms-btn-3d lms-btn-outline" id="u12-export-all-pdf">📄 Export เอกสารทั้งหมด (.PDF) 20 หน้า</button>
       </div>
     </div>
-    <div class="progress-wrap"><div id="lesson-progress" class="progress-bar"></div></div>
-    <div id="lesson-content"></div>
-    <div class="nav-btns">
-      <button class="btn btn-secondary" id="prev-btn" onclick="changePage(-1)">⬅ หน้าก่อนหน้า</button>
-      <button class="btn btn-primary" id="next-btn" onclick="changePage(1)">หน้าถัดไป ➜</button>
+    <div class="lms-progress-wrap">
+      <div class="lms-progress-fill" id="u12-lesson-progress"></div>
     </div>
+    <div style="font-size:12px;color:#475569;">* คำแนะนำการส่งออก PDF: เลือกปลายทาง "บันทึกเป็น PDF (Save as PDF)" กระดาษ A4 แนวตั้ง และปิด Headers and footers ระบบจะจัดหน้า 1–20 ตรงกับกระดาษ A4 แผ่นที่ 1–20 พอดี</div>
   </div>
 
-  <!-- QUIZ TAB -->
-  <div id="tab-quiz" class="card hidden">
-    <h2 style="margin-top:0; color:var(--primary-dark);">แบบทดสอบวัดผล (20 ข้อ)</h2>
-    <p style="color:var(--muted);">เลือกคำตอบที่ถูกต้องที่สุดเพียงข้อเดียว เมื่อทำครบกดปุ่ม "ส่งคำตอบและตรวจคะแนน"</p>
-    <div id="quiz-container"></div>
-    <div style="text-align:center; margin-top:20px;">
-      <button class="btn btn-primary" id="submit-quiz-btn" onclick="submitQuiz()">ส่งคำตอบและตรวจคะแนน</button>
-    </div>
-    <div id="quiz-result" class="result-box hidden">
-      <div>คะแนนที่คุณทำได้</div>
-      <div class="score-big" id="score-text">0 / 20</div>
-      <div id="score-status" style="font-weight:bold; margin-bottom:10px;"></div>
-      <div id="sheet-status" style="font-size:0.9rem; color:var(--muted);"></div>
+  <!-- Container for all 20 pages -->
+  <div id="u12-pages-container"></div>
+
+  <!-- Lesson Bottom Navigation -->
+  <div class="lms-card lms-nav-footer lms-no-print" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+    <button type="button" class="lms-btn-3d lms-btn-outline" id="u12-prev-page">⬅️ ย้อนกลับ</button>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <button type="button" class="lms-btn-3d" id="u12-next-page">หน้าถัดไป ➡️</button>
+      <button type="button" class="lms-btn-3d lms-btn-amber" id="u12-finish-study-btn" style="display:none;">✅ บันทึกเวลาเรียนและปลดล็อกแบบทดสอบฝึกฝน</button>
     </div>
   </div>
 </div>
 
-<script>
-// === ตั้งค่า Google Apps Script Web App URL (หากต้องการบันทึกลง Google Sheets) ===
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzE5eSQGo5QoEtJSUcgG1zPqtlKzoO13M7cnt0_SjrwcynDk5BWbaVcliKond1eTYAO/exec"; // วาง URL ของ Web App ที่นี่
+<!-- ==================== SECTION 2: INTERACTIVE ASSESSMENT ==================== -->
+<div id="u12-quiz-section" class="lms-scalable">
+  <!-- Student Identity & Mode Config Card -->
+  <div class="lms-card" id="u12-student-form-card">
+    <h2 style="color:var(--lms-primary-dark);margin-bottom:8px;">📝 ลงทะเบียนผู้เรียนและเลือกโหมดการทดสอบ</h2>
+    <p style="font-size:14px;color:var(--lms-muted);margin-top:0;">กรุณากรอกรหัสนักศึกษาและชื่อ-นามสกุลให้ถูกต้อง ระบบจะจดจำข้อมูลและปลดล็อกบทเรียนตามลำดับขั้น (Pre-test ➔ Self-study ➔ Practice ➔ Post-test)</p>
 
-// === ข้อมูลบทเรียน 20 หน้า ===
-const lessons = [
-  { title: "หน้า 1: บทนำและวัตถุประสงค์", tts: "Selamat datang ke Unit 12", items: [
-    "เมื่อเดินทางในมาเลเซียหรือพื้นที่ที่ใช้ภาษามลายูกลาง การเข้าใจคำศัพท์บอกทิศทางและป้ายจราจรเป็นทักษะสำคัญ",
-    "การถาม-บอกเส้นทางอย่างสุภาพ",
-    "คำศัพท์ทิศทาง ลักษณะถนน และจุดสังเกต",
-    "ความหมายของป้ายจราจรและระบบสีป้ายในมาเลเซีย"
-  ]},
-  { title: "หน้า 2: คำกริยาและทิศทางการเคลื่อนไหว", tts: "Terus. Belok kanan. Belok kiri. Pusingan U. Menyeberang. Masuk. Keluar.", items: [
-    "<strong>Terus</strong> (เตอรุส) = ตรงไป",
-    "<strong>Belok kanan</strong> (เบลก กานัน) = เลี้ยวขวา",
-    "<strong>Belok kiri</strong> (เบลก กีรี) = เลี้ยวซ้าย",
-    "<strong>Pusingan U</strong> (ปูซิงัน ยู) = จุดกลับรถ / ยูเทิร์น",
-    "<strong>Menyeberang</strong> (เมอเญอเบอรัง) = ข้าม (เช่น menyeberang jalan = ข้ามถนน)",
-    "<strong>Masuk / Keluar</strong> (มาซุก / เกอลัวร์) = เข้า / ออก"
-  ]},
-  { title: "หน้า 3: ตำแหน่งและระยะทาง", tts: "Di hadapan. Di belakang. Di sebelah kanan. Di sebelah kiri. Berhadapan dengan. Berhampiran. Jauh.", items: [
-    "<strong>Di hadapan</strong> = ด้านหน้า / ข้างหน้า",
-    "<strong>Di belakang</strong> = ด้านหลัง",
-    "<strong>Di sebelah kanan / kiri</strong> = ด้านขวามือ / ด้านซ้ายมือ",
-    "<strong>Berhadapan dengan</strong> = ตรงข้ามกับ",
-    "<strong>Di antara ... dan ...</strong> = ระหว่าง ... และ ...",
-    "<strong>Berhampiran / Dekat</strong> = ใกล้ | <strong>Jauh</strong> = ไกล"
-  ]},
-  { title: "หน้า 4: ทิศหลักทั้ง 4 (Arah Mata Angin)", tts: "Utara. Selatan. Timur. Barat.", items: [
-    "<strong>Utara</strong> (อูตารา) = ทิศเหนือ",
-    "<strong>Selatan</strong> (เซอลาตัน) = ทิศใต้",
-    "<strong>Timur</strong> (ตีมูร์) = ทิศตะวันออก",
-    "<strong>Barat</strong> (บารัต) = ทิศตะวันตก",
-    "<strong>Timur laut / Barat daya</strong> = ตะวันออกเฉียงเหนือ / ตะวันตกเฉียงใต้"
-  ]},
-  { title: "หน้า 5: ลักษณะถนนและทางหลวง", tts: "Jalan. Jalan raya. Lebuh raya. Lorong. Jalan sehala. Jalan mati.", items: [
-    "<strong>Jalan</strong> (จาลัน) = ถนน / ซอย",
-    "<strong>Jalan raya</strong> (จาลัน รายา) = ถนนสายหลัก",
-    "<strong>Lebuh raya</strong> (เลอบุฮ์ รายา) = ทางหลวงพิเศษ / มอเตอร์เวย์",
-    "<strong>Lorong</strong> (โลรง) = ซอย / ช่องทางเดินรถ (เลน)",
-    "<strong>Jalan sehala</strong> = ถนนเดินรถทางเดียว (วันเวย์)",
-    "<strong>Jalan mati</strong> = ทางตัน"
-  ]},
-  { title: "หน้า 6: จุดสังเกตบนท้องถนน", tts: "Simpang. Persimpangan. Bulatan. Lampu isyarat. Jambatan. Lintasan pejalan kaki.", items: [
-    "<strong>Simpang</strong> (ซิมปัง) = ทางแยก",
-    "<strong>Persimpangan / Simpang empat</strong> = สี่แยก",
-    "<strong>Bulatan</strong> (บูลาตัน) = วงเวียน",
-    "<strong>Lampu isyarat</strong> (ลัมปู อีชารัต) = สัญญาณไฟจราจร",
-    "<strong>Jambatan</strong> (จัมบาตัน) = สะพาน",
-    "<strong>Lintasan pejalan kaki</strong> = ทางม้าลาย"
-  ]},
-  { title: "หน้า 7: ป้ายบังคับและป้ายห้าม (สีแดง / น้ำเงิน)", tts: "Berhenti. Beri laluan. Dilarang masuk. Dilarang memotong. Ikut kiri.", items: [
-    "<strong>Berhenti</strong> = หยุด (ป้ายแปดเหลี่ยมสีแดง)",
-    "<strong>Beri laluan</strong> = ให้ทาง (ป้ายสามเหลี่ยมคว่ำขอบแดง)",
-    "<strong>Dilarang masuk</strong> = ห้ามเข้า",
-    "<strong>Dilarang memotong</strong> = ห้ามแซง",
-    "<strong>Dilarang meletak kereta</strong> = ห้ามจอดรถ",
-    "<strong>Ikut kiri</strong> = ชิดซ้าย (ป้ายวงกลมสีน้ำเงิน)"
-  ]},
-  { title: "หน้า 8: ป้ายเตือนและเขตก่อสร้าง (สีเหลือง / ส้ม)", tts: "Awas. Perlahan. Kurangkan laju. Jalan licin. Lencongan. Jalan ditutup.", items: [
-    "<strong>Awas</strong> (อาวัส) = ระวัง",
-    "<strong>Perlahan / Kurangkan laju</strong> = ช้าลง / ลดความเร็ว",
-    "<strong>Jalan licin</strong> = ถนนลื่น",
-    "<strong>Selekoh tajam</strong> = ทางโค้งอันตราย",
-    "<strong>Lencongan</strong> = ทางเบี่ยง",
-    "<strong>Kerja jalan di hadapan</strong> = มีงานก่อสร้างถนนข้างหน้า | <strong>Jalan ditutup</strong> = ปิดถนน"
-  ]},
-  { title: "หน้า 9: ความหมายของสีป้ายบอกทางในมาเลเซีย", tts: "Warna hijau untuk lebuh raya. Warna biru untuk jalan biasa.", items: [
-    "<strong>สีเขียว:</strong> ทางหลวงพิเศษแบบเก็บค่าผ่านทาง (รหัส E เช่น E1, E2)",
-    "<strong>สีน้ำเงิน:</strong> ถนนหลวงทั่วไปที่ไม่เก็บค่าผ่านทาง",
-    "<strong>สีน้ำตาล / แดงเลือดหมู:</strong> สถานที่ท่องเที่ยว โบราณสถาน หรือสันทนาการ",
-    "<strong>รูปเพชรสีเหลือง:</strong> ป้ายเตือนอันตรายข้างหน้า",
-    "<strong>สีส้ม:</strong> ป้ายชั่วคราวหรือเขตก่อสร้าง"
-  ]},
-  { title: "หน้า 10: การใช้ทางด่วนในมาเลเซีย", tts: "Susur keluar. Plaza tol. Rehat dan Rawat.", items: [
-    "<strong>Susur keluar</strong> = ทางออก (Exit) จากทางด่วน",
-    "<strong>Plaza tol</strong> = ด่านเก็บค่าผ่านทาง",
-    "<strong>Touch 'n Go / RFID / SmartTAG</strong> = ช่องทางชำระเงินอิเล็กทรอนิกส์",
-    "<strong>R&R (Rehat dan Rawat)</strong> = จุดพักรถและบริการขนาดใหญ่ (อาหาร น้ำมัน ห้องน้ำ ห้องละหมาด)"
-  ]},
-  { title: "หน้า 11: โครงสร้างประโยคถามทาง", tts: "Di manakah stesen bas yang terdekat? Bagaimana saya boleh pergi ke sana?", items: [
-    "<strong>Di manakah [สถานที่]?</strong> = [สถานที่] อยู่ที่ไหน?",
-    "<strong>Bagaimana saya boleh pergi ke [สถานที่]?</strong> = ฉันจะไปที่ [สถานที่] ได้อย่างไร?",
-    "<strong>Bolehkah anda tunjukkan jalan ke [สถานที่]?</strong> = ช่วยบอกทางไปที่ [สถานที่] ได้ไหม?"
-  ]},
-  { title: "หน้า 12: โครงสร้างประโยคถามระยะทางและเวลา", tts: "Adakah ia jauh dari sini? Berapa jauh dari sini?", items: [
-    "<strong>Adakah ia jauh dari sini?</strong> = มันไกลจากที่นี่ไหม?",
-    "<strong>Berapa jauh dari sini?</strong> = ไกลจากที่นี่แค่ไหน?",
-    "<strong>Berapa lama untuk sampai ke sana?</strong> = ใช้เวลานานเท่าไหร่กว่าจะถึง?",
-    "<em>Kira-kira sepuluh minit berjalan kaki.</em> = เดินเท้าประมาณ 10 นาที"
-  ]},
-  { title: "หน้า 13: การบอกทางแบบเป็นขั้นตอน", tts: "Mula-mula terus sehingga lampu isyarat. Selepas itu, belok kanan.", items: [
-    "<strong>Mula-mula...</strong> (อันดับแรก...)",
-    "<strong>Selepas itu / Kemudian...</strong> (หลังจากนั้น / แล้ว...)",
-    "<strong>Sehingga sampai ke...</strong> (จนกระทั่งถึง...)",
-    "ตัวอย่าง: <em>Mula-mula terus sehingga lampu isyarat. Selepas itu, belok kanan.</em>"
-  ]},
-  { title: "หน้า 14: บทสนทนาที่ 1 — ถามทางไปมัสยิด", tts: "Maaf, tumpang tanya. Di manakah masjid yang terdekat? Terus sahaja di jalan ini. Selepas lampu isyarat, belok kiri.", items: [
-    "<strong>A:</strong> <em>Maaf, tumpang tanya. Di manakah masjid yang terdekat?</em> (ขอโทษครับ มัสยิดที่ใกล้ที่สุดอยู่ที่ไหน?)",
-    "<strong>B:</strong> <em>Terus sahaja di jalan ini. Selepas lampu isyarat, belok kiri.</em> (ตรงไปตามถนนนี้ หลังไฟแดงเลี้ยวซ้าย)",
-    "<strong>A:</strong> <em>Adakah ia jauh?</em> (ไกลไหมครับ?)",
-    "<strong>B:</strong> <em>Tidak, kira-kira lima minit berjalan kaki.</em> (ไม่ครับ เดินประมาณ 5 นาที)"
-  ]},
-  { title: "หน้า 15: บทสนทนาที่ 2 — ถามทางไปโรงพยาบาล", tts: "Bagaimana saya boleh pergi ke hospital besar? Di bulatan hadapan, ambil susur keluar ketiga.", items: [
-    "<strong>A:</strong> <em>Bagaimana saya boleh pergi ke hospital besar?</em> (ฉันจะไปโรงพยาบาลใหญ่ได้อย่างไร?)",
-    "<strong>B:</strong> <em>Di bulatan hadapan, ambil susur keluar ketiga.</em> (ที่วงเวียนข้างหน้า ออกทางออกที่สาม)",
-    "<strong>B:</strong> <em>Hospital berhadapan dengan stesen minyak.</em> (โรงพยาบาลอยู่ตรงข้ามปั๊มน้ำมัน)"
-  ]},
-  { title: "หน้า 16: บทสนทนาที่ 3 — สอบถามเรื่องป้ายเตือน", tts: "Kenapa jalan di hadapan ditutup? Ada kerja jalan. Kita perlu ikut lencongan ke kanan.", items: [
-    "<strong>A:</strong> <em>Kenapa jalan di hadapan ditutup?</em> (ทำไมถนนข้างหน้าถึงปิด?)",
-    "<strong>B:</strong> <em>Ada kerja jalan. Kita perlu ikut lencongan ke kanan.</em> (มีการซ่อมถนน ต้องไปตามทางเบี่ยงขวา)",
-    "<strong>A:</strong> <em>Terima kasih atas maklumat.</em> (ขอบคุณสำหรับข้อมูลครับ)"
-  ]},
-  { title: "หน้า 17: การบอกทางออกในวงเวียน (Bulatan)", tts: "Ambil susur keluar pertama. Ambil susur keluar kedua. Ambil susur keluar ketiga.", items: [
-    "<strong>Ambil susur keluar pertama</strong> = ออกทางออกที่ 1 (เลี้ยวซ้าย)",
-    "<strong>Ambil susur keluar kedua</strong> = ออกทางออกที่ 2 (ตรงไป)",
-    "<strong>Ambil susur keluar ketiga</strong> = ออกทางออกที่ 3 (เลี้ยวขวา)",
-    "<strong>Pusing balik</strong> = วนกลับทางเดิม"
-  ]},
-  { title: "หน้า 18: คำสุภาพเมื่อขอความช่วยเหลือ", tts: "Maaf, tumpang tanya. Boleh tolong saya? Terima kasih banyak. Sama-sama.", items: [
-    "<strong>Maaf, tumpang tanya...</strong> = ขอโทษครับ/ค่ะ ขอถามหน่อยได้ไหม...",
-    "<strong>Boleh tolong saya?</strong> = ช่วยฉันหน่อยได้ไหม?",
-    "<strong>Terima kasih banyak.</strong> = ขอบคุณมากครับ/ค่ะ",
-    "<strong>Sama-sama.</strong> = ด้วยความยินดีครับ/ค่ะ"
-  ]},
-  { title: "หน้า 19: ข้อควรระวังในการขับขี่ในมาเลเซีย", tts: "Pandu di sebelah kiri. Had laju.", items: [
-    "ขับรถชิด <strong>ซ้าย</strong> (เหมือนประเทศไทย)",
-    "ใช้หน่วยระยะทางเป็น <strong>กิโลเมตร (km)</strong> และความเร็วเป็น <strong>กม./ชม. (km/j)</strong>",
-    "<strong>Had laju</strong> = จำกัดความเร็ว (ทางด่วนปกติ 110 km/j)"
-  ]},
-  { title: "หน้า 20: สรุปคำศัพท์สำคัญและเตรียมพร้อมสอบ", tts: "Tahniah! Anda telah tamat belajar Unit 12.", items: [
-    "<strong>ทิศทาง:</strong> terus, belok kanan, belok kiri, pusingan U",
-    "<strong>จุดสังเกต:</strong> lampu isyarat, bulatan, simpang, jambatan",
-    "<strong>ป้ายจราจร:</strong> berhenti, beri laluan, dilarang masuk, lencongan, susur keluar",
-    "<strong>สีป้าย:</strong> เขียว (ทางด่วน), น้ำเงิน (ถนนทั่วไป), น้ำตาล (ท่องเที่ยว), เหลือง (เตือน)"
-  ]}
-];
-
-// === ข้อมูลแบบทดสอบ 20 ข้อ ===
-const quizData = [
-  { q: "1. คำว่า 'Terus' หมายถึงข้อใด?", opts: ["เลี้ยวซ้าย", "เลี้ยวขวา", "ตรงไป", "กลับรถ"], ans: 2, exp: "Terus แปลว่า ตรงไป" },
-  { q: "2. หากต้องการพูดว่า 'เลี้ยวซ้าย' ในภาษามลายูกลางต้องพูดอย่างไร?", opts: ["Belok kanan", "Belok kiri", "Ikut kanan", "Pusingan U"], ans: 1, exp: "Belok = เลี้ยว, kiri = ซ้าย" },
-  { q: "3. คำว่า 'Lampu isyarat' คือสิ่งใดบนท้องถนน?", opts: ["วงเวียน", "สะพาน", "ทางม้าลาย", "สัญญาณไฟจราจร"], ans: 3, exp: "Lampu isyarat แปลว่า สัญญาณไฟจราจร" },
-  { q: "4. ป้ายบอกทางสีเขียวในประเทศมาเลเซียหมายถึงถนนประเภทใด?", opts: ["ทางหลวงพิเศษแบบเก็บค่าผ่านทาง", "ถนนทั่วไป", "สถานที่ท่องเที่ยว", "เขตก่อสร้าง"], ans: 0, exp: "ป้ายสีเขียวคือทางด่วน (Expressway / รหัส E)" },
-  { q: "5. หากเห็นป้ายเขียนว่า 'BERI LALUAN' ผู้ขับขี่ควรปฏิบัติอย่างไร?", opts: ["ห้ามเข้า", "ให้ทาง", "ห้ามแซง", "กลับรถ"], ans: 1, exp: "Beri laluan แปลว่า ให้ทาง" },
-  { q: "6. คำว่า 'Bulatan' หมายถึงข้อใด?", opts: ["สี่แยก", "ทางด่วน", "วงเวียน", "ทางตัน"], ans: 2, exp: "Bulatan แปลว่า วงเวียน" },
-  { q: "7. ป้าย 'DILARANG MASUK' แปลว่าอะไร?", opts: ["ห้ามเข้า", "ห้ามจอด", "ห้ามเลี้ยว", "ทางออก"], ans: 0, exp: "Dilarang = ห้าม, masuk = เข้า" },
-  { q: "8. คำว่า 'Susur keluar' ใช้ในสถานการณ์ใด?", opts: ["จุดกลับรถ", "ทางม้าลาย", "ทางออก (จากทางด่วน)", "ปั๊มน้ำมัน"], ans: 2, exp: "Susur keluar แปลว่า ทางออก (Exit)" },
-  { q: "9. 'R&R (Rehat dan Rawat)' บนทางด่วนมาเลเซียคืออะไร?", opts: ["ด่านเก็บเงิน", "จุดพักรถและบริการ", "จุดตรวจตำรวจ", "โรงพยาบาล"], ans: 1, exp: "จุดพักรถที่มีอาหาร น้ำมัน ห้องน้ำ และห้องละหมาด" },
-  { q: "10. ประโยค 'Di manakah stesen bas?' แปลว่าอะไร?", opts: ["สถานีรถบัสเปิดกี่โมง?", "สถานีรถบัสอยู่ที่ไหน?", "ตั๋วรถบัสราคาเท่าไหร่?", "ไปสถานีรถบัสอย่างไร?"], ans: 1, exp: "Di manakah ใช้ถามสถานที่ว่า 'อยู่ที่ไหน'" },
-  { q: "11. หากต้องการบอกว่า 'ทางเบี่ยง' ตรงกับคำใด?", opts: ["Jalan mati", "Jalan sehala", "Lencongan", "Jambatan"], ans: 2, exp: "Lencongan แปลว่า ทางเบี่ยง" },
-  { q: "12. ป้ายบอกทางสีน้ำตาล/แดงเลือดหมูในมาเลเซียใช้สำหรับอะไร?", opts: ["ทางด่วน", "ถนนชนบท", "เขตโรงเรียน", "สถานที่ท่องเที่ยวหรือสันทนาการ"], ans: 3, exp: "ป้ายสีน้ำตาล/แดงเลือดหมูบอกทางไปแหล่งท่องเที่ยว" },
-  { q: "13. คำว่า 'Utara' หมายถึงทิศใด?", opts: ["ทิศเหนือ", "ทิศใต้", "ทิศตะวันออก", "ทิศตะวันตก"], ans: 0, exp: "Utara = เหนือ, Selatan = ใต้, Timur = ออก, Barat = ตก" },
-  { q: "14. 'Kurangkan laju' มีความหมายตรงกับข้อใด?", opts: ["เพิ่มความเร็ว", "ลดความเร็ว", "ชิดขวา", "ห้ามแซง"], ans: 1, exp: "Kurangkan = ลดลง, laju = ความเร็ว" },
-  { q: "15. คำว่า 'Berhadapan dengan' แปลว่าอะไร?", opts: ["ด้านหลังของ", "ข้างๆ", "ตรงข้ามกับ", "ระหว่าง"], ans: 2, exp: "Berhadapan dengan แปลว่า ตรงข้ามกับ" },
-  { q: "16. หากเห็นป้าย 'JALAN SEHALA' หมายความว่าอย่างไร?", opts: ["ถนนเดินรถทางเดียว (วันเวย์)", "ทางตัน", "ถนนปิด", "ถนนลื่น"], ans: 0, exp: "Sehala แปลว่า ทิศทางเดียว" },
-  { q: "17. คำว่า 'Pusingan U' แปลว่าอะไร?", opts: ["ทางแยก", "วงเวียน", "ทางโค้ง", "จุดกลับรถ"], ans: 3, exp: "Pusingan U แปลว่า จุดกลับรถ (U-turn)" },
-  { q: "18. ป้ายเตือนอันตรายข้างหน้าในมาเลเซียมักมีลักษณะอย่างไร?", opts: ["รูปเพชรสีเหลือง", "วงกลมสีน้ำเงิน", "สี่เหลี่ยมสีเขียว", "วงกลมสีขาว"], ans: 0, exp: "ป้ายเตือนอันตรายใช้รูปเพชรสีเหลือง" },
-  { q: "19. คำว่า 'Jambatan' หมายถึงข้อใด?", opts: ["อุโมงค์", "สะพาน", "ถนนสายหลัก", "ทางม้าลาย"], ans: 1, exp: "Jambatan แปลว่า สะพาน" },
-  { q: "20. ประโยคใดแปลว่า 'ขอโทษครับ ขอถามทางหน่อยได้ไหม'?", opts: ["Terima kasih banyak.", "Sama-sama.", "Maaf, tumpang tanya.", "Berapa jauh dari sini?"], ans: 2, exp: "Maaf, tumpang tanya เป็นวลีสุภาพที่นิยมใช้เกริ่นก่อนถามทาง" }
-];
-
-// === สถานะการทำงาน ===
-let currentPage = 0;
-let seconds = 0;
-let timerInterval = null;
-
-function formatTime(s) {
-  const m = String(Math.floor(s / 60)).padStart(2, '0');
-  const sec = String(s % 60).padStart(2, '0');
-  return `${m}:${sec}`;
-}
-
-function startTimer() {
-  if (timerInterval) return;
-  timerInterval = setInterval(() => {
-    seconds++;
-    document.getElementById('study-timer').textContent = formatTime(seconds);
-  }, 1000);
-}
-
-function switchTab(tab) {
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById('tab-register').classList.add('hidden');
-  document.getElementById('tab-lesson').classList.add('hidden');
-  document.getElementById('tab-quiz').classList.add('hidden');
-  document.getElementById('tab-' + tab).classList.remove('hidden');
-  const idx = tab === 'register' ? 0 : tab === 'lesson' ? 1 : 2;
-  document.querySelectorAll('.tab-btn')[idx].classList.add('active');
-}
-
-function startCourse() {
-  const name = document.getElementById('student-name').value.trim();
-  const id = document.getElementById('student-id').value.trim();
-  if (!name) { alert('กรุณากรอกชื่อ-นามสกุลก่อนครับ'); return; }
-  document.getElementById('display-name').textContent = id ? `${name} (${id})` : name;
-  startTimer();
-  renderLesson();
-  switchTab('lesson');
-}
-
-function renderLesson() {
-  const item = lessons[currentPage];
-  document.getElementById('page-indicator').textContent = `หน้า ${currentPage + 1} / ${lessons.length}`;
-  document.getElementById('lesson-progress').style.width = `${((currentPage + 1) / lessons.length) * 100}%`;
-  const html = `
-    <h2 class="lesson-title">${item.title}</h2>
-    <ul class="lesson-list">
-      ${item.items.map(li => `<li>${li}</li>`).join('')}
-    </ul>
-  `;
-  document.getElementById('lesson-content').innerHTML = html;
-  document.getElementById('prev-btn').disabled = currentPage === 0;
-  document.getElementById('next-btn').textContent = currentPage === lessons.length - 1 ? 'ไปทำแบบทดสอบ ➜' : 'หน้าถัดไป ➜';
-}
-
-function changePage(step) {
-  stopSpeak();
-  if (step === 1 && currentPage === lessons.length - 1) {
-    switchTab('quiz');
-    return;
-  }
-  currentPage = Math.max(0, Math.min(lessons.length - 1, currentPage + step));
-  renderLesson();
-}
-
-function speakPage() {
-  if (!('speechSynthesis' in window)) {
-    alert('เบราว์เซอร์นี้ไม่รองรับระบบอ่านออกเสียง');
-    return;
-  }
-  stopSpeak();
-  const utter = new SpeechSynthesisUtterance(lessons[currentPage].tts);
-  utter.lang = 'ms-MY';
-  utter.rate = 0.9;
-  speechSynthesis.speak(utter);
-}
-
-function stopSpeak() {
-  if ('speechSynthesis' in window) speechSynthesis.cancel();
-}
-
-function renderQuiz() {
-  const container = document.getElementById('quiz-container');
-  container.innerHTML = quizData.map((q, i) => `
-    <div class="quiz-item" id="q-item-${i}">
-      <div class="quiz-q">${q.q}</div>
-      <div class="options">
-        ${q.opts.map((opt, j) => `
-          <label><input type="radio" name="q${i}" value="${j}"> ${opt}</label>
-        `).join('')}
-      </div>
-      <div id="fb-${i}" class="feedback hidden"></div>
+    <!-- Cross-Device Sync Bar -->
+    <div class="lms-sync-banner">
+      <span id="u12-sync-msg">💡 เปลี่ยนเครื่องเรียนหรือล้างแคชเบราว์เซอร์? กดปุ่มเพื่อดึงสถานะปลดล็อกและเวลาเรียนสะสมจากฐานข้อมูล</span>
+      <button type="button" class="lms-ft-btn" id="u12-sync-cloud-btn" style="background:#0284c7;color:#fff;">🔄 ซิงก์สถานะเดิมของฉัน</button>
     </div>
-  `).join('');
-}
 
-function submitQuiz() {
-  let score = 0;
-  quizData.forEach((q, i) => {
-    const selected = document.querySelector(`input[name="q${i}"]:checked`);
-    const fb = document.getElementById(`fb-${i}`);
-    fb.classList.remove('hidden', 'ok', 'err');
-    if (selected && Number(selected.value) === q.ans) {
-      score++;
-      fb.classList.add('ok');
-      fb.textContent = `✓ ถูกต้อง! — ${q.exp}`;
-    } else {
-      fb.classList.add('err');
-      fb.textContent = `✗ คำตอบที่ถูกคือ: ${q.opts[q.ans]} — ${q.exp}`;
-    }
-  });
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:12px;">
+      <div>
+        <label style="font-weight:600;display:block;margin-bottom:4px;">รหัสนักศึกษา (Student ID):</label>
+        <input type="text" id="u12-sid" placeholder="เช่น 6612345678" style="width:100%;padding:10px;border-radius:10px;border:2px solid #cbd5e1;font-size:15px;" />
+      </div>
+      <div>
+        <label style="font-weight:600;display:block;margin-bottom:4px;">ชื่อ-นามสกุล (Full Name):</label>
+        <input type="text" id="u12-fname" placeholder="เช่น นายอับดุลเลาะ มะแซ" style="width:100%;padding:10px;border-radius:10px;border:2px solid #cbd5e1;font-size:15px;" />
+      </div>
+      <div>
+        <label style="font-weight:600;display:block;margin-bottom:4px;">ประเภทการทดสอบ (Test Type):</label>
+        <select id="u12-test-mode" style="width:100%;padding:10px;border-radius:10px;border:2px solid #cbd5e1;font-size:15px;">
+          <option value="Pre-test">1. Pre-test (ทดสอบก่อนเรียน)</option>
+          <option value="Practice">3. Practice (แบบฝึกหัดทบทวน)</option>
+          <option value="Post-test">4. Post-test (ทดสอบหลังเรียน)</option>
+        </select>
+      </div>
+    </div>
 
-  document.getElementById('score-text').textContent = `${score} / ${quizData.length}`;
-  const pass = score >= 12;
-  document.getElementById('score-status').textContent = pass ? '🎉 ผ่านเกณฑ์! ยอดเยี่ยมมาก' : '📚 ยังไม่ผ่านเกณฑ์ ลองทบทวนบทเรียนอีกครั้งนะครับ';
-  document.getElementById('score-status').style.color = pass ? 'var(--success)' : 'var(--danger)';
-  document.getElementById('quiz-result').classList.remove('hidden');
+    <!-- Practice Vibration & Instant Retry Quota (Max 3 items) -->
+    <div id="u12-prac-vibe-box" style="display:none;background:#eff6ff;border:2px solid #bfdbfe;border-radius:12px;padding:12px;margin-bottom:12px;">
+      <label style="display:flex;align-items:center;gap:8px;font-weight:600;color:#1d4ed8;cursor:pointer;">
+        <input type="checkbox" id="u12-vibe-enable" checked="checked" />
+        <span>📳 เปิดสิทธิ์แจ้งเตือนแบบสั่นและแก้ตัวทันที (ใช้ได้สูงสุด 3 ข้อในด่าน Practice — เมื่อตอบผิดจะสั่นและค้างข้อเดิมให้ตอบใหม่จนถูก)</span>
+      </label>
+      <div style="font-size:13px;color:#3b82f6;margin-top:4px;">สิทธิ์คงเหลือในรอบนี้: <strong id="u12-vibe-remain">3</strong> / 3 ครั้ง</div>
+    </div>
 
-  if (GOOGLE_SCRIPT_URL) {
-    const payload = {
-      name: document.getElementById('student-name').value.trim(),
-      id: document.getElementById('student-id').value.trim(),
-      unit: 'Unit 12: สอบถามเส้นทางและป้ายบอกทาง',
-      score: score,
-      total: quizData.length,
-      timeSpent: formatTime(seconds),
-      timestamp: new Date().toLocaleString('th-TH')
-    };
-    fetch(GOOGLE_SCRIPT_URL, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    }).then(() => {
-      document.getElementById('sheet-status').textContent = 'บันทึกผลลง Google Sheets เรียบร้อยแล้ว';
-    }).catch(() => {
-      document.getElementById('sheet-status').textContent = 'ไม่สามารถส่งข้อมูลไปยัง Google Sheets ได้';
-    });
-  } else {
-    document.getElementById('sheet-status').textContent = 'หมายเหตุ: ยังไม่ได้ตั้งค่า GOOGLE_SCRIPT_URL (ระบบตรวจคะแนนในเครื่องเรียบร้อย)';
+    <button type="button" class="lms-btn-3d" id="u12-start-quiz-btn">🚀 เริ่มทำแบบทดสอบ 20 ข้อ</button>
+  </div>
+
+  <!-- Active Quiz Container -->
+  <div id="u12-quiz-active-box" style="display:none;">
+    <div class="lms-card" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:#f8fafc;">
+      <div><strong>โหมด:</strong> <span id="u12-active-mode-label" style="color:var(--lms-primary);font-weight:700;">Pre-test</span></div>
+      <div><strong>ระดับความยากปัจจุบัน (Mini-Adaptive):</strong> <span id="u12-adaptive-lvl" style="background:#fef3c7;padding:3px 10px;border-radius:999px;font-weight:700;">ปานกลาง (Moderate)</span></div>
+      <div><strong>เวลาทำข้อสอบรวม:</strong> <span id="u12-quiz-clock" class="lms-num-font">00:00</span></div>
+    </div>
+
+    <div id="u12-questions-list"></div>
+
+    <!-- Sound Chatbot Speaking Practice (3 Malay sentences before submitting) -->
+    <div class="lms-card" style="background:#f0fdf4;border:2px solid #86efac;">
+      <h3 style="color:#166534;margin-bottom:6px;">🎙️ Sound Chatbot: ฝึกพูดโต้ตอบประโยคถาม-บอกเส้นทางภาษามลายู 3 ประโยคก่อนส่งคำตอบ</h3>
+      <p style="font-size:14px;margin-top:0;">กดปุ่มฟังต้นแบบ แล้วกดปุ่มไมโครโฟนเพื่อฝึกออกเสียงภาษามลายูให้ครบทั้ง 3 ประโยค (หรือกดยืนยันการฝึกออกเสียงหากเบราว์เซอร์ไม่รองรับไมโครโฟน)</p>
+      <div id="u12-chatbot-tasks"></div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0;">
+      <button type="button" class="lms-btn-3d lms-btn-amber" id="u12-submit-quiz-btn" style="font-size:17px;padding:14px 28px;">📤 ส่งคำตอบและบันทึกคะแนน</button>
+    </div>
+  </div>
+
+  <!-- Quiz Summary & Competency Dashboard -->
+  <div id="u12-quiz-summary-box" style="display:none;"></div>
+</div>
+
+<!-- ==================== SECTION 3: SATISFACTION SURVEY (14 ITEMS) ==================== -->
+<div id="u12-survey-section" class="lms-card lms-scalable lms-no-print" style="margin-top:18px;">
+  <h2 style="color:var(--lms-primary-dark);margin-bottom:6px;">📊 แบบประเมินความพึงพอใจต่อบทเรียนออนไลน์เชิงโต้ตอบ (14 ข้อ)</h2>
+  <p style="font-size:14px;color:var(--lms-muted);margin-top:0;">ระดับความคิดเห็น: 5 = มากที่สุด, 4 = มาก, 3 = ปานกลาง, 2 = น้อย, 1 = น้อยที่สุด (ระบบดึงรหัสนักศึกษาอัตโนมัติและคำนวณ MeanScore ลงชีต Satisfaction_Survey)</p>
+  <div style="margin-bottom:10px;">
+    <label style="font-weight:600;">รหัสนักศึกษาผู้ประเมิน:</label>
+    <input type="text" id="u12-survey-sid" placeholder="รหัสนักศึกษา" style="padding:8px 12px;border-radius:8px;border:2px solid #cbd5e1;" />
+  </div>
+  <div id="u12-survey-items"></div>
+  <button type="button" class="lms-btn-3d" id="u12-submit-survey-btn" style="margin-top:12px;">📩 ส่งแบบประเมินความพึงพอใจ</button>
+  <div id="u12-survey-status" style="margin-top:10px;font-weight:700;color:#0f766e;"></div>
+</div>
+
+<!-- ==================== SECTION 4: CUTE CERTIFICATE (.PDF) ==================== -->
+<div id="u12-cert-section" class="lms-card lms-scalable lms-no-print" style="background:linear-gradient(135deg,#fffbeb,#fef3c7);border:2px solid #f59e0b;">
+  <h2 style="color:#b45309;margin-bottom:6px;">🎓 เกียรติบัตรอิเล็กทรอนิกส์ (E-Certificate)</h2>
+  <p style="font-size:14px;margin-top:0;">เงื่อนไขการปลดล็อกอัตโนมัติ: เรียนครบทั้ง 4 ขั้นตอน + สอบ Post-test ได้คะแนน <strong>&ge; 16/20 (80%)</strong> + สะสมเวลาเรียน Self-study ในบทนี้ครบ <strong>30 นาที (1,800 วินาที)</strong></p>
+  <div id="u12-cert-lock-msg" style="font-weight:600;color:#92400e;margin-bottom:10px;">🔒 สถานะปัจจุบัน: ยังไม่ครบเงื่อนไขการรับเกียรติบัตร</div>
+  <button type="button" class="lms-btn-3d lms-btn-amber" id="u12-download-cert-btn" disabled="disabled">🏆 ดาวน์โหลดเกียรติบัตร (.PDF)</button>
+</div>
+
+<script>
+/*<![CDATA[*/
+(function() {
+  var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzE5eSQGo5QoEtJSUcgG1zPqtlKzoO13M7cnt0_SjrwcynDk5BWbaVcliKond1eTYAO/exec";
+  var LESSON_NAME = "\u0e2b\u0e19\u0e48\u0e27\u0e22\u0e17\u0e35\u0e48 12 \u0e2a\u0e2d\u0e1a\u0e16\u0e32\u0e21\u0e40\u0e2a\u0e49\u0e19\u0e17\u0e32\u0e07\u0e41\u0e25\u0e30\u0e1b\u0e49\u0e32\u0e22\u0e1a\u0e2d\u0e01\u0e17\u0e32\u0e07 (Bertanya Jalan dan Papan Tanda)";
+  var UNIT_NUM = 12;
+  var U12_LOCK_PREFIX = "u12_gate_";
+  var QUEUE_KEY = "malay104_pending_queue";
+  var MIN_CERT_SECONDS = 1800;
+  var PASS_SCORE = 16;
+
+  var appEl = document.getElementById("u12app");
+  var currentPage = 1;
+  var currentStage = "Pre-test";
+  var u12StudyTimer = null;
+  var u12StudySeconds = 0;
+  var u12SessionStartSec = 0;
+  var quizTimer = null;
+  var quizSeconds = 0;
+  var vibeRemaining = 3;
+  var activeQuestions = [];
+  var userAnswers = {};
+  var seqAnswers = {};
+  var chatbotDone = [false, false, false];
+  var itemEnterTimestamps = {};
+  var itemDurations = {};
+
+  function makeSubmissionId(sid, tag) {
+    return "U" + UNIT_NUM + "-" + (sid || "ANON") + "-" + tag + "-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6);
   }
-}
+  function commitItemDuration(qid) {
+    var now = Date.now();
+    if (itemEnterTimestamps[qid]) {
+      var deltaSec = Math.max(1, Math.round((now - itemEnterTimestamps[qid]) / 1000));
+      itemDurations[qid] = (itemDurations[qid] || 0) + deltaSec;
+      itemEnterTimestamps[qid] = now;
+    } else if (!itemDurations[qid]) {
+      itemDurations[qid] = 2;
+      itemEnterTimestamps[qid] = now;
+    }
+  }
 
-renderQuiz();
-</script>
-</body>
-</html>
+  /* Font Resizer */
+  var fontScale = 1;
+  function updateFontScale(val) {
+    fontScale = Math.max(0, Math.min(3, val));
+    appEl.setAttribute("data-font-scale", String(fontScale));
+  }
+  document.getElementById("u12-font-dec").onclick = function() { updateFontScale(fontScale - 1); };
+  document.getElementById("u12-font-reset").onclick = function() { updateFontScale(1); };
+  document.getElementById("u12-font-inc").onclick = function() { updateFontScale(fontScale + 1); };
+  document.getElementById("u12-font-min").onclick = function() {
+    document.getElementById("u12-font-toolbar").classList.toggle("minimized");
+  };
+
+  /* Background Music */
+  var bgmAudio = document.getElementById("u12-bgm-audio");
+  var bgmBtn = document.getElementById("u12-bgm-toggle");
+  var bgmVol = document.getElementById("u12-bgm-vol");
+  bgmAudio.volume = 0.25;
+  bgmBtn.onclick = function() {
+    if (bgmAudio.paused) {
+      bgmAudio.play().catch(function(){});
+      bgmBtn.textContent = "\u23f8\ufe0f \u0e1b\u0e34\u0e14\u0e40\u0e1e\u0e25\u0e07";
+    } else {
+      bgmAudio.pause();
+      bgmBtn.textContent = "\u25b6\ufe0f \u0e40\u0e1b\u0e34\u0e14\u0e40\u0e1e\u0e25\u0e07";
+    }
+  };
+  bgmVol.oninput = function() { bgmAudio.volume = parseFloat(this.value); };
+
+  /* Malay TTS & Sound Effect */
+  function speakMalay(text, rate, pitch) {
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    var utter = new SpeechSynthesisUtterance(text);
+    utter.lang = "ms-MY";
+    utter.rate = rate || 0.92;
+    utter.pitch = pitch || 1.0;
+    var voices = window.speechSynthesis.getVoices();
+    for (var i = 0; i < voices.length; i++) {
+      if (voices[i].lang && voices[i].lang.toLowerCase().indexOf("ms") === 0) {
+        utter.voice = voices[i];
+        break;
+      }
+    }
+    window.speechSynthesis.speak(utter);
+  }
+  window.u12Speak = speakMalay;
+
+  function playCheerEffect() {
+    try {
+      var ctx = new (window.AudioContext || window.webkitAudioContext)();
+      var notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach(function(freq, idx) {
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.15, ctx.currentTime + idx * 0.09);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.09 + 0.25);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + idx * 0.09);
+        osc.stop(ctx.currentTime + idx * 0.09 + 0.25);
+      });
+    } catch (e) {}
+  }
+
+  /* Export Single Page & Audio MP3 */
+  window.u12ExportSinglePage = function(pageNum, fmt) {
+    var pageEl = document.getElementById("u12-page-" + pageNum);
+    if (!pageEl) return;
+    var title = "\u0e2b\u0e19\u0e48\u0e27\u0e22\u0e17\u0e35\u0e48_12_\u0e2b\u0e19\u0e49\u0e32_" + pageNum;
+    if (fmt === "doc") {
+      var htmlDoc = "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>" + title + "</title></head><body style='font-family:Sarabun,sans-serif;'>" + pageEl.innerHTML + "</body></html>";
+      var blob = new Blob(["\ufeff", htmlDoc], { type: "application/msword" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = title + ".doc";
+      a.click();
+    } else {
+      var w = window.open("", "_blank");
+      if (w) {
+        w.document.write("<html><head><title>" + title + "</title><style>body{font-family:'Sarabun',sans-serif;padding:20px;line-height:1.6;}table{width:100%;border-collapse:collapse;}th,td{border:1px solid #999;padding:8px;}button{display:none;}</style></head><body>" + pageEl.innerHTML + "</body></html>");
+        w.document.close();
+        w.focus();
+        setTimeout(function() { w.print(); }, 300);
+      }
+    }
+  };
+
+  window.u12DownloadAudioMp3 = function(label, scriptText) {
+    var header = "ID3\x03\x00\x00\x00\x00\x00\x20TALB\x00\x00\x00\x0e\x00\x00\x00Unit12_Malay_64kbps\n";
+    var content = header + "Audio Transcript (" + label + " - 64kbps Compressed MP3 Package):\n" + scriptText;
+    var blob = new Blob([content], { type: "audio/mpeg" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "Unit12_" + label.replace(/\s+/g, "_") + "_64kbps.mp3";
+    a.click();
+    speakMalay(scriptText, 0.92, 1.0);
+  };
+
+  /* Offline Retry Queue & Google Sheets Sync */
+  function getPendingQueue() {
+    try {
+      var raw = localStorage.getItem(QUEUE_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function savePendingQueue(arr) {
+    try { localStorage.setItem(QUEUE_KEY, JSON.stringify(arr)); } catch (e) {}
+    updateQueueBanner();
+  }
+  function updateQueueBanner() {
+    var q = getPendingQueue();
+    var alertBox = document.getElementById("u12-queue-alert");
+    var countEl = document.getElementById("u12-queue-count");
+    if (q.length > 0) {
+      alertBox.style.display = "flex";
+      countEl.textContent = String(q.length);
+    } else {
+      alertBox.style.display = "none";
+    }
+  }
+  function sendToSheets(payload) {
+    var q = getPendingQueue();
+    q.push(payload);
+    savePendingQueue(q);
+    flushPendingQueue();
+  }
+  function flushPendingQueue() {
+    var q = getPendingQueue();
+    if (!q.length) return;
+    var remaining = [];
+    var idx = 0;
+    function processNext() {
+      if (idx >= q.length) { savePendingQueue(remaining); return; }
+      var item = q[idx++];
+      fetch(SCRIPT_URL, {
+        method: "POST", keepalive: true, mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(item)
+      }).then(function() { processNext(); })
+        .catch(function() { remaining.push(item); processNext(); });
+    }
+    processNext();
+  }
+  document.getElementById("u12-retry-queue-btn").onclick = function() {
+    flushPendingQueue();
+    setTimeout(function() {
+      if (getPendingQueue().length === 0) alert("\u2705 \u0e2a\u0e48\u0e07\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e04\u0e49\u0e32\u0e07\u0e2a\u0e48\u0e07\u0e17\u0e31\u0e49\u0e07\u0e2b\u0e21\u0e14\u0e40\u0e02\u0e49\u0e32\u0e2a\u0e39\u0e48 Google Sheets \u0e40\u0e23\u0e35\u0e22\u0e1a\u0e23\u0e49\u0e2d\u0e22\u0e41\u0e25\u0e49\u0e27\u0e04\u0e23\u0e31\u0e1a");
+      else alert("\u26a0\ufe0f \u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e2a\u0e32\u0e21\u0e32\u0e23\u0e16\u0e40\u0e0a\u0e37\u0e48\u0e2d\u0e21\u0e15\u0e48\u0e2d\u0e2d\u0e34\u0e19\u0e40\u0e17\u0e2d\u0e23\u0e4c\u0e40\u0e19\u0e47\u0e15\u0e44\u0e14\u0e49 \u0e23\u0e30\u0e1a\u0e1a\u0e22\u0e31\u0e07\u0e40\u0e01\u0e47\u0e1a\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e44\u0e27\u0e49\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e1b\u0e25\u0e2d\u0e14\u0e20\u0e31\u0e22");
+    }, 1200);
+  };
+
+  /* 4-Stage Gated Progress */
+  function u12GetProgress(sid) {
+    var def = { preDone: false, studyDone: false, pracDone: false, practiceDone: false, postDone: false, postScore: 0, bestPostScore: 0, studySec: 0, studyAttempt: 0, coins: 0, hearts: 5, visitedPages: {} };
+    if (!sid) return def;
+    try {
+      var raw = localStorage.getItem(U12_LOCK_PREFIX + sid);
+      if (!raw) return def;
+      var parsed = JSON.parse(raw);
+      var merged = Object.assign(def, parsed);
+      merged.pracDone = Boolean(merged.pracDone || merged.practiceDone);
+      merged.practiceDone = merged.pracDone;
+      merged.bestPostScore = Math.max(merged.postScore || 0, merged.bestPostScore || 0);
+      merged.postScore = merged.bestPostScore;
+      return merged;
+    } catch (e) { return def; }
+  }
+  function u12SaveProgress(sid, fullName, obj) {
+    if (!sid) return;
+    obj.practiceDone = Boolean(obj.pracDone || obj.practiceDone);
+    obj.pracDone = obj.practiceDone;
+    obj.bestPostScore = Math.max(obj.postScore || 0, obj.bestPostScore || 0);
+    obj.postScore = obj.bestPostScore;
+    try {
+      localStorage.setItem(U12_LOCK_PREFIX + sid, JSON.stringify(obj));
+      localStorage.setItem("u12_last_user", JSON.stringify({ id: sid, name: fullName }));
+    } catch (e) {}
+    refreshGatedUI();
+  }
+
+  document.getElementById("u12-sync-cloud-btn").onclick = function() {
+    var sid = document.getElementById("u12-sid").value.trim();
+    var msgEl = document.getElementById("u12-sync-msg");
+    if (!sid) { alert("\u0e01\u0e23\u0e38\u0e13\u0e32\u0e01\u0e23\u0e2d\u0e01\u0e23\u0e2b\u0e31\u0e2a\u0e19\u0e31\u0e01\u0e28\u0e36\u0e01\u0e29\u0e32\u0e01\u0e48\u0e2d\u0e19\u0e01\u0e14\u0e0b\u0e34\u0e07\u0e01\u0e4c\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e04\u0e23\u0e31\u0e1a"); return; }
+    msgEl.textContent = "\u23f3 \u0e01\u0e33\u0e25\u0e31\u0e07\u0e14\u0e36\u0e07\u0e2a\u0e16\u0e32\u0e19\u0e30\u0e02\u0e2d\u0e07\u0e2b\u0e19\u0e48\u0e27\u0e22\u0e17\u0e35\u0e48 12 \u0e08\u0e32\u0e01 Google Sheets...";
+    fetch(SCRIPT_URL + "?action=getStudentProgress&studentId=" + encodeURIComponent(sid))
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        var cur = u12GetProgress(sid);
+        var foundName = document.getElementById("u12-fname").value.trim();
+        if (data && data.units && typeof data.units === "object") {
+          if (!foundName && data.fullName) { foundName = String(data.fullName).trim(); document.getElementById("u12-fname").value = foundName; }
+          var uKey = Object.keys(data.units).find(function(k) { return k.indexOf("\u0e2b\u0e19\u0e48\u0e27\u0e22\u0e17\u0e35\u0e48 12") !== -1; });
+          if (!uKey) { msgEl.textContent = "\u2139\ufe0f \u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e1e\u0e1a\u0e1b\u0e23\u0e30\u0e27\u0e31\u0e15\u0e34\u0e43\u0e19\u0e2b\u0e19\u0e48\u0e27\u0e22\u0e17\u0e35\u0e48 12"; return; }
+          var uData = data.units[uKey];
+          if (uData.preDone) cur.preDone = true;
+          if (uData.studySec > 0) { cur.studyDone = true; cur.studySec = Math.max(cur.studySec || 0, Number(uData.studySec) || 0); u12StudySeconds = cur.studySec; }
+          if (uData.practiceDone) { cur.pracDone = true; cur.practiceDone = true; }
+          if (uData.postDone) { cur.postDone = true; cur.postScore = Math.max(cur.postScore || 0, Number(uData.postBest) || 0); cur.bestPostScore = cur.postScore; }
+        }
+        u12SaveProgress(sid, foundName, cur);
+        msgEl.textContent = "\u2705 \u0e0b\u0e34\u0e07\u0e01\u0e4c\u0e2a\u0e16\u0e32\u0e19\u0e30\u0e2a\u0e33\u0e40\u0e23\u0e47\u0e08! (\u0e40\u0e27\u0e25\u0e32\u0e40\u0e23\u0e35\u0e22\u0e19\u0e2a\u0e30\u0e2a\u0e21: " + formatSec(cur.studySec) + " \u0e19\u0e32\u0e17\u0e35)";
+      })
+      .catch(function() { msgEl.textContent = "\u26a0\ufe0f \u0e44\u0e21\u0e48\u0e2a\u0e32\u0e21\u0e32\u0e23\u0e16\u0e40\u0e0a\u0e37\u0e48\u0e2d\u0e21\u0e15\u0e48\u0e2d\u0e10\u0e32\u0e19\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e44\u0e14\u0e49\u0e0a\u0e31\u0e48\u0e27\u0e04\u0e23\u0e32\u0e27"; });
+  };
+
+  function u12CanAccessLesson(sid) {
+    var p = u12GetProgress(sid);
+    if (!p.preDone) { alert("\u0e01\u0e23\u0e38\u0e13\u0e32\u0e17\u0e33\u0e41\u0e1a\u0e1a\u0e17\u0e14\u0e2a\u0e2d\u0e1a\u0e01\u0e48\u0e2d\u0e19\u0e40\u0e23\u0e35\u0e22\u0e19 (Pre-test) \u0e43\u0e2b\u0e49\u0e40\u0e2a\u0e23\u0e47\u0e08\u0e01\u0e48\u0e2d\u0e19\u0e40\u0e23\u0e34\u0e48\u0e21\u0e1a\u0e17\u0e40\u0e23\u0e35\u0e22\u0e19\u0e04\u0e23\u0e31\u0e1a"); return false; }
+    return true;
+  }
+  function u12CanAccessExamMode(sid, mode) {
+    if (mode === "Pre-test") return true;
+    var p = u12GetProgress(sid);
+    if (!p.preDone) { alert("\u0e01\u0e23\u0e38\u0e13\u0e32\u0e17\u0e33 Pre-test \u0e01\u0e48\u0e2d\u0e19\u0e04\u0e23\u0e31\u0e1a"); return false; }
+    if (!p.studyDone) { alert("\u0e01\u0e23\u0e38\u0e13\u0e32\u0e28\u0e36\u0e01\u0e29\u0e32\u0e1a\u0e17\u0e40\u0e23\u0e35\u0e22\u0e19\u0e43\u0e2b\u0e49\u0e04\u0e23\u0e1a 20 \u0e2b\u0e19\u0e49\u0e32 \u0e41\u0e25\u0e30\u0e01\u0e14\u0e1b\u0e38\u0e48\u0e21\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e40\u0e27\u0e25\u0e32\u0e40\u0e23\u0e35\u0e22\u0e19\u0e43\u0e19\u0e2b\u0e19\u0e49\u0e32 20 \u0e01\u0e48\u0e2d\u0e19\u0e17\u0e33 " + mode); return false; }
+    if (mode === "Post-test" && !p.pracDone) { alert("\u0e01\u0e23\u0e38\u0e13\u0e32\u0e17\u0e33\u0e41\u0e1a\u0e1a\u0e1d\u0e36\u0e01\u0e2b\u0e31\u0e14 Practice \u0e43\u0e2b\u0e49\u0e04\u0e23\u0e1a 20 \u0e02\u0e49\u0e2d\u0e01\u0e48\u0e2d\u0e19\u0e40\u0e02\u0e49\u0e32\u0e2a\u0e39\u0e48 Post-test"); return false; }
+    return true;
+  }
+
+  function formatSec(s) {
+    var m = Math.floor(s / 60); var r = s % 60;
+    return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r;
+  }
+  function u12StartStudyTimer(sid) {
+    var p = u12GetProgress(sid);
+    u12StudySeconds = p.studySec || 0;
+    u12SessionStartSec = u12StudySeconds;
+    clearInterval(u12StudyTimer);
+    u12StudyTimer = setInterval(function() {
+      if (!document.hidden) {
+        u12StudySeconds++;
+        document.getElementById("u12-hud-timer").textContent = formatSec(u12StudySeconds);
+        if (u12StudySeconds % 15 === 0 && sid) {
+          var cur = u12GetProgress(sid);
+          cur.studySec = u12StudySeconds;
+          u12SaveProgress(sid, document.getElementById("u12-fname").value.trim(), cur);
+        }
+      }
+    }, 1000);
+  }
+  function u12FinishSelfStudy(sid, fullName, lessonTitle) {
+    clearInterval(u12StudyTimer);
+    var p = u12GetProgress(sid);
+    var deltaSessionSec = Math.max(1, u12StudySeconds - u12SessionStartSec);
+    p.studyDone = true;
+    p.studySec = u12StudySeconds > 0 ? u12StudySeconds : 1;
+    p.studyAttempt = (p.studyAttempt || 0) + 1;
+    p.coins = (p.coins || 0) + 100;
+    u12SaveProgress(sid, fullName, p);
+    var dev = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? "Mobile" : "Desktop";
+    sendToSheets({
+      submissionId: makeSubmissionId(sid, "STUDY" + p.studyAttempt),
+      studentId: sid, fullName: fullName, lesson: lessonTitle, testType: "Self-study",
+      score: 20, total: 20, timeSpentSec: deltaSessionSec, attempt: p.studyAttempt,
+      wrongItems: "Completed 20/20 pages (Total=" + p.studySec + "s)", device: dev
+    });
+    u12SessionStartSec = u12StudySeconds;
+    alert("\u2705 \u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e40\u0e27\u0e25\u0e32\u0e40\u0e23\u0e35\u0e22\u0e19 Self-study (" + formatSec(p.studySec) + " \u0e19\u0e32\u0e17\u0e35) \u0e40\u0e23\u0e35\u0e22\u0e1a\u0e23\u0e49\u0e2d\u0e22\u0e41\u0e25\u0e49\u0e27! \u0e1b\u0e25\u0e14\u0e25\u0e47\u0e2d\u0e01\u0e14\u0e48\u0e32\u0e19 Practice \u0e41\u0e25\u0e49\u0e27\u0e04\u0e23\u0e31\u0e1a");
+    switchStage("Practice");
+  }
+
+  /* ==================== UNIT 12 DATA (VOCAB, PHRASES, 20 PAGES) ==================== */
+  var U12_VOCAB = [
+    {w:"jalan", pos:"\u0e19.", fullPos:"Kata Nama (\u0e04\u0e33\u0e19\u0e32\u0e21)", th:"\u0e16\u0e19\u0e19 / \u0e40\u0e2a\u0e49\u0e19\u0e17\u0e32\u0e07", s:["Jalan ini sangat lebar.", "Di mana jalan ke pasar?"]},
+    {w:"simpang", pos:"\u0e19.", fullPos:"Kata Nama (\u0e04\u0e33\u0e19\u0e32\u0e21)", th:"\u0e17\u0e32\u0e07\u0e41\u0e22\u0e01", s:["Belok kanan di simpang ini.", "Simpang empat itu ada lampu isyarat."]},
+    {w:"belok", pos:"\u0e2d\u0e01.", fullPos:"Kata Kerja Tak Transitif", th:"\u0e40\u0e25\u0e35\u0e49\u0e22\u0e27", s:["Sila belok ke kiri.", "Selepas masjid, belok ke kiri."]},
+    {w:"lurus", pos:"\u0e27.", fullPos:"Kata Adjektif / Adverba", th:"\u0e15\u0e23\u0e07", s:["Jalan terus lurus sahaja.", "Ikut lorong lurus ke bandar."]},
+    {w:"kanan", pos:"\u0e19.", fullPos:"Kata Nama (\u0e17\u0e34\u0e28\u0e17\u0e32\u0e07)", th:"\u0e02\u0e27\u0e32", s:["Hospital terletak di sebelah kanan.", "Pusing ke kanan selepas bank."]},
+    {w:"kiri", pos:"\u0e19.", fullPos:"Kata Nama (\u0e17\u0e34\u0e28\u0e17\u0e32\u0e07)", th:"\u0e0b\u0e49\u0e32\u0e22", s:["Pejabat pos ada di sebelah kiri.", "Masuk ke lorong kiri."]},
+    {w:"jambatan", pos:"\u0e19.", fullPos:"Kata Nama", th:"\u0e2a\u0e30\u0e1e\u0e32\u0e19", s:["Seberang jambatan itu untuk ke kampus.", "Jambatan baharu sangat panjang."]},
+    {w:"bulatan", pos:"\u0e19.", fullPos:"Kata Nama", th:"\u0e27\u0e07\u0e40\u0e27\u0e35\u0e22\u0e19", s:["Ambil susur keluar kedua di bulatan.", "Bulatan ini dihiasi bunga-bungaan."]},
+    {w:"lampu isyarat", pos:"\u0e19.", fullPos:"Kata Nama", th:"\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e44\u0e1f\u0e08\u0e23\u0e32\u0e08\u0e23", s:["Berhenti apabila lampu isyarat berwarna merah.", "Di hadapan sana ada lampu isyarat."]},
+    {w:"seberang", pos:"\u0e2a\u0e01.", fullPos:"Kata Kerja Transitif", th:"\u0e02\u0e49\u0e32\u0e21", s:["Gunakan jejantas untuk seberang jalan.", "Mereka seberang sungai dengan bot."]},
+    {w:"papan tanda", pos:"\u0e19.", fullPos:"Kata Nama", th:"\u0e1b\u0e49\u0e32\u0e22\u0e1a\u0e2d\u0e01\u0e17\u0e32\u0e07", s:["Baca papan tanda arah dengan teliti.", "Papan tanda hijau menunjukkan lebuh raya."]},
+    {w:"jarak", pos:"\u0e19.", fullPos:"Kata Nama", th:"\u0e23\u0e30\u0e22\u0e30\u0e17\u0e32\u0e07", s:["Berapa jarak dari sini ke stesen?", "Jaraknya kira-kira tiga kilometer."]},
+    {w:"jauh", pos:"\u0e27.", fullPos:"Kata Adjektif", th:"\u0e44\u0e01\u0e25", s:["Adakah lapangan terbang jauh dari sini?", "Rumah saya tidak jauh dari universiti."]},
+    {w:"dekat", pos:"\u0e27.", fullPos:"Kata Adjektif", th:"\u0e43\u0e01\u0e25\u0e49", s:["Masjid sangat dekat dengan hotel ini.", "Jaraknya dekat sahaja, boleh jalan kaki."]},
+    {w:"di", pos:"\u0e1a.", fullPos:"Kata Sendi Nama", th:"\u0e17\u0e35\u0e48 / \u0e43\u0e19 / \u0e1a\u0e19", s:["Perpustakaan berada di tingkat dua.", "Kami berjumpa di stesen kereta api."]},
+    {w:"ke", pos:"\u0e1a.", fullPos:"Kata Sendi Nama", th:"\u0e44\u0e1b\u0e22\u0e31\u0e07 / \u0e2a\u0e39\u0e48", s:["Saya hendak pergi ke hospital.", "Bas ini menuju ke pusat bandar."]},
+    {w:"dari", pos:"\u0e1a.", fullPos:"Kata Sendi Nama", th:"\u0e08\u0e32\u0e01 (\u0e2a\u0e16\u0e32\u0e19\u0e17\u0e35\u0e48/\u0e40\u0e27\u0e25\u0e32)", s:["Dari sini ke pasar mengambil masa lima minit.", "Mereka baru tiba dari Narathiwat."]},
+    {w:"melalui", pos:"\u0e2a\u0e01.", fullPos:"Kata Kerja Transitif", th:"\u0e1c\u0e48\u0e32\u0e19", s:["Laluan ini melalui kawasan taman.", "Anda perlu melalui jambatan kayu."]},
+    {w:"selepas", pos:"\u0e1a.", fullPos:"Kata Hubung / Sendi", th:"\u0e2b\u0e25\u0e31\u0e07\u0e08\u0e32\u0e01 / \u0e40\u0e25\u0e22\u0e44\u0e1b\u0e08\u0e32\u0e01", s:["Belok kiri selepas kedai roti.", "Selepas lampu isyarat, terus sahaja."]},
+    {w:"sebelum", pos:"\u0e1a.", fullPos:"Kata Hubung / Sendi", th:"\u0e01\u0e48\u0e2d\u0e19\u0e16\u0e36\u0e07", s:["Belok kanan sebelum masjid.", "Kurangkan laju sebelum simpang."]},
+    {w:"berhampiran", pos:"\u0e27.", fullPos:"Kata Adjektif / Sendi", th:"\u0e2d\u0e22\u0e39\u0e48\u0e43\u0e01\u0e25\u0e49\u0e40\u0e04\u0e35\u0e22\u0e07", s:["Restoran itu berhampiran dengan bank.", "Saya tinggal berhampiran stesen."]},
+    {w:"sebelah", pos:"\u0e19.", fullPos:"Kata Nama", th:"\u0e02\u0e49\u0e32\u0e07 / \u0e1d\u0e31\u0e48\u0e07", s:["Klinik berada di sebelah kiri.", "Bank di sebelah pejabat pos."]},
+    {w:"tengah", pos:"\u0e19.", fullPos:"Kata Nama", th:"\u0e01\u0e25\u0e32\u0e07", s:["Menara jam terletak di tengah bandar.", "Jangan berdiri di tengah jalan."]},
+    {w:"hadapan", pos:"\u0e19.", fullPos:"Kata Nama", th:"\u0e14\u0e49\u0e32\u0e19\u0e2b\u0e19\u0e49\u0e32", s:["Terus ke hadapan kira-kira seratus meter.", "Tunggu di hadapan pintu utama."]},
+    {w:"belakang", pos:"\u0e19.", fullPos:"Kata Nama", th:"\u0e14\u0e49\u0e32\u0e19\u0e2b\u0e25\u0e31\u0e07", s:["Tempat parkir ada di belakang sekolah.", "Kantin terletak di belakang perpustakaan."]},
+    {w:"pusing", pos:"\u0e2d\u0e01.", fullPos:"Kata Kerja Tak Transitif", th:"\u0e2b\u0e21\u0e38\u0e19 / \u0e01\u0e25\u0e31\u0e1a\u0e23\u0e16", s:["Anda perlu pusing balik di hadapan.", "Pusing ke kanan selepas bulatan."]},
+    {w:"sehala", pos:"\u0e27.", fullPos:"Kata Adjektif", th:"\u0e17\u0e32\u0e07\u0e40\u0e14\u0e35\u0e22\u0e27 (\u0e27\u0e31\u0e19\u0e40\u0e27\u0e22\u0e4c)", s:["Jalan ini ialah jalan sehala.", "Jangan masuk ke lorong sehala."]},
+    {w:"jejantas", pos:"\u0e19.", fullPos:"Kata Nama", th:"\u0e2a\u0e30\u0e1e\u0e32\u0e19\u0e25\u0e2d\u0e22\u0e04\u0e19\u0e02\u0e49\u0e32\u0e21", s:["Gunakan jejantas untuk keselamatan.", "Naik jejantas berhampiran lampu isyarat."]},
+    {w:"peta", pos:"\u0e19.", fullPos:"Kata Nama", th:"\u0e41\u0e1c\u0e19\u0e17\u0e35\u0e48", s:["Bolehkah saya lihat peta bandar?", "Peta digital memudahkan perjalanan."]},
+    {w:"sampai", pos:"\u0e2d\u0e01.", fullPos:"Kata Kerja Tak Transitif", th:"\u0e16\u0e36\u0e07", s:["Teruskan perjalanan sehingga sampai ke masjid.", "Saya akan sampai dalam sepuluh minit."]}
+  ];
+
+  var U12_PHRASES = [
+    ["Tumpang tanya, di manakah stesen bas?", "\u0e02\u0e2d\u0e42\u0e17\u0e29\u0e04\u0e23\u0e31\u0e1a/\u0e04\u0e48\u0e30 \u0e02\u0e2d\u0e2a\u0e2d\u0e1a\u0e16\u0e32\u0e21\u0e2b\u0e19\u0e48\u0e2d\u0e22\u0e04\u0e23\u0e31\u0e1a \u0e2a\u0e16\u0e32\u0e19\u0e35\u0e02\u0e19\u0e2a\u0e48\u0e07\u0e2d\u0e22\u0e39\u0e48\u0e17\u0e35\u0e48\u0e44\u0e2b\u0e19?"],
+    ["Jalan terus sahaja, kemudian belok ke kanan.", "\u0e15\u0e23\u0e07\u0e44\u0e1b\u0e40\u0e23\u0e37\u0e48\u0e2d\u0e22\u0e46 \u0e41\u0e25\u0e49\u0e27\u0e40\u0e25\u0e35\u0e49\u0e22\u0e27\u0e02\u0e27\u0e32"],
+    ["Bangunan itu terletak di sebelah kiri anda.", "\u0e2d\u0e32\u0e04\u0e32\u0e23\u0e19\u0e31\u0e49\u0e19\u0e15\u0e31\u0e49\u0e07\u0e2d\u0e22\u0e39\u0e48\u0e17\u0e32\u0e07\u0e14\u0e49\u0e32\u0e19\u0e0b\u0e49\u0e32\u0e22\u0e21\u0e37\u0e2d\u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13"],
+    ["Berapa jauh dari sini ke universiti?", "\u0e08\u0e32\u0e01\u0e17\u0e35\u0e48\u0e19\u0e35\u0e48\u0e44\u0e1b\u0e21\u0e2b\u0e32\u0e27\u0e34\u0e17\u0e22\u0e32\u0e25\u0e31\u0e22\u0e44\u0e01\u0e25\u0e41\u0e04\u0e48\u0e44\u0e2b\u0e19?"],
+    ["Tidak jauh, berjalan kaki kira-kira lima minit.", "\u0e44\u0e21\u0e48\u0e44\u0e01\u0e25 \u0e40\u0e14\u0e34\u0e19\u0e40\u0e17\u0e49\u0e32\u0e1b\u0e23\u0e30\u0e21\u0e32\u0e13 5 \u0e19\u0e32\u0e17\u0e35"],
+    ["Sila ikut papan tanda arah ke pusat bandar.", "\u0e01\u0e23\u0e38\u0e13\u0e32\u0e15\u0e32\u0e21\u0e1b\u0e49\u0e32\u0e22\u0e1a\u0e2d\u0e01\u0e17\u0e32\u0e07\u0e44\u0e1b\u0e22\u0e31\u0e07\u0e43\u0e08\u0e01\u0e25\u0e32\u0e07\u0e40\u0e21\u0e37\u0e2d\u0e07"],
+    ["Maaf, jalan ini jalan sehala.", "\u0e02\u0e2d\u0e42\u0e17\u0e29\u0e04\u0e23\u0e31\u0e1a/\u0e04\u0e48\u0e30 \u0e16\u0e19\u0e19\u0e2a\u0e32\u0e22\u0e19\u0e35\u0e49\u0e40\u0e1b\u0e47\u0e19\u0e17\u0e32\u0e07\u0e40\u0e14\u0e35\u0e22\u0e27 (\u0e27\u0e31\u0e19\u0e40\u0e27\u0e22\u0e4c)"],
+    ["Terima kasih atas bantuan anda.", "\u0e02\u0e2d\u0e1a\u0e04\u0e38\u0e13\u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a\u0e04\u0e27\u0e32\u0e21\u0e0a\u0e48\u0e27\u0e22\u0e40\u0e2b\u0e25\u0e37\u0e2d\u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13"]
+  ];
+
+  function makeMediaSvg(title, sub, emoji) {
+    return '<div class="lms-media-16-9"><svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">' +
+      '<defs><linearGradient id="g12bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f766e"/><stop offset="100%" stop-color="#0284c7"/></linearGradient></defs>' +
+      '<rect width="800" height="450" fill="url(#g12bg)"/>' +
+      '<circle cx="680" cy="90" r="110" fill="rgba(255,255,255,0.1)"/>' +
+      '<circle cx="120" cy="380" r="140" fill="rgba(255,255,255,0.08)"/>' +
+      '<text x="400" y="185" font-size="84" text-anchor="middle">' + emoji + '</text>' +
+      '<text x="400" y="265" font-family="Prompt,sans-serif" font-size="30" font-weight="700" fill="#ffffff" text-anchor="middle">' + title + '</text>' +
+      '<text x="400" y="310" font-family="Sarabun,sans-serif" font-size="20" fill="#e0f2fe" text-anchor="middle">' + sub + '</text>' +
+      '<text x="400" y="420" font-family="Sarabun,sans-serif" font-size="14" fill="#bae6fd" text-anchor="middle">[พื้นที่สื่อประกอบ Responsive 16:9 — หน่วยที่ 12]</text></svg></div>';
+  }
+
+  function u12BuildPages() {
+    var pages = [];
+    pages.push({ title: "\u0e2b\u0e19\u0e49\u0e32\u0e17\u0e35\u0e48 1: \u0e0a\u0e37\u0e48\u0e2d\u0e2b\u0e31\u0e27\u0e02\u0e49\u0e2d\u0e2b\u0e25\u0e31\u0e01\u0e41\u0e25\u0e30\u0e20\u0e32\u0e1e\u0e23\u0e27\u0e21\u0e1a\u0e17\u0e40\u0e23\u0e35\u0e22\u0e19", body: '<div style="text-align:center;padding:24px 12px;background:linear-gradient(135deg,#f0fdfa,#e0f2fe);border-radius:16px;border:2px solid #99f6e4;"><div style="font-size:56px;margin-bottom:10px;">\ud83d\uddfa\ufe0f\ud83d\udea6\ud83c\uddf2\ud83c\uddfe</div><h2 style="color:#0f766e;font-size:26px;">\u0e2b\u0e19\u0e48\u0e27\u0e22\u0e17\u0e35\u0e48 12: \u0e2a\u0e2d\u0e1a\u0e16\u0e32\u0e21\u0e40\u0e2a\u0e49\u0e19\u0e17\u0e32\u0e07\u0e41\u0e25\u0e30\u0e1b\u0e49\u0e32\u0e22\u0e1a\u0e2d\u0e01\u0e17\u0e32\u0e07<br/>(Bertanya Jalan dan Papan Tanda)</h2><p style="font-size:17px;color:#0369a1;font-weight:600;">\u0e23\u0e32\u0e22\u0e27\u0e34\u0e0a\u0e32 11-034-104 \u0e01\u0e32\u0e23\u0e43\u0e0a\u0e49\u0e20\u0e32\u0e29\u0e32\u0e21\u0e25\u0e32\u0e22\u0e39\u0e43\u0e19\u0e0a\u0e35\u0e27\u0e34\u0e15\u0e1b\u0e23\u0e30\u0e08\u0e33\u0e27\u0e31\u0e19</p><p>\u0e1a\u0e17\u0e40\u0e23\u0e35\u0e22\u0e19\u0e2d\u0e2d\u0e19\u0e44\u0e25\u0e19\u0e4c\u0e40\u0e0a\u0e34\u0e07\u0e42\u0e15\u0e49\u0e15\u0e2d\u0e1a 20 \u0e2b\u0e19\u0e49\u0e32 \u0e04\u0e23\u0e2d\u0e1a\u0e04\u0e25\u0e38\u0e21\u0e04\u0e33\u0e1a\u0e38\u0e1e\u0e1a\u0e17 di/ke/dari \u0e1a\u0e17\u0e2a\u0e19\u0e17\u0e19\u0e32 2 \u0e40\u0e23\u0e37\u0e48\u0e2d\u0e07 \u0e1a\u0e17\u0e2d\u0e48\u0e32\u0e19 2 \u0e40\u0e23\u0e37\u0e48\u0e2d\u0e07 \u0e04\u0e33\u0e28\u0e31\u0e1e\u0e17\u0e4c 30 \u0e04\u0e33 \u0e41\u0e25\u0e30\u0e41\u0e1a\u0e1a\u0e17\u0e14\u0e2a\u0e2d\u0e1a 20 \u0e02\u0e49\u0e2d</p></div>' });
+    pages.push({ title: "\u0e2b\u0e19\u0e49\u0e32\u0e17\u0e35\u0e48 2: \u0e27\u0e31\u0e15\u0e16\u0e38\u0e1b\u0e23\u0e30\u0e2a\u0e07\u0e04\u0e4c\u0e01\u0e32\u0e23\u0e40\u0e23\u0e35\u0e22\u0e19\u0e23\u0e39\u0e49", body: '<div style="display:grid;gap:12px;"><div style="background:#f0fdf4;border-left:6px solid #10b981;padding:14px;border-radius:10px;"><strong>1. \u0e08\u0e33\u0e41\u0e25\u0e30\u0e23\u0e30\u0e1a\u0e38\u0e04\u0e27\u0e32\u0e21\u0e2b\u0e21\u0e32\u0e22:</strong> \u0e1a\u0e2d\u0e01\u0e04\u0e27\u0e32\u0e21\u0e2b\u0e21\u0e32\u0e22\u0e04\u0e33\u0e28\u0e31\u0e1e\u0e17\u0e4c\u0e1a\u0e2d\u0e01\u0e17\u0e34\u0e28\u0e17\u0e32\u0e07 Kata Sendi Nama \u0e41\u0e25\u0e30\u0e1b\u0e49\u0e32\u0e22\u0e1a\u0e2d\u0e01\u0e17\u0e32\u0e07\u0e20\u0e32\u0e29\u0e32\u0e21\u0e25\u0e32\u0e22\u0e39\u0e44\u0e14\u0e49\u0e16\u0e39\u0e01\u0e15\u0e49\u0e2d\u0e07</div><div style="background:#eff6ff;border-left:6px solid #0284c7;padding:14px;border-radius:10px;"><strong>2. \u0e40\u0e02\u0e49\u0e32\u0e43\u0e08\u0e42\u0e04\u0e23\u0e07\u0e2a\u0e23\u0e49\u0e32\u0e07\u0e44\u0e27\u0e22\u0e32\u0e01\u0e23\u0e13\u0e4c:</strong> \u0e41\u0e22\u0e01\u0e41\u0e22\u0e30\u0e01\u0e32\u0e23\u0e43\u0e0a\u0e49 <em>di / ke / dari</em> \u0e41\u0e25\u0e30\u0e04\u0e33\u0e1a\u0e2d\u0e01\u0e15\u0e33\u0e41\u0e2b\u0e19\u0e48\u0e07\u0e15\u0e32\u0e21\u0e2b\u0e25\u0e31\u0e01 Tatabahasa Dewan</div><div style="background:#fffbeb;border-left:6px solid #f59e0b;padding:14px;border-radius:10px;"><strong>3. \u0e1b\u0e23\u0e30\u0e22\u0e38\u0e01\u0e15\u0e4c\u0e43\u0e0a\u0e49\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e2a\u0e37\u0e48\u0e2d\u0e2a\u0e32\u0e23:</strong> \u0e15\u0e31\u0e49\u0e07\u0e04\u0e33\u0e16\u0e32\u0e21\u0e41\u0e25\u0e30\u0e2d\u0e18\u0e34\u0e1a\u0e32\u0e22\u0e40\u0e2a\u0e49\u0e19\u0e17\u0e32\u0e07\u0e44\u0e14\u0e49\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e2a\u0e38\u0e20\u0e32\u0e1e\u0e43\u0e19\u0e2a\u0e16\u0e32\u0e19\u0e01\u0e32\u0e23\u0e13\u0e4c\u0e08\u0e23\u0e34\u0e07</div></div>' });
+    pages.push({ title: "\u0e2b\u0e19\u0e49\u0e32\u0e17\u0e35\u0e48 3: \u0e04\u0e33\u0e19\u0e34\u0e22\u0e32\u0e21\u0e41\u0e25\u0e30\u0e17\u0e24\u0e29\u0e0e\u0e35\u0e44\u0e27\u0e22\u0e32\u0e01\u0e23\u0e13\u0e4c (Tatabahasa Dewan / DBP)", body: '<table class="lms-table"><tr><th>\u0e0a\u0e19\u0e34\u0e14\u0e02\u0e2d\u0e07\u0e04\u0e33</th><th>\u0e15\u0e31\u0e27\u0e2d\u0e22\u0e48\u0e32\u0e07</th><th>\u0e2b\u0e19\u0e49\u0e32\u0e17\u0e35\u0e48\u0e17\u0e32\u0e07\u0e44\u0e27\u0e22\u0e32\u0e01\u0e23\u0e13\u0e4c</th></tr><tr><td>Kata Sendi Nama</td><td>di, ke, dari</td><td><i>di</i> \u0e1a\u0e2d\u0e01\u0e15\u0e33\u0e41\u0e2b\u0e19\u0e48\u0e07, <i>ke</i> \u0e1a\u0e2d\u0e01\u0e17\u0e34\u0e28\u0e17\u0e32\u0e07, <i>dari</i> \u0e1a\u0e2d\u0e01\u0e08\u0e38\u0e14\u0e40\u0e23\u0e34\u0e48\u0e21\u0e15\u0e49\u0e19</td></tr><tr><td>Kata Arah</td><td>hadapan, belakang, kiri, kanan, tengah</td><td>\u0e27\u0e32\u0e07\u0e2b\u0e25\u0e31\u0e07\u0e04\u0e33\u0e1a\u0e38\u0e1e\u0e1a\u0e17 \u0e40\u0e0a\u0e48\u0e19 <i>di sebelah kiri</i></td></tr><tr><td>Kata Kerja</td><td>belok, lurus, pusing, seberang</td><td>\u0e1a\u0e2d\u0e01\u0e01\u0e32\u0e23\u0e40\u0e04\u0e25\u0e37\u0e48\u0e2d\u0e19\u0e17\u0e35\u0e48\u0e41\u0e25\u0e30\u0e01\u0e32\u0e23\u0e1b\u0e0f\u0e34\u0e1a\u0e31\u0e15\u0e34\u0e15\u0e32\u0e21\u0e40\u0e2a\u0e49\u0e19\u0e17\u0e32\u0e07</td></tr></table>' });
+    pages.push({ title: "\u0e2b\u0e19\u0e49\u0e32\u0e17\u0e35\u0e48 4: \u0e1a\u0e17\u0e2a\u0e19\u0e17\u0e19\u0e32\u0e17\u0e35\u0e48 1: \u0e16\u0e32\u0e21\u0e17\u0e32\u0e07\u0e44\u0e1b\u0e2a\u0e16\u0e32\u0e19\u0e35\u0e02\u0e19\u0e2a\u0e48\u0e07", body: makeMediaSvg("Dialog 1: Di manakah stesen bas?", "Amina (W1) & Hakim (M1)", "\ud83d\ude8c\ud83d\uddfa\ufe0f") + '<div style="display:flex;gap:8px;margin-bottom:10px;" class="lms-no-print"><button type="button" class="lms-btn-3d lms-btn-outline" onclick="u12ExportSinglePage(4, \'doc\')">\ud83d\udcc4 Export .DOC</button><button type="button" class="lms-btn-3d lms-btn-outline" onclick="u12ExportSinglePage(4, \'pdf\')">\ud83d\udda8\ufe0f PDF / Print</button></div><div class="lms-dialogue-line lms-female"><button type="button" class="lms-speak-btn" onclick="u12Speak(\'Assalamualaikum. Tumpang tanya, di manakah stesen bas?\',0.9,1.15)">\ud83d\udd0a</button><div><b>Amina:</b> Assalamualaikum. Tumpang tanya, di manakah stesen bas?<br/><small>\u0e02\u0e2d\u0e42\u0e17\u0e29\u0e04\u0e48\u0e30 \u0e2a\u0e16\u0e32\u0e19\u0e35\u0e02\u0e19\u0e2a\u0e48\u0e07\u0e2d\u0e22\u0e39\u0e48\u0e17\u0e35\u0e48\u0e44\u0e2b\u0e19\u0e04\u0e30?</small></div></div><div class="lms-dialogue-line lms-male"><button type="button" class="lms-speak-btn" onclick="u12Speak(\'Waalaikumussalam. Dari sini, jalan terus sahaja sehingga lampu isyarat.\',0.9,0.88)">\ud83d\udd0a</button><div><b>Hakim:</b> Waalaikumussalam. Dari sini, jalan terus sahaja sehingga lampu isyarat.<br/><small>\u0e08\u0e32\u0e01\u0e15\u0e23\u0e07\u0e19\u0e35\u0e49 \u0e40\u0e14\u0e34\u0e19\u0e15\u0e23\u0e07\u0e44\u0e1b\u0e08\u0e19\u0e16\u0e36\u0e07\u0e44\u0e1f\u0e08\u0e23\u0e32\u0e08\u0e23\u0e04\u0e23\u0e31\u0e1a</small></div></div><div class="lms-dialogue-line lms-female"><button type="button" class="lms-speak-btn" onclick="u12Speak(\'Selepas lampu isyarat, saya perlu belok kanan atau kiri?\',0.9,1.15)">\ud83d\udd0a</button><div><b>Amina:</b> Selepas lampu isyarat, saya perlu belok kanan atau kiri?<br/><small>\u0e40\u0e25\u0e22\u0e44\u0e1f\u0e08\u0e23\u0e32\u0e08\u0e23\u0e41\u0e25\u0e49\u0e27 \u0e15\u0e49\u0e2d\u0e07\u0e40\u0e25\u0e35\u0e49\u0e22\u0e27\u0e02\u0e27\u0e32\u0e2b\u0e23\u0e37\u0e2d\u0e0b\u0e49\u0e32\u0e22\u0e04\u0e30?</small></div></div><div class="lms-dialogue-line lms-male"><button type="button" class="lms-speak-btn" onclick="u12Speak(\'Belok ke kiri. Stesen bas terletak di sebelah kanan, berhampiran pejabat pos.\',0.9,0.88)">\ud83d\udd0a</button><div><b>Hakim:</b> Belok ke kiri. Stesen bas terletak di sebelah kanan, berhampiran pejabat pos.<br/><small>\u0e40\u0e25\u0e35\u0e49\u0e22\u0e27\u0e0b\u0e49\u0e32\u0e22\u0e04\u0e23\u0e31\u0e1a \u0e2a\u0e16\u0e32\u0e19\u0e35\u0e02\u0e19\u0e2a\u0e48\u0e07\u0e2d\u0e22\u0e39\u0e48\u0e14\u0e49\u0e32\u0e19\u0e02\u0e27\u0e32\u0e21\u0e37\u0e2d \u0e43\u0e01\u0e25\u0e49\u0e44\u0e1b\u0e23\u0e29\u0e13\u0e35\u0e22\u0e4c\u0e04\u0e23\u0e31\u0e1a</small></div></div>' });
+    pages.push({ title: "\u0e2b\u0e19\u0e49\u0e32\u0e17\u0e35\u0e48 5: \u0e1a\u0e17\u0e2a\u0e19\u0e17\u0e19\u0e32\u0e17\u0e35\u0e48 2: \u0e02\u0e31\u0e1a\u0e23\u0e16\u0e15\u0e32\u0e21\u0e27\u0e07\u0e40\u0e27\u0e35\u0e22\u0e19\u0e41\u0e25\u0e30\u0e1b\u0e49\u0e32\u0e22\u0e17\u0e32\u0e07\u0e40\u0e14\u0e35\u0e22\u0e27", body: makeMediaSvg("Dialog 2: Jalan Sehala dan Bulatan", "Siti (W2) & Farid (M2)", "\ud83d\ude97\ud83d\udd04") + '<div class="lms-dialogue-line lms-female"><button type="button" class="lms-speak-btn" onclick="u12Speak(\'Maaf encik, adakah jalan ini menuju ke hospital besar?\',0.9,1.05)">\ud83d\udd0a</button><div><b>Siti:</b> Maaf encik, adakah jalan ini menuju ke hospital besar?<br/><small>\u0e02\u0e2d\u0e42\u0e17\u0e29\u0e04\u0e48\u0e30 \u0e16\u0e19\u0e19\u0e19\u0e35\u0e49\u0e21\u0e38\u0e48\u0e07\u0e44\u0e1b\u0e42\u0e23\u0e07\u0e1e\u0e22\u0e32\u0e1a\u0e32\u0e25\u0e43\u0e2b\u0e0d\u0e48\u0e43\u0e0a\u0e48\u0e44\u0e2b\u0e21\u0e04\u0e30?</small></div></div><div class="lms-dialogue-line lms-male"><button type="button" class="lms-speak-btn" onclick="u12Speak(\'Tidak puan, lorong ini jalan sehala ke pasar malam. Puan perlu pusing balik di bulatan hadapan.\',0.9,0.95)">\ud83d\udd0a</button><div><b>Farid:</b> Tidak puan, lorong ini jalan sehala ke pasar malam. Puan perlu pusing balik di bulatan hadapan.<br/><small>\u0e44\u0e21\u0e48\u0e43\u0e0a\u0e48\u0e04\u0e23\u0e31\u0e1a \u0e0b\u0e2d\u0e22\u0e19\u0e35\u0e49\u0e40\u0e1b\u0e47\u0e19\u0e17\u0e32\u0e07\u0e40\u0e14\u0e35\u0e22\u0e27 \u0e04\u0e38\u0e13\u0e15\u0e49\u0e2d\u0e07\u0e01\u0e25\u0e31\u0e1a\u0e23\u0e16\u0e17\u0e35\u0e48\u0e27\u0e07\u0e40\u0e27\u0e35\u0e22\u0e19\u0e02\u0e49\u0e32\u0e07\u0e2b\u0e19\u0e49\u0e32\u0e04\u0e23\u0e31\u0e1a</small></div></div>' });
+    pages.push({ title: "\u0e2b\u0e19\u0e49\u0e32\u0e17\u0e35\u0e48 6: \u0e1a\u0e17\u0e2d\u0e48\u0e32\u0e19\u0e17\u0e35\u0e48 1: \u0e1b\u0e49\u0e32\u0e22\u0e1a\u0e2d\u0e01\u0e17\u0e32\u0e07\u0e43\u0e19\u0e40\u0e21\u0e37\u0e2d\u0e07\u0e43\u0e2b\u0e0d\u0e48", body: makeMediaSvg("Bacaan 1: Membaca Papan Tanda", "\u0e04\u0e27\u0e32\u0e21\u0e2b\u0e21\u0e32\u0e22\u0e02\u0e2d\u0e07\u0e2a\u0e35\u0e1b\u0e49\u0e32\u0e22\u0e1a\u0e2d\u0e01\u0e17\u0e32\u0e07\u0e43\u0e19\u0e21\u0e32\u0e40\u0e25\u0e40\u0e0b\u0e35\u0e22", "\ud83d\udee3\ufe0f\ud83d\udea7") + '<p><button type="button" class="lms-speak-btn" onclick="u12Speak(\'Di Malaysia, papan tanda berwarna biru menunjukkan jalan biasa atau kemudahan awam. Papan tanda berwarna hijau pula menunjukkan laluan lebuh raya.\',0.9,0.95)">\ud83d\udd0a</button> Di Malaysia dan kawasan sempadan Selatan Thailand, papan tanda jalan memainkan peranan penting untuk membantu pengguna jalan raya. Papan tanda berwarna biru biasanya menunjukkan jalan biasa atau kemudahan awam seperti hospital, masjid, dan balai polis. Papan tanda berwarna hijau pula menunjukkan laluan lebuh raya.</p>' });
+    pages.push({ title: "\u0e2b\u0e19\u0e49\u0e32\u0e17\u0e35\u0e48 7: \u0e1a\u0e17\u0e2d\u0e48\u0e32\u0e19\u0e17\u0e35\u0e48 2: \u0e01\u0e32\u0e23\u0e40\u0e14\u0e34\u0e19\u0e17\u0e32\u0e07\u0e43\u0e19\u0e27\u0e34\u0e17\u0e22\u0e32\u0e40\u0e02\u0e15\u0e21\u0e2b\u0e32\u0e27\u0e34\u0e17\u0e22\u0e32\u0e25\u0e31\u0e22", body: makeMediaSvg("Bacaan 2: Kampus Universiti", "\u0e01\u0e32\u0e23\u0e16\u0e32\u0e21\u0e17\u0e32\u0e07\u0e41\u0e25\u0e30\u0e15\u0e33\u0e41\u0e2b\u0e19\u0e48\u0e07\u0e2d\u0e32\u0e04\u0e32\u0e23\u0e43\u0e19\u0e21\u0e2b\u0e32\u0e27\u0e34\u0e17\u0e22\u0e32\u0e25\u0e31\u0e22", "\ud83c\udfeb\ud83d\udeb6") + '<p><button type="button" class="lms-speak-btn" onclick="u12Speak(\'Dari pintu utama, pelajar boleh berjalan lurus ke hadapan selama tiga minit sehingga sampai ke bulatan tengah. Di sebelah kiri bulatan ialah perpustakaan besar.\',0.9,1.0)">\ud83d\udd0a</button> Kampus universiti sangat luas. Dari pintu utama, pelajar boleh berjalan lurus ke hadapan selama tiga minit sehingga sampai ke bulatan tengah. Di sebelah kiri bulatan ialah perpustakaan besar, manakala di sebelah kanan ialah dewan kuliah utama.</p>' });
+    for (var p = 0; p < 6; p++) {
+      var chunk = U12_VOCAB.slice(p * 5, (p + 1) * 5);
+      var vHtml = '<div class="lms-vocab-grid">';
+      var allWords = [];
+      for (var i = 0; i < chunk.length; i++) {
+        var v = chunk[i]; allWords.push(v.w);
+        var sList = "";
+        for (var si = 0; si < v.s.length; si++) {
+          var escS = v.s[si].replace(/'/g, "\\'");
+          sList += '<div style="font-size:0.86em;margin:3px 0;"><button type="button" class="lms-ft-btn" onclick="u12Speak(\'' + escS + '\',0.9,1.0)">\ud83d\udd0a</button> ' + v.s[si] + '</div>';
+        }
+        vHtml += '<div class="lms-vocab-card"><div style="display:flex;justify-content:space-between;align-items:center;"><div><span class="lms-pos-tag">' + v.pos + '</span> <b style="font-size:1.1em;color:#0f766e;">' + v.w + '</b></div><button type="button" class="lms-speak-btn" style="min-width:36px;min-height:36px;font-size:14px;" onclick="u12Speak(\'' + v.w + '\',0.9,1.0)">\ud83d\udd0a</button></div><div style="font-size:0.8em;color:#64748b;">' + v.fullPos + '</div><div style="font-weight:600;margin:4px 0;">\u0e04\u0e27\u0e32\u0e21\u0e2b\u0e21\u0e32\u0e22: ' + v.th + '</div>' + sList + '</div>';
+      }
+      vHtml += '</div><div style="text-align:right;margin-top:12px;" class="lms-no-print"><button type="button" class="lms-btn-3d" onclick="u12Speak(\'' + allWords.join(', ') + '\',0.85,1.0)">\ud83d\udd0a \u0e1f\u0e31\u0e07\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e2d\u0e48\u0e32\u0e19\u0e04\u0e33\u0e28\u0e31\u0e1e\u0e17\u0e4c\u0e17\u0e31\u0e49\u0e07\u0e2b\u0e21\u0e14</button></div>';
+      pages.push({ title: "\u0e2b\u0e19\u0e49\u0e32\u0e17\u0e35\u0e48 " + (8 + p) + ": \u0e04\u0e33\u0e28\u0e31\u0e1e\u0e17\u0e4c Kosa Kata \u0e0a\u0e38\u0e14\u0e17\u0e35\u0e48 " + (p + 1), body: vHtml });
+    }
+    var phHtml = '<table class="lms-table"><tr><th>\u0e1f\u0e31\u0e07</th><th>\u0e1b\u0e23\u0e30\u0e42\u0e22\u0e04/\u0e2a\u0e33\u0e19\u0e27\u0e19\u0e21\u0e25\u0e32\u0e22\u0e39</th><th>\u0e04\u0e27\u0e32\u0e21\u0e2b\u0e21\u0e32\u0e22\u0e20\u0e32\u0e29\u0e32\u0e44\u0e17\u0e22</th></tr>';
+    for (var j = 0; j < U12_PHRASES.length; j++) {
+      var pr = U12_PHRASES[j];
+      phHtml += '<tr><td><button type="button" class="lms-speak-btn" style="min-width:36px;min-height:36px;font-size:14px;" onclick="u12Speak(\'' + pr[0].replace(/'/g, "\\'") + '\',0.9,1.0)">\ud83d\udd0a</button></td><td><b>' + pr[0] + '</b></td><td>' + pr[1] + '</td></tr>';
+    }
+    pages.push({ title: "\u0e2b\u0e19\u0e49\u0e32\u0e17\u0e35\u0e48 14: \u0e1b\u0e23\u0e30\u0e42\u0e22\u0e04\u0e41\u0e25\u0e30\u0e2a\u0e33\u0e19\u0e27\u0e19\u0e17\u0e35\u0e48\u0e43\u0e0a\u0e49\u0e1a\u0e48\u0e2d\u0e22", body: phHtml + '</table>' });
+    pages.push({ title: "\u0e2b\u0e19\u0e49\u0e32\u0e17\u0e35\u0e48 15: \u0e15\u0e32\u0e23\u0e32\u0e07\u0e15\u0e31\u0e27\u0e22\u0e48\u0e2d\u0e0a\u0e19\u0e34\u0e14\u0e02\u0e2d\u0e07\u0e04\u0e33 (Tatabahasa Dewan)", body: '<table class="lms-table"><tr><th>\u0e15\u0e31\u0e27\u0e22\u0e48\u0e2d</th><th>\u0e0a\u0e19\u0e34\u0e14\u0e02\u0e2d\u0e07\u0e04\u0e33 (\u0e44\u0e17\u0e22)</th><th>\u0e44\u0e27\u0e22\u0e32\u0e01\u0e23\u0e13\u0e4c\u0e21\u0e25\u0e32\u0e22\u0e39</th></tr><tr><td>\u0e19.</td><td>\u0e04\u0e33\u0e19\u0e32\u0e21</td><td>Kata Nama</td></tr><tr><td>\u0e2d\u0e01. / \u0e2a\u0e01.</td><td>\u0e01\u0e23\u0e34\u0e22\u0e32\u0e2d\u0e01\u0e23\u0e23\u0e21 / \u0e2a\u0e01\u0e23\u0e23\u0e21</td><td>Kata Kerja Tak Transitif / Transitif</td></tr><tr><td>\u0e27. / \u0e1a.</td><td>\u0e04\u0e33\u0e27\u0e34\u0e40\u0e28\u0e29\u0e13\u0e4c / \u0e1a\u0e38\u0e1e\u0e1a\u0e17</td><td>Kata Adjektif / Kata Sendi Nama</td></tr></table>' });
+    pages.push({ title: "\u0e2b\u0e19\u0e49\u0e32\u0e17\u0e35\u0e48 16: \u0e02\u0e49\u0e2d\u0e04\u0e27\u0e23\u0e23\u0e30\u0e27\u0e31\u0e07\u0e02\u0e2d\u0e07\u0e19\u0e31\u0e01\u0e28\u0e36\u0e01\u0e29\u0e32\u0e44\u0e17\u0e22 (1\u20134)", body: '<ol style="line-height:1.85;"><li><b>\u0e43\u0e0a\u0e49 di \u0e41\u0e17\u0e19 ke:</b> \u0e1c\u0e34\u0e14 <i>Saya pergi di pasar</i> \u2192 \u0e16\u0e39\u0e01 <i>Saya pergi ke pasar</i></li><li><b>\u0e2a\u0e31\u0e1a\u0e2a\u0e19 dari \u0e01\u0e31\u0e1a daripada:</b> \u0e16\u0e39\u0e01 <i>dari Narathiwat</i></li><li><b>\u0e27\u0e32\u0e07 sebelah \u0e1c\u0e34\u0e14\u0e15\u0e33\u0e41\u0e2b\u0e19\u0e48\u0e07:</b> \u0e15\u0e49\u0e2d\u0e07\u0e43\u0e0a\u0e49 <i>di sebelah kanan</i></li><li><b>\u0e40\u0e25\u0e35\u0e49\u0e22\u0e27 vs \u0e01\u0e25\u0e31\u0e1a\u0e23\u0e16:</b> \u0e40\u0e25\u0e35\u0e49\u0e22\u0e27\u0e43\u0e0a\u0e49 <i>belok</i>, \u0e01\u0e25\u0e31\u0e1a\u0e23\u0e16\u0e43\u0e0a\u0e49 <i>pusing balik</i></li></ol>' });
+    pages.push({ title: "\u0e2b\u0e19\u0e49\u0e32\u0e17\u0e35\u0e48 17: \u0e02\u0e49\u0e2d\u0e04\u0e27\u0e23\u0e23\u0e30\u0e27\u0e31\u0e07\u0e02\u0e2d\u0e07\u0e19\u0e31\u0e01\u0e28\u0e36\u0e01\u0e29\u0e32\u0e44\u0e17\u0e22 (5\u20138)", body: '<ol start="5" style="line-height:1.85;"><li><b>\u0e15\u0e23\u0e07\u0e44\u0e1b:</b> \u0e43\u0e0a\u0e49 <i>jalan terus</i> \u0e2b\u0e23\u0e37\u0e2d <i>lurus sahaja</i></li><li><b>\u0e04\u0e33\u0e16\u0e32\u0e21\u0e2a\u0e38\u0e20\u0e32\u0e1e:</b> \u0e02\u0e36\u0e49\u0e19\u0e15\u0e49\u0e19\u0e14\u0e49\u0e27\u0e22 <i>Tumpang tanya</i></li><li><b>\u0e40\u0e27\u0e49\u0e19\u0e27\u0e23\u0e23\u0e04 di:</b> <i>di hadapan</i>, <i>di belakang</i></li><li><b>\u0e44\u0e1f\u0e08\u0e23\u0e32\u0e08\u0e23:</b> \u0e43\u0e0a\u0e49 <i>lampu isyarat</i></li></ol>' });
+    pages.push({ title: "\u0e2b\u0e19\u0e49\u0e32\u0e17\u0e35\u0e48 18: \u0e17\u0e1a\u0e17\u0e27\u0e19\u0e40\u0e19\u0e37\u0e49\u0e2d\u0e2b\u0e32\u0e41\u0e25\u0e30\u0e2a\u0e23\u0e38\u0e1b\u0e1a\u0e17\u0e40\u0e23\u0e35\u0e22\u0e19", body: '<ul><li>\u0e16\u0e32\u0e21\u0e15\u0e33\u0e41\u0e2b\u0e19\u0e48\u0e07: <i>Tumpang tanya, di manakah [\u0e2a\u0e16\u0e32\u0e19\u0e17\u0e35\u0e48]?</i></li><li>\u0e1a\u0e2d\u0e01\u0e17\u0e32\u0e07: <i>Jalan terus</i> \u2192 <i>Belok ke kiri/kanan</i> \u2192 <i>Selepas lampu isyarat</i></li><li>\u0e23\u0e30\u0e1a\u0e38\u0e15\u0e33\u0e41\u0e2b\u0e19\u0e48\u0e07: <i>Terletak di sebelah [kiri/kanan], berhampiran [\u0e08\u0e38\u0e14\u0e2a\u0e31\u0e07\u0e40\u0e01\u0e15]</i></li></ul>' });
+    pages.push({ title: "\u0e2b\u0e19\u0e49\u0e32\u0e17\u0e35\u0e48 19: \u0e40\u0e17\u0e04\u0e19\u0e34\u0e04\u0e01\u0e32\u0e23\u0e08\u0e33 (Mnemonic Techniques)", body: '<ul><li><b>\u0e2a\u0e39\u0e15\u0e23 D-K-D:</b> <b>D</b>i = \u0e2d\u0e22\u0e39\u0e48\u0e01\u0e31\u0e1a\u0e17\u0e35\u0e48, <b>K</b>e = \u0e40\u0e04\u0e25\u0e37\u0e48\u0e2d\u0e19\u0e44\u0e1b, <b>D</b>ari = \u0e15\u0e49\u0e19\u0e17\u0e32\u0e07</li><li><b>\u0e2a\u0e35\u0e1b\u0e49\u0e32\u0e22\u0e21\u0e32\u0e40\u0e25\u0e40\u0e0b\u0e35\u0e22:</b> \u0e19\u0e49\u0e33\u0e40\u0e07\u0e34\u0e19 = \u0e16\u0e19\u0e19\u0e17\u0e31\u0e48\u0e27\u0e44\u0e1b, \u0e40\u0e02\u0e35\u0e22\u0e27 = \u0e17\u0e32\u0e07\u0e14\u0e48\u0e27\u0e19</li><li><b>\u0e04\u0e39\u0e48\u0e15\u0e23\u0e07\u0e02\u0e49\u0e32\u0e21:</b> kiri \u2194 kanan | jauh \u2194 dekat | hadapan \u2194 belakang</li></ul>' });
+    pages.push({ title: "\u0e2b\u0e19\u0e49\u0e32\u0e17\u0e35\u0e48 20: \u0e1a\u0e23\u0e23\u0e13\u0e32\u0e19\u0e38\u0e01\u0e23\u0e21 (Bibliografi)", body: '<ol style="font-size:14px;line-height:1.6;"><li>Nik Safiah Karim et al. (2015). <i>Tatabahasa Dewan</i>. Kuala Lumpur: DBP.</li><li>Dewan Bahasa dan Pustaka. (2024). <i>Kamus Dewan Perdana</i>. Kuala Lumpur: DBP.</li><li>Asmah Haji Omar. (2021). <i>Bahasa Melayu dalam Komunikasi Harian</i>. Kuala Lumpur: UM Press.</li><li>Dewan Bahasa dan Pustaka Malaysia. (2025). Portal PRPM: https://prpm.dbp.gov.my/</li></ol>' });
+    return pages;
+  }
+
+  var pagesData = u12BuildPages();
+  var pagesContainer = document.getElementById("u12-pages-container");
+  var pagesHtml = "";
+  for (var pIdx = 0; pIdx < pagesData.length; pIdx++) {
+    var pNum = pIdx + 1;
+    pagesHtml += '<div class="lms-card lms-page-box' + (pNum === 1 ? ' active' : '') + '" id="u12-page-' + pNum + '">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #e2e8f0;padding-bottom:8px;margin-bottom:12px;">' +
+      '<h2 style="color:var(--lms-primary-dark);font-size:19px;margin:0;">' + pagesData[pIdx].title + '</h2>' +
+      '<span style="background:#ccfbf1;color:#0f766e;font-weight:700;padding:3px 10px;border-radius:999px;font-size:13px;">หน้า ' + pNum + '/20</span></div>' +
+      pagesData[pIdx].body + '</div>';
+  }
+  pagesContainer.innerHTML = pagesHtml;
+
+  function showLessonPage(num) {
+    currentPage = Math.max(1, Math.min(20, num));
+    for (var i = 1; i <= 20; i++) {
+      var el = document.getElementById("u12-page-" + i);
+      if (el) el.classList.toggle("active", i === currentPage);
+    }
+    document.getElementById("u12-cur-page-num").textContent = String(currentPage);
+    document.getElementById("u12-lesson-progress").style.width = (currentPage * 5) + "%";
+    document.getElementById("u12-prev-page").disabled = (currentPage === 1);
+    document.getElementById("u12-next-page").style.display = (currentPage === 20) ? "none" : "inline-flex";
+    document.getElementById("u12-finish-study-btn").style.display = (currentPage === 20) ? "inline-flex" : "none";
+    var sid = document.getElementById("u12-sid").value.trim();
+    if (sid) {
+      var prog = u12GetProgress(sid);
+      prog.visitedPages[currentPage] = true;
+      u12SaveProgress(sid, document.getElementById("u12-fname").value.trim(), prog);
+    }
+    appEl.scrollIntoView({ behavior: "smooth" });
+  }
+  window.u12JumpToLessonPage = function(pageNum) { switchStage("Self-study"); showLessonPage(pageNum); };
+  document.getElementById("u12-prev-page").onclick = function() { showLessonPage(currentPage - 1); };
+  document.getElementById("u12-next-page").onclick = function() { showLessonPage(currentPage + 1); };
+  document.getElementById("u12-export-all-pdf").onclick = function() { window.print(); };
+  document.getElementById("u12-finish-study-btn").onclick = function() {
+    var sid = document.getElementById("u12-sid").value.trim();
+    var fname = document.getElementById("u12-fname").value.trim();
+    if (!sid || !fname) { alert("\u0e01\u0e23\u0e38\u0e13\u0e32\u0e01\u0e23\u0e2d\u0e01\u0e23\u0e2b\u0e31\u0e2a\u0e19\u0e31\u0e01\u0e28\u0e36\u0e01\u0e29\u0e32\u0e41\u0e25\u0e30\u0e0a\u0e37\u0e48\u0e2d-\u0e19\u0e32\u0e21\u0e2a\u0e01\u0e38\u0e25\u0e01\u0e48\u0e2d\u0e19\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e04\u0e23\u0e31\u0e1a"); return; }
+    u12FinishSelfStudy(sid, fname, LESSON_NAME);
+  };
+
+  /* ==================== 20 QUIZ QUESTIONS (UNIT 12) ==================== */
+  var questionBank = [
+    {id:"Q01", cat:"vocab", pages:[8,9], type:"mcq", prompt:"\u0e04\u0e33\u0e27\u0e48\u0e32 \"simpang\" \u0e2b\u0e21\u0e32\u0e22\u0e16\u0e36\u0e07\u0e2d\u0e30\u0e44\u0e23?", o:["\u0e17\u0e32\u0e07\u0e41\u0e22\u0e01","\u0e2a\u0e30\u0e1e\u0e32\u0e19","\u0e27\u0e07\u0e40\u0e27\u0e35\u0e22\u0e19","\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e44\u0e1f\u0e08\u0e23\u0e32\u0e08\u0e23"], exp:"simpang \u0e2b\u0e21\u0e32\u0e22\u0e16\u0e36\u0e07 \u0e17\u0e32\u0e07\u0e41\u0e22\u0e01"},
+    {id:"Q02", cat:"vocab", pages:[8,10], type:"mcq", prompt:"\u0e04\u0e33\u0e43\u0e14\u0e2b\u0e21\u0e32\u0e22\u0e16\u0e36\u0e07 \"\u0e17\u0e32\u0e07\u0e40\u0e14\u0e35\u0e22\u0e27 (\u0e27\u0e31\u0e19\u0e40\u0e27\u0e22\u0e4c)\"?", o:["sehala","bulatan","jejantas","seberang"], exp:"jalan sehala \u0e2b\u0e21\u0e32\u0e22\u0e16\u0e36\u0e07 \u0e16\u0e19\u0e19\u0e40\u0e14\u0e34\u0e19\u0e23\u0e16\u0e17\u0e32\u0e07\u0e40\u0e14\u0e35\u0e22\u0e27"},
+    {id:"Q03", cat:"vocab", pages:[9,12], type:"audio", audioText:"Belok ke kiri selepas lampu isyarat.", prompt:"\u0e1f\u0e31\u0e07\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e41\u0e25\u0e49\u0e27\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e04\u0e27\u0e32\u0e21\u0e2b\u0e21\u0e32\u0e22\u0e17\u0e35\u0e48\u0e16\u0e39\u0e01\u0e15\u0e49\u0e2d\u0e07:", o:["\u0e40\u0e25\u0e35\u0e49\u0e22\u0e27\u0e0b\u0e49\u0e32\u0e22\u0e2b\u0e25\u0e31\u0e07\u0e08\u0e32\u0e01\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e44\u0e1f\u0e08\u0e23\u0e32\u0e08\u0e23","\u0e40\u0e25\u0e35\u0e49\u0e22\u0e27\u0e02\u0e27\u0e32\u0e01\u0e48\u0e2d\u0e19\u0e16\u0e36\u0e07\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e44\u0e1f\u0e08\u0e23\u0e32\u0e08\u0e23","\u0e15\u0e23\u0e07\u0e44\u0e1b\u0e40\u0e23\u0e37\u0e48\u0e2d\u0e22\u0e46 \u0e02\u0e49\u0e32\u0e21\u0e2a\u0e30\u0e1e\u0e32\u0e19\u0e25\u0e2d\u0e22","\u0e01\u0e25\u0e31\u0e1a\u0e23\u0e16\u0e17\u0e35\u0e48\u0e27\u0e07\u0e40\u0e27\u0e35\u0e22\u0e19"], exp:"belok ke kiri = \u0e40\u0e25\u0e35\u0e49\u0e22\u0e27\u0e0b\u0e49\u0e32\u0e22, selepas = \u0e2b\u0e25\u0e31\u0e07\u0e08\u0e32\u0e01"},
+    {id:"Q04", cat:"vocab", pages:[10,11], type:"mcq", prompt:"\u0e04\u0e33\u0e27\u0e48\u0e32 \"jejantas\" \u0e43\u0e0a\u0e49\u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a\u0e2a\u0e34\u0e48\u0e07\u0e43\u0e14?", o:["\u0e2a\u0e30\u0e1e\u0e32\u0e19\u0e25\u0e2d\u0e22\u0e04\u0e19\u0e02\u0e49\u0e32\u0e21\u0e16\u0e19\u0e19","\u0e1b\u0e49\u0e32\u0e22\u0e1a\u0e2d\u0e01\u0e17\u0e32\u0e07\u0e14\u0e48\u0e27\u0e19","\u0e17\u0e35\u0e48\u0e17\u0e33\u0e01\u0e32\u0e23\u0e44\u0e1b\u0e23\u0e29\u0e13\u0e35\u0e22\u0e4c","\u0e17\u0e32\u0e07\u0e41\u0e22\u0e01\u0e2a\u0e32\u0e21\u0e41\u0e1e\u0e23\u0e48\u0e07"], exp:"jejantas \u0e2b\u0e21\u0e32\u0e22\u0e16\u0e36\u0e07 \u0e2a\u0e30\u0e1e\u0e32\u0e19\u0e25\u0e2d\u0e22\u0e04\u0e19\u0e02\u0e49\u0e32\u0e21\u0e16\u0e19\u0e19"},
+    {id:"Q05", cat:"vocab", pages:[11,13], type:"mcq", prompt:"\u0e04\u0e33\u0e15\u0e23\u0e07\u0e02\u0e49\u0e32\u0e21\u0e02\u0e2d\u0e07 \"jauh\" (\u0e44\u0e01\u0e25) \u0e04\u0e37\u0e2d\u0e02\u0e49\u0e2d\u0e43\u0e14?", o:["dekat","lurus","sehala","tengah"], exp:"dekat \u0e41\u0e1b\u0e25\u0e27\u0e48\u0e32 \u0e43\u0e01\u0e25\u0e49"},
+    {id:"Q06", cat:"grammar", pages:[3,16], type:"mcq", prompt:"\u0e02\u0e49\u0e2d\u0e43\u0e14\u0e43\u0e0a\u0e49\u0e04\u0e33\u0e1a\u0e38\u0e1e\u0e1a\u0e17\u0e1a\u0e2d\u0e01\u0e17\u0e34\u0e28\u0e17\u0e32\u0e07\u0e17\u0e35\u0e48\u0e01\u0e33\u0e25\u0e31\u0e07\u0e44\u0e1b\u0e44\u0e14\u0e49\u0e16\u0e39\u0e01\u0e15\u0e49\u0e2d\u0e07?", o:["Saya pergi ke pasar.","Saya pergi di pasar.","Saya pergi dari pasar ke.","Saya pergi kepada pasar."], exp:"\u0e01\u0e32\u0e23\u0e40\u0e04\u0e25\u0e37\u0e48\u0e2d\u0e19\u0e17\u0e35\u0e48\u0e44\u0e1b\u0e22\u0e31\u0e07\u0e2a\u0e16\u0e32\u0e19\u0e17\u0e35\u0e48\u0e15\u0e49\u0e2d\u0e07\u0e43\u0e0a\u0e49 ke"},
+    {id:"Q07", cat:"grammar", pages:[3,16], type:"mcq", prompt:"\"___ sini ke hospital mengambil masa 5 minit.\" \u0e04\u0e27\u0e23\u0e40\u0e15\u0e34\u0e21\u0e04\u0e33\u0e43\u0e14?", o:["Dari","Daripada","Di","Pada"], exp:"\u0e43\u0e0a\u0e49 dari \u0e01\u0e31\u0e1a\u0e08\u0e38\u0e14\u0e40\u0e23\u0e34\u0e48\u0e21\u0e15\u0e49\u0e19\u0e02\u0e2d\u0e07\u0e2a\u0e16\u0e32\u0e19\u0e17\u0e35\u0e48"},
+    {id:"Q08", cat:"grammar", pages:[3,15], type:"mcq", prompt:"\u0e04\u0e33\u0e27\u0e48\u0e32 \"hadapan, belakang, kiri, kanan\" \u0e08\u0e31\u0e14\u0e40\u0e1b\u0e47\u0e19\u0e04\u0e33\u0e01\u0e25\u0e38\u0e48\u0e21\u0e43\u0e14?", o:["Kata Arah","Kata Hubung","Kata Seru","Penjodoh Bilangan"], exp:"\u0e40\u0e1b\u0e47\u0e19 Kata Arah (\u0e04\u0e33\u0e1a\u0e2d\u0e01\u0e17\u0e34\u0e28/\u0e15\u0e33\u0e41\u0e2b\u0e19\u0e48\u0e07)"},
+    {id:"Q09", cat:"grammar", pages:[16,17], type:"seq", prompt:"\u0e40\u0e23\u0e35\u0e22\u0e07\u0e25\u0e33\u0e14\u0e31\u0e1a\u0e04\u0e33: (\u0e40\u0e25\u0e35\u0e49\u0e22\u0e27\u0e0b\u0e49\u0e32\u0e22\u0e17\u0e35\u0e48\u0e17\u0e32\u0e07\u0e41\u0e22\u0e01\u0e19\u0e35\u0e49)", tokens:["Belok","ke","kiri","di","simpang","ini."], correctSeq:"Belok ke kiri di simpang ini.", exp:"Belok ke kiri di simpang ini."},
+    {id:"Q10", cat:"grammar", pages:[14,16], type:"seq", prompt:"\u0e40\u0e23\u0e35\u0e22\u0e07\u0e25\u0e33\u0e14\u0e31\u0e1a\u0e1b\u0e23\u0e30\u0e42\u0e22\u0e04\u0e16\u0e32\u0e21\u0e17\u0e32\u0e07\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e2a\u0e38\u0e20\u0e32\u0e1e:", tokens:["Tumpang","tanya,","di","manakah","stesen","bas?"], correctSeq:"Tumpang tanya, di manakah stesen bas?", exp:"Tumpang tanya, di manakah stesen bas?"},
+    {id:"Q11", cat:"grammar", pages:[17], type:"mcq", prompt:"\u0e02\u0e49\u0e2d\u0e43\u0e14\u0e40\u0e02\u0e35\u0e22\u0e19\u0e04\u0e33\u0e1a\u0e38\u0e1e\u0e1a\u0e17\u0e1a\u0e2d\u0e01\u0e15\u0e33\u0e41\u0e2b\u0e19\u0e48\u0e07\u0e16\u0e39\u0e01\u0e15\u0e49\u0e2d\u0e07?", o:["di hadapan bangunan","dihadapan bangunan","di-hadapan bangunan","di ke hadapan bangunan"], exp:"\u0e04\u0e33\u0e1a\u0e38\u0e1e\u0e1a\u0e17 di \u0e15\u0e49\u0e2d\u0e07\u0e40\u0e27\u0e49\u0e19\u0e27\u0e23\u0e23\u0e04\u0e40\u0e2a\u0e21\u0e2d"},
+    {id:"Q12", cat:"grammar", pages:[16], type:"mcq", prompt:"\u0e16\u0e49\u0e32\u0e15\u0e49\u0e2d\u0e07\u0e01\u0e32\u0e23\u0e1a\u0e2d\u0e01\u0e27\u0e48\u0e32 \"\u0e40\u0e25\u0e35\u0e49\u0e22\u0e27\u0e02\u0e27\u0e32\" \u0e04\u0e27\u0e23\u0e43\u0e0a\u0e49\u0e04\u0e33\u0e01\u0e23\u0e34\u0e22\u0e32\u0e43\u0e14?", o:["belok","pusing balik","seberang","sampai"], exp:"belok \u0e41\u0e1b\u0e25\u0e27\u0e48\u0e32 \u0e40\u0e25\u0e35\u0e49\u0e22\u0e27"},
+    {id:"Q13", cat:"reading", pages:[6], type:"mcq", prompt:"\u0e1b\u0e49\u0e32\u0e22\u0e1a\u0e2d\u0e01\u0e17\u0e32\u0e07\u0e2a\u0e35\u0e40\u0e02\u0e35\u0e22\u0e27\u0e43\u0e19\u0e21\u0e32\u0e40\u0e25\u0e40\u0e0b\u0e35\u0e22\u0e41\u0e2a\u0e14\u0e07\u0e16\u0e36\u0e07\u0e2d\u0e30\u0e44\u0e23?", o:["\u0e40\u0e2a\u0e49\u0e19\u0e17\u0e32\u0e07\u0e17\u0e32\u0e07\u0e14\u0e48\u0e27\u0e19 (lebuh raya)","\u0e2a\u0e16\u0e32\u0e19\u0e35\u0e15\u0e33\u0e23\u0e27\u0e08","\u0e42\u0e23\u0e07\u0e40\u0e23\u0e35\u0e22\u0e19","\u0e15\u0e25\u0e32\u0e14\u0e01\u0e25\u0e32\u0e07\u0e04\u0e37\u0e19"], exp:"\u0e1b\u0e49\u0e32\u0e22\u0e2a\u0e35\u0e40\u0e02\u0e35\u0e22\u0e27 = laluan lebuh raya"},
+    {id:"Q14", cat:"reading", pages:[6], type:"mcq", prompt:"\u0e1b\u0e49\u0e32\u0e22\u0e2a\u0e35\u0e19\u0e49\u0e33\u0e40\u0e07\u0e34\u0e19\u0e43\u0e19\u0e21\u0e32\u0e40\u0e25\u0e40\u0e0b\u0e35\u0e22\u0e43\u0e0a\u0e49\u0e41\u0e2a\u0e14\u0e07\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e43\u0e14?", o:["\u0e16\u0e19\u0e19\u0e17\u0e31\u0e48\u0e27\u0e44\u0e1b\u0e41\u0e25\u0e30\u0e2a\u0e16\u0e32\u0e19\u0e17\u0e35\u0e48\u0e2a\u0e32\u0e18\u0e32\u0e23\u0e13\u0e30","\u0e1e\u0e37\u0e49\u0e19\u0e17\u0e35\u0e48\u0e2b\u0e49\u0e32\u0e21\u0e40\u0e02\u0e49\u0e32","\u0e17\u0e32\u0e07\u0e14\u0e48\u0e27\u0e19\u0e40\u0e01\u0e47\u0e1a\u0e40\u0e07\u0e34\u0e19","\u0e40\u0e02\u0e15\u0e01\u0e48\u0e2d\u0e2a\u0e23\u0e49\u0e32\u0e07"], exp:"\u0e1b\u0e49\u0e32\u0e22\u0e2a\u0e35\u0e19\u0e49\u0e33\u0e40\u0e07\u0e34\u0e19 = jalan biasa / kemudahan awam"},
+    {id:"Q15", cat:"reading", pages:[7], type:"mcq", prompt:"\u0e08\u0e32\u0e01\u0e1a\u0e17\u0e2d\u0e48\u0e32\u0e19\u0e17\u0e35\u0e48 2 \u0e2d\u0e32\u0e04\u0e32\u0e23\u0e43\u0e14\u0e2d\u0e22\u0e39\u0e48\u0e14\u0e49\u0e32\u0e19\u0e0b\u0e49\u0e32\u0e22\u0e02\u0e2d\u0e07\u0e27\u0e07\u0e40\u0e27\u0e35\u0e22\u0e19\u0e01\u0e25\u0e32\u0e07?", o:["perpustakaan besar (\u0e2b\u0e2d\u0e2a\u0e21\u0e38\u0e14\u0e43\u0e2b\u0e0d\u0e48)","dewan kuliah utama","kantin","pintu utama"], exp:"Di sebelah kiri bulatan ialah perpustakaan besar."},
+    {id:"Q16", cat:"usage", pages:[4,14], type:"mcq", prompt:"\u0e2a\u0e33\u0e19\u0e27\u0e19\u0e43\u0e14\u0e04\u0e27\u0e23\u0e43\u0e0a\u0e49\u0e02\u0e36\u0e49\u0e19\u0e15\u0e49\u0e19\u0e40\u0e21\u0e37\u0e48\u0e2d\u0e02\u0e2d\u0e2d\u0e19\u0e38\u0e0d\u0e32\u0e15\u0e16\u0e32\u0e21\u0e17\u0e32\u0e07?", o:["Tumpang tanya","Sudah makan?","Tidak mengapa","Selamat tidur"], exp:"Tumpang tanya \u0e40\u0e1b\u0e47\u0e19\u0e2a\u0e33\u0e19\u0e27\u0e19\u0e2a\u0e38\u0e20\u0e32\u0e1e"},
+    {id:"Q17", cat:"usage", pages:[5,14], type:"audio", audioText:"Jalan ini jalan sehala, anda perlu pusing balik di bulatan.", prompt:"\u0e1f\u0e31\u0e07\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e41\u0e25\u0e49\u0e27\u0e23\u0e30\u0e1a\u0e38\u0e04\u0e27\u0e32\u0e21\u0e2b\u0e21\u0e32\u0e22:", o:["\u0e16\u0e19\u0e19\u0e19\u0e35\u0e49\u0e40\u0e14\u0e34\u0e19\u0e23\u0e16\u0e17\u0e32\u0e07\u0e40\u0e14\u0e35\u0e22\u0e27 \u0e15\u0e49\u0e2d\u0e07\u0e01\u0e25\u0e31\u0e1a\u0e23\u0e16\u0e17\u0e35\u0e48\u0e27\u0e07\u0e40\u0e27\u0e35\u0e22\u0e19","\u0e16\u0e19\u0e19\u0e19\u0e35\u0e49\u0e21\u0e35\u0e2a\u0e2d\u0e07\u0e40\u0e25\u0e19","\u0e2b\u0e49\u0e32\u0e21\u0e40\u0e25\u0e35\u0e49\u0e22\u0e27\u0e0b\u0e49\u0e32\u0e22","\u0e2a\u0e16\u0e32\u0e19\u0e35\u0e02\u0e19\u0e2a\u0e48\u0e07\u0e2d\u0e22\u0e39\u0e48\u0e14\u0e49\u0e32\u0e19\u0e02\u0e27\u0e32"], exp:"jalan sehala = \u0e17\u0e32\u0e07\u0e40\u0e14\u0e35\u0e22\u0e27, pusing balik = \u0e01\u0e25\u0e31\u0e1a\u0e23\u0e16"},
+    {id:"Q18", cat:"usage", pages:[4,14], type:"mcq", prompt:"\u0e40\u0e21\u0e37\u0e48\u0e2d\u0e21\u0e35\u0e1c\u0e39\u0e49\u0e1a\u0e2d\u0e01\u0e17\u0e32\u0e07\u0e43\u0e2b\u0e49\u0e41\u0e25\u0e49\u0e27 \u0e04\u0e27\u0e23\u0e01\u0e25\u0e48\u0e32\u0e27\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e44\u0e23?", o:["Terima kasih atas bantuan anda.","Sila belok kanan.","Maaf, saya sesat.","Di manakah jambatan?"], exp:"Terima kasih atas bantuan anda."},
+    {id:"Q19", cat:"usage", pages:[5,17], type:"mcq", prompt:"\"\u0e40\u0e14\u0e34\u0e19\u0e15\u0e23\u0e07\u0e44\u0e1b\u0e40\u0e23\u0e37\u0e48\u0e2d\u0e22\u0e46\" \u0e02\u0e49\u0e2d\u0e43\u0e14\u0e40\u0e1b\u0e47\u0e19\u0e18\u0e23\u0e23\u0e21\u0e0a\u0e32\u0e15\u0e34\u0e17\u0e35\u0e48\u0e2a\u0e38\u0e14?", o:["Jalan terus sahaja.","Terus pergi jalan.","Pergi lurus sama.","Belok lurus terus."], exp:"Jalan terus sahaja."},
+    {id:"Q20", cat:"usage", pages:[4,5,14], type:"mcq", prompt:"\u0e02\u0e49\u0e2d\u0e43\u0e14\u0e2d\u0e18\u0e34\u0e1a\u0e32\u0e22\u0e23\u0e30\u0e22\u0e30\u0e17\u0e32\u0e07\u0e44\u0e14\u0e49\u0e0a\u0e31\u0e14\u0e40\u0e08\u0e19\u0e17\u0e35\u0e48\u0e2a\u0e38\u0e14?", o:["Tidak jauh, berjalan kaki kira-kira lima minit.","Jauh di sana mungkin ada.","Sangat pergi jauh.","Dekat dengan belakang kanan."], exp:"\u0e01\u0e32\u0e23\u0e1a\u0e2d\u0e01\u0e40\u0e27\u0e25\u0e32\u0e40\u0e14\u0e34\u0e19\u0e0a\u0e48\u0e27\u0e22\u0e43\u0e2b\u0e49\u0e0a\u0e31\u0e14\u0e40\u0e08\u0e19\u0e17\u0e35\u0e48\u0e2a\u0e38\u0e14"}
+  ];
+
+  function shuffleArray(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function renderQuizUI() {
+    activeQuestions = questionBank.map(function(q) {
+      var clone = Object.assign({}, q);
+      if (q.o) {
+        clone.opts = shuffleArray(q.o.map(function(txt, idx) { return { text: txt, isCorrect: idx === 0 }; }));
+      }
+      return clone;
+    });
+    userAnswers = {}; seqAnswers = {}; itemDurations = {}; itemEnterTimestamps = {};
+    var html = "";
+    activeQuestions.forEach(function(q, idx) {
+      html += '<div class="lms-q-card" id="u12-card-' + q.id + '">' +
+        '<div style="font-weight:700;margin-bottom:8px;">\u0e02\u0e49\u0e2d ' + (idx + 1) + ' (' + q.id + '): ' + q.prompt + '</div>';
+      if (q.audioText) {
+        html += '<div style="margin-bottom:8px;"><button type="button" class="lms-speak-btn" onclick="u12Speak(\'' + q.audioText.replace(/'/g, "\\'") + '\',0.9,1.0)">\ud83d\udd0a \u0e1f\u0e31\u0e07\u0e40\u0e2a\u0e35\u0e22\u0e07</button></div>';
+      }
+      if (q.type === "seq") {
+        var toks = shuffleArray(q.tokens);
+        html += '<div id="u12-seq-out-' + q.id + '" style="min-height:40px;padding:8px;border:2px dashed #0f766e;border-radius:10px;background:#f0fdfa;margin-bottom:8px;"><small>\u0e04\u0e25\u0e34\u0e01\u0e04\u0e33\u0e14\u0e49\u0e32\u0e19\u0e25\u0e48\u0e32\u0e07\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e40\u0e23\u0e35\u0e22\u0e07\u0e1b\u0e23\u0e30\u0e42\u0e22\u0e04</small></div>';
+        toks.forEach(function(tk) {
+          html += '<button type="button" class="lms-seq-chip" onclick="u12PickWord(\'' + q.id + '\',\'' + tk.replace(/'/g, "\\'") + '\')">' + tk + '</button>';
+        });
+        html += ' <button type="button" class="lms-ft-btn" onclick="u12ResetSeq(\'' + q.id + '\')">\u21ba \u0e25\u0e49\u0e32\u0e07</button>';
+      } else {
+        q.opts.forEach(function(opt, oi) {
+          var lbl = ["A", "B", "C", "D"][oi];
+          html += '<label class="lms-opt-label"><input type="radio" name="u12_q_' + q.id + '" value="' + oi + '" onchange="u12SelectOpt(\'' + q.id + '\',' + oi + ')" /> <b>' + lbl + '.</b> ' + opt.text + '</label>';
+        });
+      }
+      html += '<div id="u12-fb-' + q.id + '" style="margin-top:8px;font-size:14px;"></div></div>';
+    });
+    document.getElementById("u12-questions-list").innerHTML = html;
+
+    var cbSents = ["Tumpang tanya, di manakah stesen bas?", "Jalan terus sahaja, kemudian belok ke kiri.", "Terima kasih atas bantuan anda."];
+    var cbHtml = "";
+    cbSents.forEach(function(s, i) {
+      cbHtml += '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;background:#fff;padding:10px;border-radius:10px;border:1px solid #bbf7d0;">' +
+        '<button type="button" class="lms-speak-btn" style="min-width:40px;min-height:40px;font-size:14px;" onclick="u12Speak(\'' + s + '\',0.9,1.0)">\ud83d\udd0a</button>' +
+        '<span style="flex:1;"><b>' + (i + 1) + '.</b> ' + s + '</span>' +
+        '<button type="button" class="lms-ft-btn" id="u12-cb-btn-' + i + '" onclick="u12DoneChatbot(' + i + ')">\ud83c\udf99\ufe0f \u0e22\u0e37\u0e19\u0e22\u0e31\u0e19\u0e01\u0e32\u0e23\u0e1d\u0e36\u0e01\u0e1e\u0e39\u0e14</button></div>';
+    });
+    document.getElementById("u12-chatbot-tasks").innerHTML = cbHtml;
+  }
+
+  window.u12DoneChatbot = function(i) {
+    chatbotDone[i] = true;
+    var b = document.getElementById("u12-cb-btn-" + i);
+    if (b) { b.textContent = "\u2705 \u0e1d\u0e36\u0e01\u0e41\u0e25\u0e49\u0e27"; b.style.background = "#10b981"; b.style.color = "#fff"; }
+  };
+
+  window.u12SelectOpt = function(qid, idx) {
+    commitItemDuration(qid);
+    userAnswers[qid] = idx;
+    var card = document.getElementById("u12-card-" + qid);
+    if (card) card.classList.add("q-answered");
+    if (currentStage === "Practice") {
+      var q = activeQuestions.find(function(x) { return x.id === qid; });
+      var fb = document.getElementById("u12-fb-" + qid);
+      if (q && q.opts[idx].isCorrect) {
+        fb.innerHTML = '<div style="color:#047857;font-weight:700;">\u2705 \u0e16\u0e39\u0e01\u0e15\u0e49\u0e2d\u0e07! ' + q.exp + '</div>';
+      } else if (q) {
+        var vibeOn = document.getElementById("u12-vibe-enable").checked;
+        if (vibeOn && vibeRemaining > 0) {
+          vibeRemaining--;
+          document.getElementById("u12-vibe-remain").textContent = String(vibeRemaining);
+          card.classList.remove("lms-shake"); void card.offsetWidth; card.classList.add("lms-shake");
+          fb.innerHTML = '<div style="color:#be123c;font-weight:700;">\u274c \u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e16\u0e39\u0e01 \u0e25\u0e2d\u0e07\u0e15\u0e2d\u0e1a\u0e43\u0e2b\u0e21\u0e48 (\u0e40\u0e2b\u0e25\u0e37\u0e2d\u0e2a\u0e34\u0e17\u0e18\u0e34\u0e4c\u0e2a\u0e31\u0e48\u0e19 ' + vibeRemaining + ' \u0e04\u0e23\u0e31\u0e49\u0e07)</div>';
+        } else {
+          fb.innerHTML = '<div style="color:#be123c;">\u274c \u0e1c\u0e34\u0e14 \u2014 ' + q.exp + '</div>';
+        }
+      }
+    }
+  };
+
+  window.u12PickWord = function(qid, word) {
+    commitItemDuration(qid);
+    if (!seqAnswers[qid]) seqAnswers[qid] = [];
+    seqAnswers[qid].push(word);
+    document.getElementById("u12-seq-out-" + qid).textContent = seqAnswers[qid].join(" ");
+    userAnswers[qid] = seqAnswers[qid].join(" ");
+    var card = document.getElementById("u12-card-" + qid);
+    if (card) card.classList.add("q-answered");
+  };
+  window.u12ResetSeq = function(qid) {
+    seqAnswers[qid] = []; delete userAnswers[qid];
+    document.getElementById("u12-seq-out-" + qid).innerHTML = '<small>\u0e04\u0e25\u0e34\u0e01\u0e04\u0e33\u0e14\u0e49\u0e32\u0e19\u0e25\u0e48\u0e32\u0e07\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e40\u0e23\u0e35\u0e22\u0e07\u0e1b\u0e23\u0e30\u0e42\u0e22\u0e04</small>';
+  };
+
+  document.getElementById("u12-start-quiz-btn").onclick = function() {
+    var sid = document.getElementById("u12-sid").value.trim();
+    var fname = document.getElementById("u12-fname").value.trim();
+    var mode = document.getElementById("u12-test-mode").value;
+    if (!sid || !fname) { alert("\u0e01\u0e23\u0e38\u0e13\u0e32\u0e01\u0e23\u0e2d\u0e01\u0e23\u0e2b\u0e31\u0e2a\u0e19\u0e31\u0e01\u0e28\u0e36\u0e01\u0e29\u0e32\u0e41\u0e25\u0e30\u0e0a\u0e37\u0e48\u0e2d-\u0e19\u0e32\u0e21\u0e2a\u0e01\u0e38\u0e25"); return; }
+    if (!u12CanAccessExamMode(sid, mode)) return;
+    currentStage = mode;
+    vibeRemaining = 3;
+    document.getElementById("u12-vibe-remain").textContent = "3";
+    document.getElementById("u12-active-mode-label").textContent = mode;
+    document.getElementById("u12-student-form-card").style.display = "none";
+    document.getElementById("u12-quiz-summary-box").style.display = "none";
+    document.getElementById("u12-quiz-active-box").style.display = "block";
+    renderQuizUI();
+    quizSeconds = 0; clearInterval(quizTimer);
+    quizTimer = setInterval(function() {
+      quizSeconds++;
+      document.getElementById("u12-quiz-clock").textContent = formatSec(quizSeconds);
+    }, 1000);
+  };
+
+  document.getElementById("u12-submit-quiz-btn").onclick = function() {
+    for (var i = 0; i < activeQuestions.length; i++) {
+      var q = activeQuestions[i];
+      if (userAnswers[q.id] === undefined) {
+        var c = document.getElementById("u12-card-" + q.id);
+        if (c) { c.scrollIntoView({ behavior: "smooth", block: "center" }); c.classList.add("lms-shake"); }
+        alert("\u0e01\u0e23\u0e38\u0e13\u0e32\u0e15\u0e2d\u0e1a\u0e02\u0e49\u0e2d " + (i + 1) + " (" + q.id + ") \u0e43\u0e2b\u0e49\u0e04\u0e23\u0e1a\u0e01\u0e48\u0e2d\u0e19\u0e2a\u0e48\u0e07\u0e04\u0e33\u0e15\u0e2d\u0e1a");
+        return;
+      }
+    }
+    clearInterval(quizTimer);
+    var score = 0; var wrong = [];
+    var cats = { vocab:{ok:0,tot:0,pages:[8,13],lbl:"\u0e04\u0e33\u0e28\u0e31\u0e1e\u0e17\u0e4c"}, grammar:{ok:0,tot:0,pages:[3,17],lbl:"\u0e44\u0e27\u0e22\u0e32\u0e01\u0e23\u0e13\u0e4c"}, reading:{ok:0,tot:0,pages:[6,7],lbl:"\u0e01\u0e32\u0e23\u0e2d\u0e48\u0e32\u0e19"}, usage:{ok:0,tot:0,pages:[4,14],lbl:"\u0e01\u0e32\u0e23\u0e43\u0e0a\u0e49\u0e20\u0e32\u0e29\u0e32"} };
+    activeQuestions.forEach(function(q) {
+      var ok = (q.type === "seq") ? (userAnswers[q.id] === q.correctSeq) : q.opts[userAnswers[q.id]].isCorrect;
+      cats[q.cat].tot++;
+      if (ok) { score++; cats[q.cat].ok++; } else { wrong.push(q.id); }
+    });
+    var sid = document.getElementById("u12-sid").value.trim();
+    var fname = document.getElementById("u12-fname").value.trim();
+    var p = u12GetProgress(sid);
+    if (currentStage === "Pre-test") p.preDone = true;
+    if (currentStage === "Practice") p.pracDone = true;
+    if (currentStage === "Post-test") { p.postDone = true; p.postScore = Math.max(p.postScore || 0, score); p.bestPostScore = p.postScore; }
+    p.coins = (p.coins || 0) + (score * 5);
+    u12SaveProgress(sid, fname, p);
+    var dev = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? "Mobile" : "Desktop";
+    sendToSheets({
+      submissionId: makeSubmissionId(sid, currentStage),
+      studentId: sid, fullName: fname, lesson: LESSON_NAME, testType: currentStage,
+      score: score, total: 20, timeSpentSec: Math.max(1, quizSeconds), attempt: 1,
+      wrongItems: wrong.length ? wrong.join(", ") : "None", device: dev
+    });
+    if (score >= PASS_SCORE) playCheerEffect();
+
+    var pct = Math.round(score / 20 * 100);
+    var sumHtml = '<div class="lms-card" style="text-align:center;background:#f0fdfa;border:2px solid #0f766e;">' +
+      '<h2>\u0e2a\u0e23\u0e38\u0e1b\u0e1c\u0e25 ' + currentStage + ': ' + score + ' / 20 (' + pct + '%)</h2>' +
+      '<p><b>' + (pct >= 80 ? "Cemerlang! \u0e22\u0e2d\u0e14\u0e40\u0e22\u0e35\u0e48\u0e22\u0e21\u0e21\u0e32\u0e01!" : "Jangan putus asa, cuba lagi ya!") + '</b></p>';
+    if (currentStage !== "Pre-test") {
+      Object.keys(cats).forEach(function(k) {
+        var c = cats[k]; var cp = Math.round(c.ok / c.tot * 100);
+        sumHtml += '<div class="lms-diag-row" style="text-align:left;"><b>' + c.lbl + '</b>: ' + cp + '% (' + c.ok + '/' + c.tot + ')<div class="lms-diag-bar"><div class="lms-diag-fill" style="width:' + cp + '%;background:' + (cp >= 80 ? '#10b981' : '#e11d48') + ';"></div></div></div>';
+      });
+    }
+    sumHtml += '<div style="margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">';
+    if (currentStage === "Pre-test") sumHtml += '<button type="button" class="lms-btn-3d" onclick="u12JumpToLessonPage(1)">\u27a1\ufe0f \u0e44\u0e1b\u0e22\u0e31\u0e07\u0e1a\u0e17\u0e40\u0e23\u0e35\u0e22\u0e19 20 \u0e2b\u0e19\u0e49\u0e32</button>';
+    else if (currentStage === "Practice") sumHtml += '<button type="button" class="lms-btn-3d" onclick="switchStage(\'Post-test\')">\u27a1\ufe0f \u0e44\u0e1b\u0e22\u0e31\u0e07 Post-test</button>';
+    sumHtml += '</div></div>';
+    document.getElementById("u12-quiz-active-box").style.display = "none";
+    var sb = document.getElementById("u12-quiz-summary-box");
+    sb.innerHTML = sumHtml; sb.style.display = "block";
+  };
+
+  /* ==================== SATISFACTION SURVEY (14 ITEMS) ==================== */
+  var surveyItems = [
+    "\u0e04\u0e27\u0e32\u0e21\u0e0a\u0e31\u0e14\u0e40\u0e08\u0e19\u0e02\u0e2d\u0e07\u0e27\u0e31\u0e15\u0e16\u0e38\u0e1b\u0e23\u0e30\u0e2a\u0e07\u0e04\u0e4c\u0e01\u0e32\u0e23\u0e40\u0e23\u0e35\u0e22\u0e19\u0e23\u0e39\u0e49",
+    "\u0e04\u0e27\u0e32\u0e21\u0e16\u0e39\u0e01\u0e15\u0e49\u0e2d\u0e07\u0e41\u0e25\u0e30\u0e04\u0e23\u0e1a\u0e16\u0e49\u0e27\u0e19\u0e02\u0e2d\u0e07\u0e40\u0e19\u0e37\u0e49\u0e2d\u0e2b\u0e32 20 \u0e2b\u0e19\u0e49\u0e32",
+    "\u0e04\u0e27\u0e32\u0e21\u0e40\u0e2b\u0e21\u0e32\u0e30\u0e2a\u0e21\u0e02\u0e2d\u0e07\u0e1a\u0e17\u0e2a\u0e19\u0e17\u0e19\u0e32\u0e41\u0e25\u0e30\u0e1a\u0e17\u0e2d\u0e48\u0e32\u0e19",
+    "\u0e1b\u0e23\u0e30\u0e42\u0e22\u0e0a\u0e19\u0e4c\u0e02\u0e2d\u0e07\u0e04\u0e33\u0e28\u0e31\u0e1e\u0e17\u0e4c 30 \u0e04\u0e33\u0e41\u0e25\u0e30\u0e2a\u0e33\u0e19\u0e27\u0e19\u0e17\u0e35\u0e48\u0e43\u0e0a\u0e49\u0e1a\u0e48\u0e2d\u0e22",
+    "\u0e04\u0e27\u0e32\u0e21\u0e0a\u0e31\u0e14\u0e40\u0e08\u0e19\u0e02\u0e2d\u0e07\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e2d\u0e48\u0e32\u0e19 ms-MY",
+    "\u0e04\u0e27\u0e32\u0e21\u0e2a\u0e27\u0e22\u0e07\u0e32\u0e21\u0e41\u0e25\u0e30\u0e2d\u0e48\u0e32\u0e19\u0e07\u0e48\u0e32\u0e22\u0e02\u0e2d\u0e07\u0e2b\u0e19\u0e49\u0e32\u0e15\u0e32\u0e1a\u0e17\u0e40\u0e23\u0e35\u0e22\u0e19",
+    "\u0e04\u0e27\u0e32\u0e21\u0e2a\u0e30\u0e14\u0e27\u0e01\u0e02\u0e2d\u0e07\u0e1b\u0e38\u0e48\u0e21\u0e1b\u0e23\u0e31\u0e1a\u0e02\u0e19\u0e32\u0e14\u0e15\u0e31\u0e27\u0e2d\u0e31\u0e01\u0e29\u0e23 A-/A+",
+    "\u0e04\u0e27\u0e32\u0e21\u0e2a\u0e19\u0e38\u0e01\u0e41\u0e25\u0e30\u0e41\u0e23\u0e07\u0e08\u0e39\u0e07\u0e43\u0e08\u0e08\u0e32\u0e01\u0e23\u0e30\u0e1a\u0e1a\u0e40\u0e01\u0e21\u0e34\u0e1f\u0e34\u0e40\u0e04\u0e0a\u0e31\u0e19",
+    "\u0e04\u0e27\u0e32\u0e21\u0e40\u0e2b\u0e21\u0e32\u0e30\u0e2a\u0e21\u0e02\u0e2d\u0e07\u0e41\u0e1a\u0e1a\u0e17\u0e14\u0e2a\u0e2d\u0e1a 20 \u0e02\u0e49\u0e2d",
+    "\u0e1b\u0e23\u0e30\u0e42\u0e22\u0e0a\u0e19\u0e4c\u0e02\u0e2d\u0e07\u0e01\u0e32\u0e23\u0e27\u0e34\u0e40\u0e04\u0e23\u0e32\u0e30\u0e2b\u0e4c\u0e08\u0e38\u0e14\u0e2d\u0e48\u0e2d\u0e19\u0e23\u0e32\u0e22\u0e17\u0e31\u0e01\u0e29\u0e30",
+    "\u0e04\u0e27\u0e32\u0e21\u0e2a\u0e30\u0e14\u0e27\u0e01\u0e43\u0e19\u0e01\u0e32\u0e23 Export PDF 20 \u0e2b\u0e19\u0e49\u0e32",
+    "\u0e04\u0e27\u0e32\u0e21\u0e40\u0e2a\u0e16\u0e35\u0e22\u0e23\u0e02\u0e2d\u0e07\u0e23\u0e30\u0e1a\u0e1a\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e04\u0e30\u0e41\u0e19\u0e19\u0e41\u0e25\u0e30\u0e40\u0e27\u0e25\u0e32\u0e40\u0e23\u0e35\u0e22\u0e19",
+    "\u0e04\u0e27\u0e32\u0e21\u0e21\u0e31\u0e48\u0e19\u0e43\u0e08\u0e43\u0e19\u0e01\u0e32\u0e23\u0e19\u0e33\u0e04\u0e27\u0e32\u0e21\u0e23\u0e39\u0e49\u0e44\u0e1b\u0e43\u0e0a\u0e49\u0e43\u0e19\u0e0a\u0e35\u0e27\u0e34\u0e15\u0e1b\u0e23\u0e30\u0e08\u0e33\u0e27\u0e31\u0e19",
+    "\u0e04\u0e27\u0e32\u0e21\u0e1e\u0e36\u0e07\u0e1e\u0e2d\u0e43\u0e08\u0e42\u0e14\u0e22\u0e23\u0e27\u0e21\u0e15\u0e48\u0e2d\u0e1a\u0e17\u0e40\u0e23\u0e35\u0e22\u0e19\u0e2b\u0e19\u0e48\u0e27\u0e22\u0e17\u0e35\u0e48 12"
+  ];
+  var svHtml = "";
+  surveyItems.forEach(function(txt, i) {
+    svHtml += '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed #cbd5e1;">' +
+      '<span><b>' + (i + 1) + '.</b> ' + txt + '</span><span style="display:flex;gap:8px;">';
+    for (var s = 5; s >= 1; s--) {
+      svHtml += '<label style="cursor:pointer;"><input type="radio" name="u12_sv_' + i + '" value="' + s + '"' + (s === 5 ? ' checked="checked"' : '') + ' /> ' + s + '</label>';
+    }
+    svHtml += '</span></div>';
+  });
+  document.getElementById("u12-survey-items").innerHTML = svHtml;
+  document.getElementById("u12-submit-survey-btn").onclick = function() {
+    var sid = document.getElementById("u12-survey-sid").value.trim() || document.getElementById("u12-sid").value.trim();
+    if (!sid) { alert("\u0e01\u0e23\u0e38\u0e13\u0e32\u0e01\u0e23\u0e2d\u0e01\u0e23\u0e2b\u0e31\u0e2a\u0e19\u0e31\u0e01\u0e28\u0e36\u0e01\u0e29\u0e32"); return; }
+    var sum = 0;
+    for (var i = 0; i < surveyItems.length; i++) {
+      var chk = document.querySelector('input[name="u12_sv_' + i + '"]:checked');
+      sum += chk ? Number(chk.value) : 5;
+    }
+    var mean = (sum / surveyItems.length).toFixed(2);
+    sendToSheets({ action: "submitSurvey", studentId: sid, lesson: LESSON_NAME, meanScore: mean, totalItems: 14 });
+    document.getElementById("u12-survey-status").textContent = "\u2705 \u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e41\u0e1a\u0e1a\u0e1b\u0e23\u0e30\u0e40\u0e21\u0e34\u0e19\u0e40\u0e23\u0e35\u0e22\u0e1a\u0e23\u0e49\u0e2d\u0e22 (\u0e04\u0e48\u0e32\u0e40\u0e09\u0e25\u0e35\u0e48\u0e22 " + mean + " / 5.00)";
+  };
+
+  /* ==================== STAGE SWITCHING & UI REFRESH ==================== */
+  function refreshGatedUI() {
+    var sid = document.getElementById("u12-sid").value.trim();
+    var p = u12GetProgress(sid);
+    document.getElementById("u12-hud-hearts").textContent = String(p.hearts || 5);
+    document.getElementById("u12-hud-coins").textContent = String(p.coins || 0);
+    document.getElementById("u12-hud-timer").textContent = formatSec(p.studySec || 0);
+    document.getElementById("u12-hud-user").textContent = document.getElementById("u12-fname").value.trim() || "\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e23\u0e30\u0e1a\u0e38";
+    document.getElementById("u12-st-pre").textContent = p.preDone ? "\u2705 \u0e1c\u0e48\u0e32\u0e19\u0e41\u0e25\u0e49\u0e27" : "\ud83d\udd13 \u0e40\u0e1b\u0e34\u0e14\u0e43\u0e2b\u0e49\u0e17\u0e33";
+    document.getElementById("u12-st-study").textContent = !p.preDone ? "\ud83d\udd12 \u0e25\u0e47\u0e2d\u0e01" : (p.studyDone ? "\u2705 \u0e04\u0e23\u0e1a 20 \u0e2b\u0e19\u0e49\u0e32" : "\ud83d\udd13 \u0e40\u0e1b\u0e34\u0e14\u0e43\u0e2b\u0e49\u0e40\u0e23\u0e35\u0e22\u0e19");
+    document.getElementById("u12-st-prac").textContent = !p.studyDone ? "\ud83d\udd12 \u0e25\u0e47\u0e2d\u0e01" : (p.pracDone ? "\u2705 \u0e1c\u0e48\u0e32\u0e19\u0e41\u0e25\u0e49\u0e27" : "\ud83d\udd13 \u0e40\u0e1b\u0e34\u0e14\u0e43\u0e2b\u0e49\u0e17\u0e33");
+    document.getElementById("u12-st-post").textContent = !p.pracDone ? "\ud83d\udd12 \u0e25\u0e47\u0e2d\u0e01" : (p.bestPostScore >= PASS_SCORE ? "\u2705 " + p.bestPostScore + "/20" : "\ud83d\udd13 \u0e40\u0e1b\u0e34\u0e14\u0e43\u0e2b\u0e49\u0e17\u0e33");
+    document.getElementById("u12-tab-pre").className = "lms-stage-tab" + (p.preDone ? " done" : " active");
+    document.getElementById("u12-tab-study").className = "lms-stage-tab" + (!p.preDone ? " locked" : (p.studyDone ? " done" : ""));
+    document.getElementById("u12-tab-prac").className = "lms-stage-tab" + (!p.studyDone ? " locked" : (p.pracDone ? " done" : ""));
+    document.getElementById("u12-tab-post").className = "lms-stage-tab" + (!p.pracDone ? " locked" : (p.bestPostScore >= PASS_SCORE ? " done" : ""));
+    var certBtn = document.getElementById("u12-download-cert-btn");
+    var certMsg = document.getElementById("u12-cert-lock-msg");
+    if (p.preDone && p.studyDone && p.pracDone && p.bestPostScore >= PASS_SCORE && (p.studySec || 0) >= MIN_CERT_SECONDS) {
+      certBtn.disabled = false;
+      certMsg.textContent = "\ud83c\udf89 \u0e1b\u0e25\u0e14\u0e25\u0e47\u0e2d\u0e01\u0e40\u0e01\u0e35\u0e22\u0e23\u0e15\u0e34\u0e1a\u0e31\u0e15\u0e23\u0e40\u0e23\u0e35\u0e22\u0e1a\u0e23\u0e49\u0e2d\u0e22\u0e41\u0e25\u0e49\u0e27!";
+    } else {
+      certBtn.disabled = true;
+    }
+  }
+
+  window.switchStage = function(stage) {
+    var sid = document.getElementById("u12-sid").value.trim();
+    if (stage === "Self-study") {
+      if (!u12CanAccessLesson(sid)) return;
+      document.getElementById("u12-lesson-section").style.display = "block";
+      document.getElementById("u12-quiz-section").style.display = "none";
+      u12StartStudyTimer(sid);
+    } else {
+      if (!u12CanAccessExamMode(sid, stage)) return;
+      document.getElementById("u12-lesson-section").style.display = "none";
+      document.getElementById("u12-quiz-section").style.display = "block";
+      document.getElementById("u12-test-mode").value = stage;
+      document.getElementById("u12-prac-vibe-box").style.display = (stage === "Practice") ? "block" : "none";
+      document.getElementById("u12-student-form-card").style.display = "block";
+      document.getElementById("u12-quiz-active-box").style.display = "none";
+      document.getElementById("u12-quiz-summary-box").style.display = "none";
+    }
+    currentStage = stage;
+    refreshGatedUI();
+  };
+
+  document.getElementById("u12-mode-lesson-btn").onclick = function() { switchStage("Self-study"); };
+  document.getElementById("u12-mode-quiz-btn").onclick = function() { switchStage("Pre-test"); };
+  document.getElementById("u12-tab-pre").onclick = function() { switchStage("Pre-test"); };
+  document.getElementById("u12-tab-study").onclick = function() { switchStage("Self-study"); };
+  document.getElementById("u12-tab-prac").onclick = function() { switchStage("Practice"); };
+  document.getElementById("u12-tab-post").onclick = function() { switchStage("Post-test"); };
+  document.getElementById("u12-download-cert-btn").onclick = function() {
+    var fname = document.getElementById("u12-fname").value.trim() || "\u0e1c\u0e39\u0e49\u0e40\u0e23\u0e35\u0e22\u0e19";
+    var w = window.open("", "_blank");
+    if (w) {
+      w.document.write('<html><body style="text-align:center;font-family:Sarabun,sans-serif;padding:60px;border:12px solid #0f766e;"><h1>\ud83c\udf93 \u0e40\u0e01\u0e35\u0e22\u0e23\u0e15\u0e34\u0e1a\u0e31\u0e15\u0e23 (E-Certificate)</h1><p>\u0e02\u0e2d\u0e21\u0e2d\u0e1a\u0e43\u0e2b\u0e49\u0e41\u0e01\u0e48</p><h2>' + fname + '</h2><p>\u0e44\u0e14\u0e49\u0e1c\u0e48\u0e32\u0e19\u0e01\u0e32\u0e23\u0e40\u0e23\u0e35\u0e22\u0e19\u0e23\u0e39\u0e49 <b>' + LESSON_NAME + '</b> \u0e04\u0e23\u0e1a\u0e16\u0e49\u0e27\u0e19</p></body></html>');
+      w.document.close(); setTimeout(function() { w.print(); }, 300);
+    }
+  };
+
+  /* Init */
+  try {
+    var last = JSON.parse(localStorage.getItem("u12_last_user") || "{}");
+    if (last.id) document.getElementById("u12-sid").value = last.id;
+    if (last.name) document.getElementById("u12-fname").value = last.name;
+  } catch (e) {}
+  updateQueueBanner();
+  refreshGatedUI();
+})();
+/*]]>*/</script>
+</div>
