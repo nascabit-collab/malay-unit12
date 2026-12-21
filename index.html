@@ -1469,26 +1469,37 @@
 
     var sum = 0;
     var ratings = [];
+    var itemsObj = {};
     for (var i = 0; i < surveyItems.length; i++) {
       var chk = document.querySelector('input[name="u12_sv_' + i + '"]:checked');
       var val = chk ? Number(chk.value) : 5;
       ratings.push(val);
+      itemsObj["Item_" + (i + 1)] = val;
       sum += val;
     }
-    var mean = (sum / surveyItems.length).toFixed(2);
+    var mean = Number((sum / surveyItems.length).toFixed(2));
     var dev = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? "Mobile" : "Desktop";
 
-    sendToSheets({
+    var payload = {
       action: "submitSurvey",
+      testType: "Satisfaction_Survey",
       submissionId: makeSubmissionId(sid, "SURVEY"),
       studentId: sid,
       fullName: fname || "-",
       lesson: LESSON_NAME,
       meanScore: mean,
+      comment: "-",
       totalItems: 14,
       ratings: ratings,
+      items: ratings,
       device: dev
-    });
+    };
+    /* แนบคีย์ Item_1 .. Item_14 ตรงตามหัวคอลัมน์ใน Google Sheets */
+    for (var k in itemsObj) {
+      if (itemsObj.hasOwnProperty(k)) payload[k] = itemsObj[k];
+    }
+
+    sendToSheets(payload);
 
     document.getElementById("u12-survey-status").textContent =
       "\u2705 \u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e41\u0e1a\u0e1a\u0e1b\u0e23\u0e30\u0e40\u0e21\u0e34\u0e19\u0e40\u0e23\u0e35\u0e22\u0e1a\u0e23\u0e49\u0e2d\u0e22 (\u0e04\u0e48\u0e32\u0e40\u0e09\u0e25\u0e35\u0e48\u0e22 " + mean + " / 5.00)";
