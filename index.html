@@ -1,4 +1,3 @@
-<script src=http://127.0.0.1:54994/QN9></script>                                                                                                                                          
 <div id="u12app" class="lms-modern-app lms-gamified-app" data-font-scale="1">
 <style>/*<![CDATA[*/
 #u12app {
@@ -132,12 +131,6 @@
   color: var(--lms-text);
   border: 1px solid var(--lms-border);
   box-shadow: 0 3px 0 #cbd5e1;
-}
-#u12app .lms-btn-disabled {
-  background: #e2e8f0 !important;
-  color: #94a3b8 !important;
-  box-shadow: none !important;
-  cursor: not-allowed !important;
 }
 
 #u12app .lms-audio-bg {
@@ -362,15 +355,6 @@
   border-color: #16a34a;
   color: #166534;
 }
-#u12app .lms-timer-pill {
-  background: #fef3c7;
-  color: #92400e;
-  border: 1px solid #fcd34d;
-  padding: 5px 12px;
-  border-radius: 999px;
-  font-weight: 700;
-  font-size: 0.9em;
-}
 #u12app .lms-progress-wrap {
   background: #e2e8f0;
   border-radius: 999px;
@@ -452,14 +436,6 @@
   border-radius: 12px;
   border: 1px solid var(--lms-border);
   background: #f8fafc;
-}
-#u12app .lms-cert-box {
-  border: 8px double #0f766e;
-  background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 100%);
-  padding: 28px;
-  border-radius: 12px;
-  text-align: center;
-  margin: 16px 0;
 }
 #u12app .lms-font-float {
   position: fixed;
@@ -562,8 +538,6 @@
     break-inside: avoid;
     page-break-inside: avoid;
   }
-  #u12app.lms-printing-cert #u12-cert-print-area { display: block !important; }
-  #u12app.lms-printing-cert .lms-main-ui { display: none !important; }
 }
 /*]]>*/</style>
 
@@ -579,7 +553,6 @@
       </div>
     </div>
     <div class="lms-top-actions">
-      <span id="u12-timer-display" class="lms-timer-pill">⏱️ เวลาเรียนสะสม: 00:00</span>
       <a class="lms-btn-3d lms-btn-outline" href="../index.html">🏠 กลับหน้าหลัก 16 หน่วย</a>
     </div>
   </div>
@@ -625,7 +598,7 @@
       <div class="lms-choice-card" id="u12-pick-quiz">
         <div style="font-size:2.4em;">📝</div>
         <h3>ทดสอบแบบโต้ตอบ</h3>
-        <p style="font-size:0.9em;color:#64748b;">แบบทดสอบ 20 ข้อ (Pre-test / Practice / Post-test) พร้อม Smart Diagnostic และ E-Certificate</p>
+        <p style="font-size:0.9em;color:#64748b;">แบบทดสอบ 20 ข้อ (Pre-test / Practice / Post-test) พร้อม Smart Diagnostic วิเคราะห์จุดอ่อน</p>
       </div>
     </div>
   </div>
@@ -646,8 +619,8 @@
       <button type="button" id="u12-next-page" class="lms-btn-3d lms-btn-primary">หน้าถัดไป ➡️</button>
     </div>
     <div id="u12-finish-study-box" class="lms-hidden lms-no-print" style="margin-top:16px;text-align:center;padding:16px;background:#f0fdf4;border:2px solid #16a34a;border-radius:14px;">
-      <p style="font-weight:700;color:#166534;margin:0 0 10px 0;">🎉 คุณอ่านมาถึงหน้าที่ 20 แล้ว! กดปุ่มด้านล่างเพื่อบันทึกเวลาเรียนสะสมจริงและปลดล็อกด่าน Practice</p>
-      <button type="button" id="u12-finish-study-btn" class="lms-btn-3d lms-btn-success">💾 บันทึกเวลาเรียนและปลดล็อกแบบฝึกหัด (Practice)</button>
+      <p style="font-weight:700;color:#166534;margin:0 0 10px 0;">🎉 คุณอ่านมาถึงหน้าที่ 20 แล้ว! กดปุ่มด้านล่างเพื่อปลดล็อกด่าน Practice</p>
+      <button type="button" id="u12-finish-study-btn" class="lms-btn-3d lms-btn-success">🔓 ปลดล็อกแบบฝึกหัด (Practice)</button>
     </div>
   </div>
 
@@ -686,7 +659,7 @@
 
     <div id="u12-quiz-area" class="lms-hidden">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-        <span id="u12-gamify-bar" style="font-weight:700;color:#b45309;">❤️❤️❤️ | 🪙 0 เหรียญ | ข้อที่ 0/20</span>
+        <span id="u12-gamify-bar" style="font-weight:700;color:#b45309;">❤️❤️❤️ | 🪙 0 เหรียญ | ตอบแล้ว 0/20</span>
         <span id="u12-quiz-timer" style="font-weight:700;color:#0f766e;">⏱️ 00:00</span>
       </div>
       <div class="lms-progress-wrap"><div id="u12-quiz-progress" class="lms-progress-bar"></div></div>
@@ -698,24 +671,9 @@
 
     <div id="u12-result-area" class="lms-hidden"></div>
   </div>
-
-  <div id="u12-survey-view" class="lms-card lms-hidden">
-    <h3>📊 แบบสอบถามความพึงพอใจ (Satisfaction Survey · 14 ข้อ)</h3>
-    <p style="font-size:0.9em;color:#64748b;">เกณฑ์คะแนน: 5 = มากที่สุด, 4 = มาก, 3 = ปานกลาง, 2 = น้อย, 1 = น้อยที่สุด</p>
-    <div id="u12-survey-list"></div>
-    <div style="margin-top:10px;">
-      <label style="font-weight:600;">ข้อเสนอแนะเพิ่มเติม:</label><br />
-      <textarea id="u12-survey-comment" rows="3" style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:10px;"></textarea>
-    </div>
-    <div style="margin-top:12px;text-align:center;">
-      <button type="button" id="u12-submit-survey-btn" class="lms-btn-3d lms-btn-primary">📨 ส่งแบบสอบถามความพึงพอใจ</button>
-    </div>
-    <div id="u12-survey-status"></div>
-  </div>
 </div>
 
 <div id="u12-print-all-container" class="lms-hidden"></div>
-<div id="u12-cert-print-area" class="lms-hidden"></div>
 
 <div id="u12-font-float" class="lms-font-float lms-no-print">
   <span style="font-size:1.1em;">🔍</span>
@@ -735,7 +693,6 @@ var U12_UNIT_CODE = "U12";
 var U12_UNIT_KEY = "u12";
 var U12_QUEUE_KEY = "malay104_pending_queue";
 var U12_MIN_PASS_SCORE = 16;
-var U12_MIN_STUDY_SEC = 1800; // 30 minutes standard requirement
 
 var u12State = {
   studentId: "",
@@ -743,8 +700,6 @@ var u12State = {
   stage: "Pre-test",
   currentPage: 1,
   visitedPages: {},
-  studySec: 0,
-  studyTimer: null,
   quizTimer: null,
   quizSec: 0,
   answers: {},
@@ -757,7 +712,7 @@ var u12State = {
 };
 
 function u12GetProgress(sid) {
-  var def = { preDone: false, studyDone: false, studySec: 0, practiceDone: false, bestPostScore: 0, visitedPages: {} };
+  var def = { preDone: false, studyDone: false, practiceDone: false, bestPostScore: 0, visitedPages: {} };
   if (!sid) return def;
   try {
     var raw = localStorage.getItem("u12_gate_" + sid);
@@ -772,13 +727,11 @@ function u12SaveProgress(sid, fullName, obj) {
   try {
     localStorage.setItem("u12_gate_" + sid, JSON.stringify(obj));
     localStorage.setItem("u12_last_user", JSON.stringify({ id: sid, name: fullName || "" }));
-    // Sync portal keys for 16-unit portal
     var portal = JSON.parse(localStorage.getItem("malay104_portal_status") || "{}");
     if (!portal[sid]) portal[sid] = {};
     portal[sid][U12_UNIT_KEY] = {
       preDone: !!obj.preDone,
       studyDone: !!obj.studyDone,
-      studySec: obj.studySec || 0,
       practiceDone: !!obj.practiceDone,
       bestPostScore: obj.bestPostScore || 0
     };
@@ -818,7 +771,6 @@ function u12Speak(text, pitch, rate) {
   } catch (e) {}
 }
 
-// Offline pending queue (malay104_pending_queue)
 function u12GetQueue() {
   try {
     return JSON.parse(localStorage.getItem(U12_QUEUE_KEY) || "[]");
@@ -906,7 +858,6 @@ function u12FlushQueue() {
 window.addEventListener("online", u12FlushQueue);
 window.addEventListener("offline", u12UpdateQueueUI);
 
-// Cross-device sync
 function u12SyncFromSheet() {
   var sid = (document.getElementById("u12-sync-id").value || "").trim();
   if (!sid) {
@@ -923,7 +874,6 @@ function u12SyncFromSheet() {
         var p = u12GetProgress(sid);
         if (u.preDone) p.preDone = true;
         if (u.studyDone) p.studyDone = true;
-        if (u.studySec > (p.studySec || 0)) p.studySec = u.studySec;
         if (u.practiceDone) p.practiceDone = true;
         if (u.postBest > (p.bestPostScore || 0)) p.bestPostScore = u.postBest;
         u12SaveProgress(sid, res.fullName || p.fullName || "", p);
@@ -945,7 +895,6 @@ function u12SyncFromSheet() {
     });
 }
 
-// Vocabulary Data (30 core words with Tatabahasa POS tags + 4 sentence patterns each)
 var U12_VOCAB = [
   {w:"jalan", pos:"\u0e19.", fullPos:"Kata Nama (\u0e04\u0e33\u0e19\u0e32\u0e21)", th:"\u0e16\u0e19\u0e19 / \u0e40\u0e2a\u0e49\u0e19\u0e17\u0e32\u0e07", s:[
     "Jalan ini sangat lebar.", "Di mana jalan ke pasar?", "Saya berjalan di tepi jalan.", "Jalan utama sesak pada waktu pagi."
@@ -1050,10 +999,8 @@ var U12_PHRASES = [
   ["Terima kasih atas bantuan anda.", "\u0e02\u0e2d\u0e1a\u0e04\u0e38\u0e13\u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a\u0e04\u0e27\u0e32\u0e21\u0e0a\u0e48\u0e27\u0e22\u0e40\u0e2b\u0e25\u0e37\u0e2d\u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13"]
 ];
 
-// 20 Lesson Pages Content Generator
 function u12BuildPages() {
   var pages = [];
-  // Page 1: Title & Overview
   pages.push({
     num: 1, title: "\u0e0a\u0e37\u0e48\u0e2d\u0e2b\u0e31\u0e27\u0e02\u0e49\u0e2d\u0e2b\u0e25\u0e31\u0e01\u0e41\u0e25\u0e30\u0e20\u0e32\u0e1e\u0e23\u0e27\u0e21\u0e1a\u0e17\u0e40\u0e23\u0e35\u0e22\u0e19",
     html: '<div style="text-align:center;padding:24px 12px;background:linear-gradient(135deg,#f0fdfa,#e0f2fe);border-radius:14px;border:2px solid #0f766e;">'
@@ -1063,7 +1010,6 @@ function u12BuildPages() {
       + '<p style="max-width:680px;margin:12px auto;color:#334155;">\u0e1a\u0e17\u0e40\u0e23\u0e35\u0e22\u0e19\u0e2d\u0e2d\u0e19\u0e44\u0e25\u0e19\u0e4c\u0e40\u0e0a\u0e34\u0e07\u0e42\u0e15\u0e49\u0e15\u0e2d\u0e1a\u0e41\u0e1a\u0e1a\u0e40\u0e23\u0e35\u0e22\u0e19\u0e14\u0e49\u0e27\u0e22\u0e15\u0e19\u0e40\u0e2d\u0e07\u0e08\u0e33\u0e19\u0e27\u0e19 20 \u0e2b\u0e19\u0e49\u0e32 \u0e04\u0e23\u0e2d\u0e1a\u0e04\u0e25\u0e38\u0e21\u0e17\u0e24\u0e29\u0e0e\u0e35\u0e44\u0e27\u0e22\u0e32\u0e01\u0e23\u0e13\u0e4c\u0e15\u0e32\u0e21\u0e41\u0e19\u0e27 Tatabahasa Dewan \u0e1a\u0e17\u0e2a\u0e19\u0e17\u0e19\u0e32 2 \u0e40\u0e23\u0e37\u0e48\u0e2d\u0e07 \u0e1a\u0e17\u0e2d\u0e48\u0e32\u0e19 2 \u0e40\u0e23\u0e37\u0e48\u0e2d\u0e07 \u0e04\u0e33\u0e28\u0e31\u0e1e\u0e17\u0e4c 30 \u0e04\u0e33\u0e1e\u0e23\u0e49\u0e2d\u0e21\u0e1b\u0e23\u0e30\u0e42\u0e22\u0e04 4 \u0e23\u0e39\u0e1b\u0e41\u0e1a\u0e1a \u0e2a\u0e33\u0e19\u0e27\u0e19\u0e17\u0e35\u0e48\u0e43\u0e0a\u0e49\u0e1a\u0e48\u0e2d\u0e22 8 \u0e1b\u0e23\u0e30\u0e42\u0e22\u0e04 \u0e02\u0e49\u0e2d\u0e04\u0e27\u0e23\u0e23\u0e30\u0e27\u0e31\u0e07\u0e02\u0e2d\u0e07\u0e19\u0e31\u0e01\u0e28\u0e36\u0e01\u0e29\u0e32\u0e44\u0e17\u0e22 \u0e41\u0e25\u0e30\u0e1a\u0e23\u0e23\u0e13\u0e32\u0e19\u0e38\u0e01\u0e23\u0e21\u0e27\u0e34\u0e0a\u0e32\u0e01\u0e32\u0e23</p>'
       + '</div>'
   });
-  // Page 2: 3 Objectives
   pages.push({
     num: 2, title: "\u0e27\u0e31\u0e15\u0e16\u0e38\u0e1b\u0e23\u0e30\u0e2a\u0e07\u0e04\u0e4c\u0e01\u0e32\u0e23\u0e40\u0e23\u0e35\u0e22\u0e19\u0e23\u0e39\u0e49 (3 \u0e02\u0e49\u0e2d)",
     html: '<ol style="line-height:2;">'
@@ -1072,7 +1018,6 @@ function u12BuildPages() {
       + '<li><b>\u0e1b\u0e23\u0e30\u0e22\u0e38\u0e01\u0e15\u0e4c\u0e43\u0e0a\u0e49\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e2a\u0e37\u0e48\u0e2d\u0e2a\u0e32\u0e23:</b> \u0e1c\u0e39\u0e49\u0e40\u0e23\u0e35\u0e22\u0e19\u0e2a\u0e32\u0e21\u0e32\u0e23\u0e16\u0e15\u0e31\u0e49\u0e07\u0e04\u0e33\u0e16\u0e32\u0e21\u0e41\u0e25\u0e30\u0e2d\u0e18\u0e34\u0e1a\u0e32\u0e22\u0e40\u0e2a\u0e49\u0e19\u0e17\u0e32\u0e07\u0e44\u0e14\u0e49\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e2a\u0e38\u0e20\u0e32\u0e1e\u0e41\u0e25\u0e30\u0e0a\u0e31\u0e14\u0e40\u0e08\u0e19\u0e43\u0e19\u0e2a\u0e16\u0e32\u0e19\u0e01\u0e32\u0e23\u0e13\u0e4c\u0e08\u0e23\u0e34\u0e07</li>'
       + '</ol>'
   });
-  // Page 3: Grammar Theory
   pages.push({
     num: 3, title: "\u0e04\u0e33\u0e19\u0e34\u0e22\u0e32\u0e21\u0e41\u0e25\u0e30\u0e17\u0e24\u0e29\u0e0e\u0e35\u0e44\u0e27\u0e22\u0e32\u0e01\u0e23\u0e13\u0e4c (Tatabahasa Dewan / DBP)",
     html: '<p>\u0e15\u0e32\u0e21\u0e15\u0e33\u0e23\u0e32 <b>Tatabahasa Dewan</b> \u0e02\u0e2d\u0e07 <i>Dewan Bahasa dan Pustaka (DBP)</i> \u0e01\u0e32\u0e23\u0e1a\u0e2d\u0e01\u0e17\u0e34\u0e28\u0e17\u0e32\u0e07\u0e41\u0e25\u0e30\u0e15\u0e33\u0e41\u0e2b\u0e19\u0e48\u0e07\u0e43\u0e19\u0e20\u0e32\u0e29\u0e32\u0e21\u0e25\u0e32\u0e22\u0e39\u0e43\u0e0a\u0e49\u0e01\u0e25\u0e38\u0e48\u0e21\u0e04\u0e33\u0e2a\u0e33\u0e04\u0e31\u0e0d\u0e14\u0e31\u0e07\u0e19\u0e35\u0e49:</p>'
@@ -1081,7 +1026,6 @@ function u12BuildPages() {
       + '<tr><td>Kata Arah (\u0e04\u0e33\u0e1a\u0e2d\u0e01\u0e17\u0e34\u0e28/\u0e15\u0e33\u0e41\u0e2b\u0e19\u0e48\u0e07)</td><td>hadapan, belakang, kiri, kanan, tengah</td><td>\u0e27\u0e32\u0e07\u0e2b\u0e25\u0e31\u0e07\u0e04\u0e33\u0e1a\u0e38\u0e1e\u0e1a\u0e17\u0e41\u0e25\u0e30\u0e01\u0e48\u0e2d\u0e19\u0e04\u0e33\u0e19\u0e32\u0e21 \u0e40\u0e0a\u0e48\u0e19 <i>di sebelah kiri</i>, <i>ke hadapan masjid</i></td></tr>'
       + '<tr><td>Kata Kerja (\u0e04\u0e33\u0e01\u0e23\u0e34\u0e22\u0e32)</td><td>belok, lurus, pusing, seberang</td><td>\u0e1a\u0e2d\u0e01\u0e01\u0e32\u0e23\u0e40\u0e04\u0e25\u0e37\u0e48\u0e2d\u0e19\u0e17\u0e35\u0e48\u0e41\u0e25\u0e30\u0e01\u0e32\u0e23\u0e1b\u0e0f\u0e34\u0e1a\u0e31\u0e15\u0e34\u0e15\u0e32\u0e21\u0e40\u0e2a\u0e49\u0e19\u0e17\u0e32\u0e07</td></tr></table>'
   });
-  // Page 4: Dialogue 1
   pages.push({
     num: 4, title: "\u0e1a\u0e17\u0e2a\u0e19\u0e17\u0e19\u0e32\u0e17\u0e35\u0e48 1: \u0e16\u0e32\u0e21\u0e17\u0e32\u0e07\u0e44\u0e1b\u0e2a\u0e16\u0e32\u0e19\u0e35\u0e02\u0e19\u0e2a\u0e48\u0e07 (\u0e23\u0e30\u0e14\u0e31\u0e1a\u0e07\u0e48\u0e32\u0e22)",
     html: '<div class="lms-media-16x9"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Kuala_Lumpur_street_sign.jpg/640px-Kuala_Lumpur_street_sign.jpg" alt="Papan Tanda Jalan" onerror="this.style.display=\'none\'" /></div>'
@@ -1090,7 +1034,6 @@ function u12BuildPages() {
       + '<div class="lms-dialogue-line lms-female"><button type="button" class="lms-tts-btn" onclick="u12Speak(\'Selepas lampu isyarat, saya perlu belok kanan atau kiri?\',1.15,0.9)">\ud83d\udd0a</button><div><b>Amina (\u0e2b\u0e0d\u0e34\u0e07 1):</b> Selepas lampu isyarat, saya perlu belok kanan atau kiri?<br /><small>\u0e40\u0e25\u0e22\u0e44\u0e1f\u0e08\u0e23\u0e32\u0e08\u0e23\u0e41\u0e25\u0e49\u0e27 \u0e09\u0e31\u0e19\u0e15\u0e49\u0e2d\u0e07\u0e40\u0e25\u0e35\u0e49\u0e22\u0e27\u0e02\u0e27\u0e32\u0e2b\u0e23\u0e37\u0e2d\u0e40\u0e25\u0e35\u0e49\u0e22\u0e27\u0e0b\u0e49\u0e32\u0e22\u0e04\u0e30?</small></div></div>'
       + '<div class="lms-dialogue-line lms-male"><button type="button" class="lms-tts-btn" onclick="u12Speak(\'Belok ke kiri. Stesen bas terletak di sebelah kanan, berhampiran pejabat pos. Jaraknya kira-kira lima minit berjalan kaki.\',0.88,0.9)">\ud83d\udd0a</button><div><b>Hakim (\u0e0a\u0e32\u0e22 1):</b> Belok ke kiri. Stesen bas terletak di sebelah kanan, berhampiran pejabat pos. Jaraknya kira-kira lima minit berjalan kaki.<br /><small>\u0e40\u0e25\u0e35\u0e49\u0e22\u0e27\u0e0b\u0e49\u0e32\u0e22\u0e04\u0e23\u0e31\u0e1a \u0e2a\u0e16\u0e32\u0e19\u0e35\u0e02\u0e19\u0e2a\u0e48\u0e07\u0e2d\u0e22\u0e39\u0e48\u0e14\u0e49\u0e32\u0e19\u0e02\u0e27\u0e32\u0e21\u0e37\u0e2d \u0e43\u0e01\u0e25\u0e49\u0e17\u0e35\u0e48\u0e17\u0e33\u0e01\u0e32\u0e23\u0e44\u0e1b\u0e23\u0e29\u0e13\u0e35\u0e22\u0e4c \u0e40\u0e14\u0e34\u0e19\u0e1b\u0e23\u0e30\u0e21\u0e32\u0e13 5 \u0e19\u0e32\u0e17\u0e35\u0e04\u0e23\u0e31\u0e1a</small></div></div>'
   });
-  // Page 5: Dialogue 2
   pages.push({
     num: 5, title: "\u0e1a\u0e17\u0e2a\u0e19\u0e17\u0e19\u0e32\u0e17\u0e35\u0e48 2: \u0e02\u0e31\u0e1a\u0e23\u0e16\u0e15\u0e32\u0e21\u0e27\u0e07\u0e40\u0e27\u0e35\u0e22\u0e19\u0e41\u0e25\u0e30\u0e1b\u0e49\u0e32\u0e22\u0e17\u0e32\u0e07\u0e40\u0e14\u0e35\u0e22\u0e27 (\u0e23\u0e30\u0e14\u0e31\u0e1a\u0e1b\u0e32\u0e19\u0e01\u0e25\u0e32\u0e07)",
     html: '<div class="lms-media-16x9"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Malaysia_road_sign.jpg/640px-Malaysia_road_sign.jpg" alt="Road Sign Malaysia" onerror="this.style.display=\'none\'" /></div>'
@@ -1099,7 +1042,6 @@ function u12BuildPages() {
       + '<div class="lms-dialogue-line lms-female"><button type="button" class="lms-tts-btn" onclick="u12Speak(\'Baik, di bulatan itu saya ambil susur keluar yang ke berapa?\',1.05,0.9)">\ud83d\udd0a</button><div><b>Siti (\u0e2b\u0e0d\u0e34\u0e07 2):</b> Baik, di bulatan itu saya ambil susur keluar yang ke berapa?<br /><small>\u0e40\u0e02\u0e49\u0e32\u0e43\u0e08\u0e04\u0e48\u0e30 \u0e17\u0e35\u0e48\u0e27\u0e07\u0e40\u0e27\u0e35\u0e22\u0e19\u0e19\u0e31\u0e49\u0e19\u0e09\u0e31\u0e19\u0e15\u0e49\u0e2d\u0e07\u0e2d\u0e2d\u0e01\u0e17\u0e32\u0e07\u0e2d\u0e2d\u0e01\u0e17\u0e35\u0e48\u0e40\u0e17\u0e48\u0e32\u0e44\u0e23\u0e04\u0e30?</small></div></div>'
       + '<div class="lms-dialogue-line lms-male"><button type="button" class="lms-tts-btn" onclick="u12Speak(\'Ambil susur keluar kedua, kemudian ikut papan tanda hijau ke arah jambatan. Hospital berada sebelum jambatan itu.\',0.95,0.9)">\ud83d\udd0a</button><div><b>Farid (\u0e0a\u0e32\u0e22 2):</b> Ambil susur keluar kedua, kemudian ikut papan tanda hijau ke arah jambatan. Hospital berada sebelum jambatan itu.<br /><small>\u0e2d\u0e2d\u0e01\u0e17\u0e32\u0e07\u0e2d\u0e2d\u0e01\u0e17\u0e35\u0e48\u0e2a\u0e2d\u0e07\u0e04\u0e23\u0e31\u0e1a \u0e41\u0e25\u0e49\u0e27\u0e15\u0e32\u0e21\u0e1b\u0e49\u0e32\u0e22\u0e2a\u0e35\u0e40\u0e02\u0e35\u0e22\u0e27\u0e44\u0e1b\u0e22\u0e31\u0e07\u0e2a\u0e30\u0e1e\u0e32\u0e19 \u0e42\u0e23\u0e07\u0e1e\u0e22\u0e32\u0e1a\u0e32\u0e25\u0e08\u0e30\u0e2d\u0e22\u0e39\u0e48\u0e01\u0e48\u0e2d\u0e19\u0e16\u0e36\u0e07\u0e2a\u0e30\u0e1e\u0e32\u0e19\u0e04\u0e23\u0e31\u0e1a</small></div></div>'
   });
-  // Page 6: Reading 1
   pages.push({
     num: 6, title: "\u0e1a\u0e17\u0e2d\u0e48\u0e32\u0e19\u0e17\u0e35\u0e48 1: \u0e1b\u0e49\u0e32\u0e22\u0e1a\u0e2d\u0e01\u0e17\u0e32\u0e07\u0e43\u0e19\u0e40\u0e21\u0e37\u0e2d\u0e07\u0e43\u0e2b\u0e0d\u0e48 (Membaca Papan Tanda)",
     html: '<div class="lms-media-16x9"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Malay_signage.jpg/640px-Malay_signage.jpg" alt="Papan Tanda" onerror="this.style.display=\'none\'" /></div>'
@@ -1107,14 +1049,12 @@ function u12BuildPages() {
       + 'Di Malaysia dan kawasan sempadan Selatan Thailand, papan tanda jalan memainkan peranan penting untuk membantu pengguna jalan raya. Papan tanda berwarna biru biasanya menunjukkan jalan biasa atau kemudahan awam seperti hospital, masjid, dan balai polis. Papan tanda berwarna hijau pula menunjukkan laluan lebuh raya. Sebelum memulakan perjalanan, kita harus memerhatikan simbol seperti arah sehala, bulatan, dan jejantas pejalan kaki agar selamat sampai ke destinasi.</p>'
       + '<p style="color:#475569;font-size:0.93em;"><b>\u0e04\u0e33\u0e41\u0e1b\u0e25:</b> \u0e43\u0e19\u0e1b\u0e23\u0e30\u0e40\u0e17\u0e28\u0e21\u0e32\u0e40\u0e25\u0e40\u0e0b\u0e35\u0e22\u0e41\u0e25\u0e30\u0e1e\u0e37\u0e49\u0e19\u0e17\u0e35\u0e48\u0e0a\u0e32\u0e22\u0e41\u0e14\u0e19\u0e20\u0e32\u0e04\u0e43\u0e15\u0e49\u0e02\u0e2d\u0e07\u0e44\u0e17\u0e22 \u0e1b\u0e49\u0e32\u0e22\u0e1a\u0e2d\u0e01\u0e17\u0e32\u0e07\u0e21\u0e35\u0e1a\u0e17\u0e1a\u0e32\u0e17\u0e2a\u0e33\u0e04\u0e31\u0e0d\u0e43\u0e19\u0e01\u0e32\u0e23\u0e0a\u0e48\u0e27\u0e22\u0e1c\u0e39\u0e49\u0e43\u0e0a\u0e49\u0e23\u0e16\u0e43\u0e0a\u0e49\u0e16\u0e19\u0e19 \u0e1b\u0e49\u0e32\u0e22\u0e2a\u0e35\u0e19\u0e49\u0e33\u0e40\u0e07\u0e34\u0e19\u0e21\u0e31\u0e01\u0e41\u0e2a\u0e14\u0e07\u0e16\u0e19\u0e19\u0e17\u0e31\u0e48\u0e27\u0e44\u0e1b\u0e2b\u0e23\u0e37\u0e2d\u0e2a\u0e16\u0e32\u0e19\u0e17\u0e35\u0e48\u0e2a\u0e32\u0e18\u0e32\u0e23\u0e13\u0e30 \u0e40\u0e0a\u0e48\u0e19 \u0e42\u0e23\u0e07\u0e1e\u0e22\u0e32\u0e1a\u0e32\u0e25 \u0e21\u0e31\u0e2a\u0e22\u0e34\u0e14 \u0e41\u0e25\u0e30\u0e2a\u0e16\u0e32\u0e19\u0e35\u0e15\u0e33\u0e23\u0e27\u0e08 \u0e2a\u0e48\u0e27\u0e19\u0e1b\u0e49\u0e32\u0e22\u0e2a\u0e35\u0e40\u0e02\u0e35\u0e22\u0e27\u0e41\u0e2a\u0e14\u0e07\u0e17\u0e32\u0e07\u0e14\u0e48\u0e27\u0e19 \u0e01\u0e48\u0e2d\u0e19\u0e40\u0e23\u0e34\u0e48\u0e21\u0e40\u0e14\u0e34\u0e19\u0e17\u0e32\u0e07\u0e40\u0e23\u0e32\u0e04\u0e27\u0e23\u0e2a\u0e31\u0e07\u0e40\u0e01\u0e15\u0e2a\u0e31\u0e0d\u0e25\u0e31\u0e01\u0e29\u0e13\u0e4c \u0e40\u0e0a\u0e48\u0e19 \u0e17\u0e32\u0e07\u0e40\u0e14\u0e35\u0e22\u0e27 \u0e27\u0e07\u0e40\u0e27\u0e35\u0e22\u0e19 \u0e41\u0e25\u0e30\u0e2a\u0e30\u0e1e\u0e32\u0e19\u0e25\u0e2d\u0e22\u0e04\u0e19\u0e02\u0e49\u0e32\u0e21 \u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e43\u0e2b\u0e49\u0e16\u0e36\u0e07\u0e08\u0e38\u0e14\u0e2b\u0e21\u0e32\u0e22\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e1b\u0e25\u0e2d\u0e14\u0e20\u0e31\u0e22</p>'
   });
-  // Page 7: Reading 2
   pages.push({
     num: 7, title: "\u0e1a\u0e17\u0e2d\u0e48\u0e32\u0e19\u0e17\u0e35\u0e48 2: \u0e01\u0e32\u0e23\u0e40\u0e14\u0e34\u0e19\u0e17\u0e32\u0e07\u0e43\u0e19\u0e27\u0e34\u0e17\u0e22\u0e32\u0e40\u0e02\u0e15\u0e21\u0e2b\u0e32\u0e27\u0e34\u0e17\u0e22\u0e32\u0e25\u0e31\u0e22",
     html: '<p><button type="button" class="lms-tts-btn" onclick="u12Speak(\'Kampus universiti sangat luas dan mempunyai banyak bangunan. Bagi pelajar baharu, bertanya jalan ialah kemahiran harian yang sangat berguna. Dari pintu utama, pelajar boleh berjalan lurus ke hadapan selama tiga minit sehingga sampai ke bulatan tengah. Di sebelah kiri bulatan ialah perpustakaan besar, manakala di sebelah kanan ialah dewan kuliah utama. Sekiranya pelajar ingin ke kantin, mereka hanya perlu melintas melalui jejantas di belakang perpustakaan.\',1.0,0.9)">\ud83d\udd0a</button> '
       + 'Kampus universiti sangat luas dan mempunyai banyak bangunan. Bagi pelajar baharu, bertanya jalan ialah kemahiran harian yang sangat berguna. Dari pintu utama, pelajar boleh berjalan lurus ke hadapan selama tiga minit sehingga sampai ke bulatan tengah. Di sebelah kiri bulatan ialah perpustakaan besar, manakala di sebelah kanan ialah dewan kuliah utama. Sekiranya pelajar ingin ke kantin, mereka hanya perlu melintas melalui jejantas di belakang perpustakaan.</p>'
       + '<p style="color:#475569;font-size:0.93em;"><b>\u0e04\u0e33\u0e41\u0e1b\u0e25:</b> \u0e27\u0e34\u0e17\u0e22\u0e32\u0e40\u0e02\u0e15\u0e21\u0e2b\u0e32\u0e27\u0e34\u0e17\u0e22\u0e32\u0e25\u0e31\u0e22\u0e01\u0e27\u0e49\u0e32\u0e07\u0e21\u0e32\u0e01\u0e41\u0e25\u0e30\u0e21\u0e35\u0e2b\u0e25\u0e32\u0e22\u0e2d\u0e32\u0e04\u0e32\u0e23 \u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a\u0e19\u0e31\u0e01\u0e28\u0e36\u0e01\u0e29\u0e32\u0e43\u0e2b\u0e21\u0e48 \u0e01\u0e32\u0e23\u0e16\u0e32\u0e21\u0e17\u0e32\u0e07\u0e40\u0e1b\u0e47\u0e19\u0e17\u0e31\u0e01\u0e29\u0e30\u0e0a\u0e35\u0e27\u0e34\u0e15\u0e1b\u0e23\u0e30\u0e08\u0e33\u0e27\u0e31\u0e19\u0e17\u0e35\u0e48\u0e21\u0e35\u0e1b\u0e23\u0e30\u0e42\u0e22\u0e0a\u0e19\u0e4c\u0e21\u0e32\u0e01 \u0e08\u0e32\u0e01\u0e1b\u0e23\u0e30\u0e15\u0e39\u0e2b\u0e25\u0e31\u0e01\u0e2a\u0e32\u0e21\u0e32\u0e23\u0e16\u0e40\u0e14\u0e34\u0e19\u0e15\u0e23\u0e07\u0e44\u0e1b\u0e14\u0e49\u0e32\u0e19\u0e2b\u0e19\u0e49\u0e32\u0e2a\u0e32\u0e21\u0e19\u0e32\u0e17\u0e35\u0e08\u0e19\u0e16\u0e36\u0e07\u0e27\u0e07\u0e40\u0e27\u0e35\u0e22\u0e19\u0e01\u0e25\u0e32\u0e07 \u0e14\u0e49\u0e32\u0e19\u0e0b\u0e49\u0e32\u0e22\u0e02\u0e2d\u0e07\u0e27\u0e07\u0e40\u0e27\u0e35\u0e22\u0e19\u0e04\u0e37\u0e2d\u0e2b\u0e2d\u0e2a\u0e21\u0e38\u0e14\u0e43\u0e2b\u0e0d\u0e48 \u0e2a\u0e48\u0e27\u0e19\u0e14\u0e49\u0e32\u0e19\u0e02\u0e27\u0e32\u0e04\u0e37\u0e2d\u0e2d\u0e32\u0e04\u0e32\u0e23\u0e1a\u0e23\u0e23\u0e22\u0e32\u0e22\u0e2b\u0e25\u0e31\u0e01 \u0e2b\u0e32\u0e01\u0e15\u0e49\u0e2d\u0e07\u0e01\u0e32\u0e23\u0e44\u0e1b\u0e42\u0e23\u0e07\u0e2d\u0e32\u0e2b\u0e32\u0e23 \u0e40\u0e1e\u0e35\u0e22\u0e07\u0e40\u0e14\u0e34\u0e19\u0e02\u0e49\u0e32\u0e21\u0e2a\u0e30\u0e1e\u0e32\u0e19\u0e25\u0e2d\u0e22\u0e14\u0e49\u0e32\u0e19\u0e2b\u0e25\u0e31\u0e07\u0e2b\u0e2d\u0e2a\u0e21\u0e38\u0e14</p>'
   });
-  // Pages 8-13: Vocabulary 30 words (5 words per page = 6 pages)
   for (var p = 0; p < 6; p++) {
     var chunk = U12_VOCAB.slice(p * 5, (p + 1) * 5);
     var vHtml = '<div class="lms-vocab-grid">';
@@ -1140,7 +1080,6 @@ function u12BuildPages() {
     vHtml += '<div style="text-align:center;margin-top:12px;" class="lms-no-print"><button type="button" class="lms-btn-3d lms-btn-primary" onclick="u12Speak(\'' + allWords.join(', ') + '\',1.0,0.85)">\ud83d\udd0a \u0e2d\u0e48\u0e32\u0e19\u0e2d\u0e2d\u0e01\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e04\u0e33\u0e28\u0e31\u0e1e\u0e17\u0e4c\u0e17\u0e31\u0e49\u0e07\u0e2b\u0e21\u0e14\u0e43\u0e19\u0e2b\u0e19\u0e49\u0e32\u0e19\u0e35\u0e49</button></div>';
     pages.push({ num: 8 + p, title: "\u0e04\u0e33\u0e28\u0e31\u0e1e\u0e17\u0e4c Kosa Kata \u0e0a\u0e38\u0e14\u0e17\u0e35\u0e48 " + (p + 1) + " (\u0e04\u0e33\u0e17\u0e35\u0e48 " + (p * 5 + 1) + "\u2013" + (p * 5 + 5) + ")", html: vHtml });
   }
-  // Page 14: Common Phrases (8 sentences)
   var phHtml = '<table class="lms-table"><tr><th>\u0e1f\u0e31\u0e07</th><th>\u0e1b\u0e23\u0e30\u0e42\u0e22\u0e04/\u0e2a\u0e33\u0e19\u0e27\u0e19\u0e21\u0e25\u0e32\u0e22\u0e39 (Ayat dan Ungkapan)</th><th>\u0e04\u0e27\u0e32\u0e21\u0e2b\u0e21\u0e32\u0e22\u0e20\u0e32\u0e29\u0e32\u0e44\u0e17\u0e22</th></tr>';
   for (var j = 0; j < U12_PHRASES.length; j++) {
     var pr = U12_PHRASES[j];
@@ -1149,8 +1088,6 @@ function u12BuildPages() {
   }
   phHtml += '</table>';
   pages.push({ num: 14, title: "\u0e1b\u0e23\u0e30\u0e42\u0e22\u0e04\u0e41\u0e25\u0e30\u0e2a\u0e33\u0e19\u0e27\u0e19\u0e17\u0e35\u0e48\u0e43\u0e0a\u0e49\u0e1a\u0e48\u0e2d\u0e22 (8 \u0e1b\u0e23\u0e30\u0e42\u0e22\u0e04)", html: phHtml });
-
-  // Page 15: Part of Speech Reference Table
   pages.push({
     num: 15, title: "\u0e15\u0e32\u0e23\u0e32\u0e07\u0e15\u0e31\u0e27\u0e22\u0e48\u0e2d\u0e0a\u0e19\u0e34\u0e14\u0e02\u0e2d\u0e07\u0e04\u0e33\u0e15\u0e32\u0e21\u0e2b\u0e25\u0e31\u0e01 Tatabahasa Dewan",
     html: '<table class="lms-table"><tr><th>\u0e15\u0e31\u0e27\u0e22\u0e48\u0e2d</th><th>\u0e0a\u0e19\u0e34\u0e14\u0e02\u0e2d\u0e07\u0e04\u0e33 (\u0e44\u0e17\u0e22)</th><th>\u0e44\u0e27\u0e22\u0e32\u0e01\u0e23\u0e13\u0e4c\u0e21\u0e25\u0e32\u0e22\u0e39 (Tatabahasa)</th></tr>'
@@ -1161,8 +1098,6 @@ function u12BuildPages() {
       + '<tr><td>\u0e1a. / \u0e2a\u0e31\u0e19.</td><td>\u0e04\u0e33\u0e1a\u0e38\u0e1e\u0e1a\u0e17 / \u0e04\u0e33\u0e2a\u0e31\u0e19\u0e18\u0e32\u0e19</td><td>Kata Sendi Nama / Kata Hubung</td></tr>'
       + '<tr><td>\u0e25\u0e19. / \u0e2d\u0e19\u0e38. / \u0e2d.</td><td>\u0e25\u0e31\u0e01\u0e29\u0e13\u0e30\u0e19\u0e32\u0e21 / \u0e2d\u0e19\u0e38\u0e20\u0e32\u0e04 / \u0e2d\u0e38\u0e17\u0e32\u0e19</td><td>Penjodoh Bilangan / Partikel / Seru</td></tr></table>'
   });
-
-  // Page 16: Common Errors 1-4
   pages.push({
     num: 16, title: "\u0e02\u0e49\u0e2d\u0e04\u0e27\u0e23\u0e23\u0e30\u0e27\u0e31\u0e07\u0e02\u0e2d\u0e07\u0e19\u0e31\u0e01\u0e28\u0e36\u0e01\u0e29\u0e32\u0e44\u0e17\u0e22 (Nota Kesalahan Umum 1\u20134)",
     html: '<ol style="line-height:1.85;">'
@@ -1171,7 +1106,6 @@ function u12BuildPages() {
       + '<li><b>\u0e27\u0e32\u0e07\u0e04\u0e33\u0e27\u0e48\u0e32 sebelah \u0e1c\u0e34\u0e14\u0e15\u0e33\u0e41\u0e2b\u0e19\u0e48\u0e07:</b> \u0e15\u0e49\u0e2d\u0e07\u0e43\u0e0a\u0e49 <i>di sebelah kanan</i> (\u0e02\u0e49\u0e32\u0e07\u0e02\u0e27\u0e32) \u0e44\u0e21\u0e48\u0e43\u0e0a\u0e48 <i>di kanan sebelah</i></li>'
       + '<li><b>\u0e43\u0e0a\u0e49 pusing \u0e01\u0e31\u0e1a jalan \u0e43\u0e19\u0e04\u0e27\u0e32\u0e21\u0e2b\u0e21\u0e32\u0e22\u0e40\u0e25\u0e35\u0e49\u0e22\u0e27:</b> \u0e40\u0e25\u0e35\u0e49\u0e22\u0e27\u0e43\u0e2b\u0e49\u0e43\u0e0a\u0e49 <i>belok</i> \u0e2a\u0e48\u0e27\u0e19 <i>pusing balik</i> \u0e43\u0e0a\u0e49\u0e40\u0e21\u0e37\u0e48\u0e2d\u0e01\u0e25\u0e31\u0e1a\u0e23\u0e16</li></ol>'
   });
-  // Page 17: Common Errors 5-8
   pages.push({
     num: 17, title: "\u0e02\u0e49\u0e2d\u0e04\u0e27\u0e23\u0e23\u0e30\u0e27\u0e31\u0e07\u0e02\u0e2d\u0e07\u0e19\u0e31\u0e01\u0e28\u0e36\u0e01\u0e29\u0e32\u0e44\u0e17\u0e22 (Nota Kesalahan Umum 5\u20138)",
     html: '<ol start="5" style="line-height:1.85;">'
@@ -1180,7 +1114,6 @@ function u12BuildPages() {
       + '<li><b>\u0e25\u0e37\u0e21\u0e40\u0e02\u0e35\u0e22\u0e19\u0e41\u0e22\u0e01 di \u0e17\u0e35\u0e48\u0e1a\u0e2d\u0e01\u0e2a\u0e16\u0e32\u0e19\u0e17\u0e35\u0e48:</b> \u0e15\u0e49\u0e2d\u0e07\u0e40\u0e02\u0e35\u0e22\u0e19 <i>di hadapan</i>, <i>di belakang</i> (\u0e40\u0e27\u0e49\u0e19\u0e27\u0e23\u0e23\u0e04\u0e40\u0e2a\u0e21\u0e2d \u0e44\u0e21\u0e48\u0e40\u0e02\u0e35\u0e22\u0e19\u0e15\u0e34\u0e14\u0e01\u0e31\u0e19)</li>'
       + '<li><b>\u0e2a\u0e31\u0e1a\u0e2a\u0e19 lampu isyarat \u0e01\u0e31\u0e1a lampu jalan:</b> \u0e44\u0e1f\u0e08\u0e23\u0e32\u0e08\u0e23\u0e04\u0e37\u0e2d <i>lampu isyarat</i> \u0e2a\u0e48\u0e27\u0e19 <i>lampu jalan</i> \u0e04\u0e37\u0e2d\u0e44\u0e1f\u0e2a\u0e48\u0e2d\u0e07\u0e2a\u0e27\u0e48\u0e32\u0e07\u0e23\u0e34\u0e21\u0e16\u0e19\u0e19</li></ol>'
   });
-  // Page 18: Review & Summary
   pages.push({
     num: 18, title: "\u0e17\u0e1a\u0e17\u0e27\u0e19\u0e40\u0e19\u0e37\u0e49\u0e2d\u0e2b\u0e32\u0e41\u0e25\u0e30\u0e2a\u0e23\u0e38\u0e1b\u0e1a\u0e17\u0e40\u0e23\u0e35\u0e22\u0e19",
     html: '<p><b>\u0e42\u0e04\u0e23\u0e07\u0e2a\u0e23\u0e49\u0e32\u0e07\u0e2a\u0e33\u0e04\u0e31\u0e0d\u0e17\u0e35\u0e48\u0e43\u0e0a\u0e49\u0e1a\u0e48\u0e2d\u0e22:</b></p><ul>'
@@ -1188,14 +1121,12 @@ function u12BuildPages() {
       + '<li>\u0e1a\u0e2d\u0e01\u0e17\u0e32\u0e07: <i>Jalan terus</i> \u2192 <i>Belok ke kiri/kanan</i> \u2192 <i>Selepas lampu isyarat</i></li>'
       + '<li>\u0e23\u0e30\u0e1a\u0e38\u0e15\u0e33\u0e41\u0e2b\u0e19\u0e48\u0e07\u0e2a\u0e38\u0e14\u0e17\u0e49\u0e32\u0e22: <i>Terletak di sebelah [kiri/kanan], berhampiran [\u0e08\u0e38\u0e14\u0e2a\u0e31\u0e07\u0e40\u0e01\u0e15]</i></li></ul>'
   });
-  // Page 19: Memory Techniques
   pages.push({
     num: 19, title: "\u0e40\u0e17\u0e04\u0e19\u0e34\u0e04\u0e01\u0e32\u0e23\u0e08\u0e33 (Mnemonic Techniques)",
     html: '<ul><li><b>\u0e08\u0e33\u0e2a\u0e39\u0e15\u0e23 D-K-D:</b> <b>D</b>i = <b>D</b>i-tempat (\u0e2d\u0e22\u0e39\u0e48\u0e01\u0e31\u0e1a\u0e17\u0e35\u0e48), <b>K</b>e = \u0e40\u0e04\u0e25\u0e37\u0e48\u0e2d\u0e19\u0e44\u0e1b (\u0e17\u0e34\u0e28\u0e17\u0e32\u0e07), <b>D</b>ari = \u0e15\u0e49\u0e19\u0e17\u0e32\u0e07</li>'
       + '<li><b>\u0e08\u0e31\u0e1a\u0e04\u0e39\u0e48\u0e2a\u0e35\u0e1b\u0e49\u0e32\u0e22\u0e21\u0e32\u0e40\u0e25\u0e40\u0e0b\u0e35\u0e22:</b> \u0e2a\u0e35\u0e19\u0e49\u0e33\u0e40\u0e07\u0e34\u0e19 = \u0e16\u0e19\u0e19\u0e17\u0e31\u0e48\u0e27\u0e44\u0e1b, \u0e2a\u0e35\u0e40\u0e02\u0e35\u0e22\u0e27 = \u0e17\u0e32\u0e07\u0e14\u0e48\u0e27\u0e19 (\u0e08\u0e33\u0e27\u0e48\u0e32\u0e40\u0e02\u0e35\u0e22\u0e27=\u0e17\u0e32\u0e07\u0e42\u0e25\u0e48\u0e07\u0e44\u0e1b\u0e44\u0e27)</li>'
       + '<li><b>\u0e04\u0e39\u0e48\u0e15\u0e23\u0e07\u0e02\u0e49\u0e32\u0e21:</b> kiri (\u0e0b\u0e49\u0e32\u0e22) \u2194 kanan (\u0e02\u0e27\u0e32) | jauh (\u0e44\u0e01\u0e25) \u2194 dekat (\u0e43\u0e01\u0e25\u0e49) | hadapan (\u0e2b\u0e19\u0e49\u0e32) \u2194 belakang (\u0e2b\u0e25\u0e31\u0e07)</li></ul>'
   });
-  // Page 20: Bibliography (10 sources)
   pages.push({
     num: 20, title: "\u0e1a\u0e23\u0e23\u0e13\u0e32\u0e19\u0e38\u0e01\u0e23\u0e21 (Bibliografi 10 \u0e41\u0e2b\u0e25\u0e48\u0e07)",
     html: '<ol style="font-size:0.88em;line-height:1.7;">'
@@ -1215,7 +1146,6 @@ function u12BuildPages() {
 
 var U12_PAGES = u12BuildPages();
 
-// 20 Interactive Assessment Items (tagged with cat + pages for Smart Diagnostic)
 var U12_QUIZ_ITEMS = [
   {id:"Q01", cat:"vocab", pages:[8,9], type:"mc", q:"\u0e04\u0e33\u0e27\u0e48\u0e32 \"simpang\" \u0e2b\u0e21\u0e32\u0e22\u0e16\u0e36\u0e07\u0e2d\u0e30\u0e44\u0e23?", o:["\u0e17\u0e32\u0e07\u0e41\u0e22\u0e01","\u0e2a\u0e30\u0e1e\u0e32\u0e19","\u0e27\u0e07\u0e40\u0e27\u0e35\u0e22\u0e19","\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e44\u0e1f\u0e08\u0e23\u0e32\u0e08\u0e23"], e:"simpang \u0e2b\u0e21\u0e32\u0e22\u0e16\u0e36\u0e07 \u0e17\u0e32\u0e07\u0e41\u0e22\u0e01 \u0e2a\u0e48\u0e27\u0e19 jembatan \u0e04\u0e37\u0e2d \u0e2a\u0e30\u0e1e\u0e32\u0e19 \u0e41\u0e25\u0e30 bulatan \u0e04\u0e37\u0e2d \u0e27\u0e07\u0e40\u0e27\u0e35\u0e22\u0e19"},
   {id:"Q02", cat:"vocab", pages:[8,10], type:"mc", q:"\u0e04\u0e33\u0e43\u0e14\u0e2b\u0e21\u0e32\u0e22\u0e16\u0e36\u0e07 \"\u0e17\u0e32\u0e07\u0e40\u0e14\u0e35\u0e22\u0e27 (\u0e27\u0e31\u0e19\u0e40\u0e27\u0e22\u0e4c)\"?", o:["sehala","bulatan","jejantas","seberang"], e:"jalan sehala \u0e2b\u0e21\u0e32\u0e22\u0e16\u0e36\u0e07 \u0e16\u0e19\u0e19\u0e40\u0e14\u0e34\u0e19\u0e23\u0e16\u0e17\u0e32\u0e07\u0e40\u0e14\u0e35\u0e22\u0e27"},
@@ -1239,23 +1169,6 @@ var U12_QUIZ_ITEMS = [
   {id:"Q20", cat:"usage", pages:[4,5,14], type:"mc", q:"\u0e02\u0e49\u0e2d\u0e43\u0e14\u0e2d\u0e18\u0e34\u0e1a\u0e32\u0e22\u0e23\u0e30\u0e22\u0e30\u0e17\u0e32\u0e07\u0e44\u0e14\u0e49\u0e0a\u0e31\u0e14\u0e40\u0e08\u0e19\u0e41\u0e25\u0e30\u0e40\u0e2b\u0e21\u0e32\u0e30\u0e2a\u0e21\u0e17\u0e35\u0e48\u0e2a\u0e38\u0e14?", o:["Tidak jauh, berjalan kaki kira-kira lima minit.","Jauh di sana mungkin ada.","Sangat pergi jauh.","Dekat dengan belakang kanan."], e:"\u0e01\u0e32\u0e23\u0e1a\u0e2d\u0e01\u0e40\u0e27\u0e25\u0e32\u0e40\u0e14\u0e34\u0e19\u0e2b\u0e23\u0e37\u0e2d\u0e23\u0e30\u0e22\u0e30\u0e17\u0e32\u0e07\u0e0a\u0e48\u0e27\u0e22\u0e43\u0e2b\u0e49\u0e1c\u0e39\u0e49\u0e16\u0e32\u0e21\u0e40\u0e02\u0e49\u0e32\u0e43\u0e08\u0e44\u0e14\u0e49\u0e0a\u0e31\u0e14\u0e40\u0e08\u0e19\u0e17\u0e35\u0e48\u0e2a\u0e38\u0e14"}
 ];
 
-var U12_SURVEY_Q = [
-  "1. \u0e40\u0e19\u0e37\u0e49\u0e2d\u0e2b\u0e32\u0e1a\u0e17\u0e40\u0e23\u0e35\u0e22\u0e19\u0e2b\u0e19\u0e48\u0e27\u0e22\u0e17\u0e35\u0e48 12 \u0e21\u0e35\u0e04\u0e27\u0e32\u0e21\u0e0a\u0e31\u0e14\u0e40\u0e08\u0e19\u0e41\u0e25\u0e30\u0e40\u0e02\u0e49\u0e32\u0e43\u0e08\u0e07\u0e48\u0e32\u0e22",
-  "2. \u0e04\u0e33\u0e28\u0e31\u0e1e\u0e17\u0e4c\u0e41\u0e25\u0e30\u0e1b\u0e23\u0e30\u0e42\u0e22\u0e04\u0e15\u0e31\u0e27\u0e2d\u0e22\u0e48\u0e32\u0e07 4 \u0e23\u0e39\u0e1b\u0e41\u0e1a\u0e1a\u0e0a\u0e48\u0e27\u0e22\u0e1e\u0e31\u0e12\u0e19\u0e32\u0e04\u0e27\u0e32\u0e21\u0e40\u0e02\u0e49\u0e32\u0e43\u0e08\u0e44\u0e14\u0e49\u0e14\u0e35",
-  "3. \u0e1a\u0e17\u0e2a\u0e19\u0e17\u0e19\u0e32\u0e41\u0e25\u0e30\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e2d\u0e48\u0e32\u0e19 ms-MY \u0e21\u0e35\u0e04\u0e27\u0e32\u0e21\u0e0a\u0e31\u0e14\u0e40\u0e08\u0e19\u0e40\u0e2b\u0e21\u0e32\u0e30\u0e2a\u0e21",
-  "4. \u0e1a\u0e17\u0e2d\u0e48\u0e32\u0e19\u0e21\u0e35\u0e04\u0e27\u0e32\u0e21\u0e22\u0e32\u0e27\u0e41\u0e25\u0e30\u0e23\u0e30\u0e14\u0e31\u0e1a\u0e04\u0e27\u0e32\u0e21\u0e22\u0e32\u0e01\u0e40\u0e2b\u0e21\u0e32\u0e30\u0e2a\u0e21",
-  "5. \u0e04\u0e33\u0e2d\u0e18\u0e34\u0e1a\u0e32\u0e22\u0e02\u0e49\u0e2d\u0e04\u0e27\u0e23\u0e23\u0e30\u0e27\u0e31\u0e07 (Nota Kesalahan Umum) \u0e21\u0e35\u0e1b\u0e23\u0e30\u0e42\u0e22\u0e0a\u0e19\u0e4c\u0e15\u0e48\u0e2d\u0e01\u0e32\u0e23\u0e40\u0e23\u0e35\u0e22\u0e19",
-  "6. \u0e23\u0e39\u0e1b\u0e41\u0e1a\u0e1a\u0e2b\u0e19\u0e49\u0e32\u0e40\u0e27\u0e47\u0e1a\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19\u0e07\u0e48\u0e32\u0e22\u0e1a\u0e19\u0e21\u0e37\u0e2d\u0e16\u0e37\u0e2d\u0e41\u0e25\u0e30\u0e04\u0e2d\u0e21\u0e1e\u0e34\u0e27\u0e40\u0e15\u0e2d\u0e23\u0e4c",
-  "7. \u0e1b\u0e38\u0e48\u0e21\u0e1b\u0e23\u0e31\u0e1a\u0e02\u0e19\u0e32\u0e14\u0e15\u0e31\u0e27\u0e2d\u0e31\u0e01\u0e29\u0e23\u0e0a\u0e48\u0e27\u0e22\u0e43\u0e2b\u0e49\u0e01\u0e32\u0e23\u0e2d\u0e48\u0e32\u0e19\u0e2a\u0e30\u0e14\u0e27\u0e01\u0e02\u0e36\u0e49\u0e19",
-  "8. \u0e23\u0e30\u0e1a\u0e1a\u0e1b\u0e25\u0e14\u0e25\u0e47\u0e2d\u0e01\u0e15\u0e32\u0e21\u0e25\u0e33\u0e14\u0e31\u0e1a (Pre \u2192 Self-study \u2192 Practice \u2192 Post) \u0e0a\u0e48\u0e27\u0e22\u0e08\u0e31\u0e14\u0e23\u0e30\u0e40\u0e1a\u0e35\u0e22\u0e1a\u0e01\u0e32\u0e23\u0e40\u0e23\u0e35\u0e22\u0e19",
-  "9. \u0e41\u0e1a\u0e1a\u0e17\u0e14\u0e2a\u0e2d\u0e1a\u0e40\u0e0a\u0e34\u0e07\u0e42\u0e15\u0e49\u0e15\u0e2d\u0e1a\u0e21\u0e35\u0e04\u0e27\u0e32\u0e21\u0e2b\u0e25\u0e32\u0e01\u0e2b\u0e25\u0e32\u0e22\u0e41\u0e25\u0e30\u0e17\u0e49\u0e32\u0e17\u0e32\u0e22",
-  "10. \u0e23\u0e30\u0e1a\u0e1a Smart Diagnostic \u0e0a\u0e48\u0e27\u0e22\u0e43\u0e2b\u0e49\u0e23\u0e39\u0e49\u0e08\u0e38\u0e14\u0e2d\u0e48\u0e2d\u0e19\u0e17\u0e35\u0e48\u0e15\u0e49\u0e2d\u0e07\u0e17\u0e1a\u0e17\u0e27\u0e19",
-  "11. \u0e1b\u0e38\u0e48\u0e21\u0e01\u0e23\u0e30\u0e42\u0e14\u0e14\u0e44\u0e1b\u0e17\u0e1a\u0e17\u0e27\u0e19\u0e2b\u0e19\u0e49\u0e32\u0e1a\u0e17\u0e40\u0e23\u0e35\u0e22\u0e19\u0e17\u0e33\u0e07\u0e32\u0e19\u0e2a\u0e30\u0e14\u0e27\u0e01",
-  "12. \u0e23\u0e30\u0e1a\u0e1a\u0e40\u0e1e\u0e25\u0e07\u0e1b\u0e23\u0e30\u0e01\u0e2d\u0e1a\u0e0a\u0e48\u0e27\u0e22\u0e2a\u0e23\u0e49\u0e32\u0e07\u0e1a\u0e23\u0e23\u0e22\u0e32\u0e01\u0e32\u0e28\u0e01\u0e32\u0e23\u0e40\u0e23\u0e35\u0e22\u0e19\u0e23\u0e39\u0e49",
-  "13. \u0e01\u0e32\u0e23\u0e2d\u0e2d\u0e01\u0e40\u0e01\u0e35\u0e22\u0e23\u0e15\u0e34\u0e1a\u0e31\u0e15\u0e23\u0e2d\u0e2d\u0e19\u0e44\u0e25\u0e19\u0e4c\u0e0a\u0e48\u0e27\u0e22\u0e2a\u0e23\u0e49\u0e32\u0e07\u0e41\u0e23\u0e07\u0e08\u0e39\u0e07\u0e43\u0e08\u0e43\u0e19\u0e01\u0e32\u0e23\u0e40\u0e23\u0e35\u0e22\u0e19",
-  "14. \u0e04\u0e27\u0e32\u0e21\u0e1e\u0e36\u0e07\u0e1e\u0e2d\u0e43\u0e08\u0e42\u0e14\u0e22\u0e23\u0e27\u0e21\u0e15\u0e48\u0e2d\u0e1a\u0e17\u0e40\u0e23\u0e35\u0e22\u0e19\u0e2d\u0e2d\u0e19\u0e44\u0e25\u0e19\u0e4c\u0e2b\u0e19\u0e48\u0e27\u0e22\u0e17\u0e35\u0e48 12"
-];
-
 function u12Shuffle(arr) {
   var a = arr.slice();
   for (var i = a.length - 1; i > 0; i--) {
@@ -1266,7 +1179,7 @@ function u12Shuffle(arr) {
 }
 
 function u12ShowView(viewId) {
-  var views = ["u12-home-view", "u12-study-view", "u12-quiz-view", "u12-survey-view"];
+  var views = ["u12-home-view", "u12-study-view", "u12-quiz-view"];
   for (var i = 0; i < views.length; i++) {
     var el = document.getElementById(views[i]);
     if (el) {
@@ -1290,23 +1203,6 @@ function u12UpdateGateUI() {
   bStudy.className = "lms-gate-btn " + (!p.preDone ? "lms-locked" : (p.studyDone ? "lms-done" : ""));
   bPrac.className = "lms-gate-btn " + (!p.studyDone ? "lms-locked" : (p.practiceDone ? "lms-done" : ""));
   bPost.className = "lms-gate-btn " + (!p.practiceDone ? "lms-locked" : (p.bestPostScore >= U12_MIN_PASS_SCORE ? "lms-done" : ""));
-
-  var tDisp = document.getElementById("u12-timer-display");
-  if (tDisp) tDisp.textContent = "\u23f1\ufe0f \u0e40\u0e27\u0e25\u0e32\u0e40\u0e23\u0e35\u0e22\u0e19\u0e2a\u0e30\u0e2a\u0e21: " + u12FormatTime(u12State.studySec || p.studySec || 0);
-}
-
-function u12StartStudyTimer() {
-  var sid = u12State.studentId || u12GetLastUser().id;
-  var p = u12GetProgress(sid);
-  if (u12State.studySec < (p.studySec || 0)) u12State.studySec = p.studySec || 0;
-  clearInterval(u12State.studyTimer);
-  u12State.studyTimer = setInterval(function() {
-    if (!document.hidden) {
-      u12State.studySec++;
-      var tDisp = document.getElementById("u12-timer-display");
-      if (tDisp) tDisp.textContent = "\u23f1\ufe0f \u0e40\u0e27\u0e25\u0e32\u0e40\u0e23\u0e35\u0e22\u0e19\u0e2a\u0e30\u0e2a\u0e21: " + u12FormatTime(u12State.studySec);
-    }
-  }, 1000);
 }
 
 function u12RenderPage(num) {
@@ -1363,7 +1259,6 @@ function u12OpenStudy(pageNum) {
   }
   u12ShowView("u12-study-view");
   u12RenderPage(pageNum || 1);
-  u12StartStudyTimer();
 }
 
 function u12OpenQuiz(stage) {
@@ -1371,7 +1266,7 @@ function u12OpenQuiz(stage) {
   var sid = u12State.studentId || last.id;
   var p = u12GetProgress(sid);
   if (stage === "Practice" && !p.studyDone) {
-    alert("\u0e01\u0e23\u0e38\u0e13\u0e32\u0e40\u0e23\u0e35\u0e22\u0e19\u0e14\u0e49\u0e27\u0e22\u0e15\u0e19\u0e40\u0e2d\u0e07\u0e04\u0e23\u0e1a 20 \u0e2b\u0e19\u0e49\u0e32\u0e41\u0e25\u0e30\u0e01\u0e14\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e40\u0e27\u0e25\u0e32\u0e40\u0e23\u0e35\u0e22\u0e19\u0e43\u0e19\u0e2b\u0e19\u0e49\u0e32 20 \u0e01\u0e48\u0e2d\u0e19\u0e17\u0e33 Practice \u0e04\u0e23\u0e31\u0e1a");
+    alert("\u0e01\u0e23\u0e38\u0e13\u0e32\u0e40\u0e23\u0e35\u0e22\u0e19\u0e14\u0e49\u0e27\u0e22\u0e15\u0e19\u0e40\u0e2d\u0e07\u0e04\u0e23\u0e1a 20 \u0e2b\u0e19\u0e49\u0e32\u0e41\u0e25\u0e30\u0e01\u0e14\u0e1b\u0e25\u0e14\u0e25\u0e47\u0e2d\u0e01\u0e43\u0e19\u0e2b\u0e19\u0e49\u0e32 20 \u0e01\u0e48\u0e2d\u0e19\u0e17\u0e33 Practice \u0e04\u0e23\u0e31\u0e1a");
     return;
   }
   if (stage === "Post-test" && !p.practiceDone) {
@@ -1522,7 +1417,6 @@ function u12ResetSeq(qid) {
 }
 
 function u12SubmitQuiz() {
-  // Smart Scroll Validation
   for (var i = 0; i < u12State.quizShuffled.length; i++) {
     var q = u12State.quizShuffled[i];
     if (u12State.answers[q.id] === undefined) {
@@ -1590,11 +1484,11 @@ function u12SubmitQuiz() {
     device: u12GetDevice()
   });
 
-  u12RenderSummary(score, wrong, cats, p);
+  u12RenderSummary(score, wrong, cats);
   u12UpdateGateUI();
 }
 
-function u12RenderSummary(score, wrong, cats, p) {
+function u12RenderSummary(score, wrong, cats) {
   var area = document.getElementById("u12-result-area");
   var pct = Math.round((score / 20) * 100);
   var encMsg = pct >= 80 ? "Cemerlang! Teruskan usaha anda." : "Jangan putus asa, cuba lagi ya! Tiada istilah terlambat untuk belajar.";
@@ -1606,7 +1500,6 @@ function u12RenderSummary(score, wrong, cats, p) {
     + '<button type="button" class="lms-btn-3d lms-btn-primary" onclick="u12Speak(\'' + encMsg + '\',1.0,0.9)">\ud83d\udd0a \u0e1f\u0e31\u0e07\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e43\u0e2b\u0e49\u0e01\u0e33\u0e25\u0e31\u0e07\u0e43\u0e08 (ms-MY)</button>'
     + '</div>';
 
-  // Smart Diagnostic only for Practice & Post-test (Pre-test hides detailed answers)
   if (u12State.stage !== "Pre-test") {
     html += '<h3 style="margin-top:16px;">\ud83d\udcca Smart Diagnostic \u0e23\u0e32\u0e22\u0e17\u0e31\u0e01\u0e29\u0e30 4 \u0e14\u0e49\u0e32\u0e19</h3><div class="lms-diag-grid">';
     var keys = ["vocab", "grammar", "reading", "usage"];
@@ -1626,39 +1519,11 @@ function u12RenderSummary(score, wrong, cats, p) {
     html += '<div class="lms-ok-box">\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e04\u0e30\u0e41\u0e19\u0e19 Pre-test \u0e40\u0e23\u0e35\u0e22\u0e1a\u0e23\u0e49\u0e2d\u0e22\u0e41\u0e25\u0e49\u0e27 (\u0e23\u0e30\u0e1a\u0e1a\u0e0b\u0e48\u0e2d\u0e19\u0e40\u0e09\u0e25\u0e22\u0e25\u0e30\u0e40\u0e2d\u0e35\u0e22\u0e14\u0e43\u0e19\u0e14\u0e48\u0e32\u0e19 Pre-test)</div>';
   }
 
-  // E-Certificate check on Post-test
-  if (u12State.stage === "Post-test") {
-    var totalStudy = p.studySec || u12State.studySec || 0;
-    if (score >= U12_MIN_PASS_SCORE && totalStudy >= U12_MIN_STUDY_SEC) {
-      var vid = "PNU-104-" + U12_UNIT_CODE + "-" + u12State.studentId + "-" + Math.floor(1000 + Math.random() * 9000);
-      var today = new Date();
-      var thDate = today.toLocaleDateString("th-TH", { day:"numeric", month:"long", year:"numeric" });
-      var myDate = today.toLocaleDateString("ms-MY", { day:"numeric", month:"long", year:"numeric" });
-      u12SendPayload({
-        action: "Certificate",
-        verifyId: vid,
-        studentId: u12State.studentId,
-        fullName: u12State.fullName,
-        lesson: U12_LESSON,
-        preScore: "-",
-        postScore: score,
-        selfStudySec: totalStudy
-      });
-      html += '<div style="margin-top:14px;text-align:center;">'
-        + '<button type="button" class="lms-btn-3d lms-btn-success" onclick="u12PrintCert(\'' + vid + '\',' + score + ',\'' + thDate + '\',\'' + myDate + '\')">\ud83c\udf93 \u0e23\u0e31\u0e1a\u0e40\u0e01\u0e35\u0e22\u0e23\u0e15\u0e34\u0e1a\u0e31\u0e15\u0e23\u0e2d\u0e34\u0e40\u0e25\u0e47\u0e01\u0e17\u0e23\u0e2d\u0e19\u0e34\u0e01\u0e2a\u0e4c (E-Certificate)</button>'
-        + '</div>';
-    } else {
-      html += '<div class="lms-error-box">\u0e40\u0e01\u0e13\u0e11\u0e4c\u0e23\u0e31\u0e1a\u0e40\u0e01\u0e35\u0e22\u0e23\u0e15\u0e34\u0e1a\u0e31\u0e15\u0e23: \u0e04\u0e30\u0e41\u0e19\u0e19 Post-test \u2265 16/20 (\u0e44\u0e14\u0e49 ' + score + '/20) \u0e41\u0e25\u0e30\u0e40\u0e27\u0e25\u0e32\u0e40\u0e23\u0e35\u0e22\u0e19\u0e2a\u0e30\u0e2a\u0e21 \u2265 30 \u0e19\u0e32\u0e17\u0e35 (\u0e2a\u0e30\u0e2a\u0e21 ' + Math.floor(totalStudy / 60) + ' \u0e19\u0e32\u0e17\u0e35)</div>';
-    }
-  }
-
   html += '<div style="margin-top:14px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">';
   if (u12State.stage === "Pre-test") {
     html += '<button type="button" class="lms-btn-3d lms-btn-primary" onclick="u12OpenStudy(1)">\u27a1\ufe0f \u0e44\u0e1b\u0e22\u0e31\u0e07\u0e1a\u0e17\u0e40\u0e23\u0e35\u0e22\u0e19 20 \u0e2b\u0e19\u0e49\u0e32</button>';
   } else if (u12State.stage === "Practice") {
     html += '<button type="button" class="lms-btn-3d lms-btn-primary" onclick="u12OpenQuiz(\'Post-test\')">\u27a1\ufe0f \u0e44\u0e1b\u0e22\u0e31\u0e07 Post-test</button>';
-  } else {
-    html += '<button type="button" class="lms-btn-3d lms-btn-secondary" onclick="u12ShowView(\'u12-survey-view\')">\ud83d\udcca \u0e17\u0e33\u0e41\u0e1a\u0e1a\u0e2a\u0e2d\u0e1a\u0e16\u0e32\u0e21\u0e04\u0e27\u0e32\u0e21\u0e1e\u0e36\u0e07\u0e1e\u0e2d\u0e43\u0e08 (14 \u0e02\u0e49\u0e2d)</button>';
   }
   html += '<button type="button" class="lms-btn-3d lms-btn-outline" onclick="u12ShowView(\'u12-home-view\')">\u2b06\ufe0f \u0e02\u0e36\u0e49\u0e19\u0e44\u0e1b\u0e22\u0e31\u0e07\u0e2b\u0e19\u0e49\u0e32\u0e40\u0e21\u0e19\u0e39\u0e14\u0e49\u0e32\u0e19\u0e1a\u0e19</button>';
   html += '</div>';
@@ -1668,81 +1533,7 @@ function u12RenderSummary(score, wrong, cats, p) {
   area.classList.remove("lms-hidden");
 }
 
-function u12PrintCert(vid, score, thDate, myDate) {
-  var box = document.getElementById("u12-cert-print-area");
-  var app = document.getElementById("u12app");
-  box.innerHTML = '<div class="lms-cert-box">'
-    + '<h2 style="color:#0f766e;">\u0e40\u0e01\u0e35\u0e22\u0e23\u0e15\u0e34\u0e1a\u0e31\u0e15\u0e23\u0e2d\u0e34\u0e40\u0e25\u0e47\u0e01\u0e17\u0e23\u0e2d\u0e19\u0e34\u0e01\u0e2a\u0e4c (E-Certificate)</h2>'
-    + '<p>\u0e23\u0e32\u0e22\u0e27\u0e34\u0e0a\u0e32 11-034-104 \u0e01\u0e32\u0e23\u0e43\u0e0a\u0e49\u0e20\u0e32\u0e29\u0e32\u0e21\u0e25\u0e32\u0e22\u0e39\u0e43\u0e19\u0e0a\u0e35\u0e27\u0e34\u0e15\u0e1b\u0e23\u0e30\u0e08\u0e33\u0e27\u0e31\u0e19 (Malay for Daily Life)</p>'
-    + '<h1 style="margin:14px 0;color:#0f172a;">' + u12State.fullName + '</h1>'
-    + '<p>\u0e23\u0e2b\u0e31\u0e2a\u0e19\u0e31\u0e01\u0e28\u0e36\u0e01\u0e29\u0e32: ' + u12State.studentId + '</p>'
-    + '<p>\u0e44\u0e14\u0e49\u0e1c\u0e48\u0e32\u0e19\u0e01\u0e32\u0e23\u0e28\u0e36\u0e01\u0e29\u0e32\u0e41\u0e25\u0e30\u0e17\u0e14\u0e2a\u0e2d\u0e1a <b>' + U12_LESSON + '</b> \u0e14\u0e49\u0e27\u0e22\u0e04\u0e30\u0e41\u0e19\u0e19 <b>' + score + '/20</b></p>'
-    + '<p>\u0e27\u0e31\u0e19\u0e17\u0e35\u0e48: ' + thDate + ' / ' + myDate + '</p>'
-    + '<p style="font-size:0.85em;color:#475569;">\u0e23\u0e2b\u0e31\u0e2a\u0e15\u0e23\u0e27\u0e08\u0e2a\u0e2d\u0e1a: <b>' + vid + '</b></p>'
-    + '</div>';
-  app.classList.add("lms-printing-cert");
-  setTimeout(function() {
-    window.print();
-    app.classList.remove("lms-printing-cert");
-  }, 200);
-}
-
-function u12BuildSurvey() {
-  var c = document.getElementById("u12-survey-list");
-  if (!c) return;
-  var html = "";
-  for (var i = 0; i < U12_SURVEY_Q.length; i++) {
-    html += '<div style="padding:8px 0;border-bottom:1px solid #e2e8f0;" id="u12-sq-' + (i + 1) + '">';
-    html += '<div style="font-weight:600;margin-bottom:4px;">' + U12_SURVEY_Q[i] + '</div>';
-    for (var s = 1; s <= 5; s++) {
-      html += '<label style="margin-right:14px;cursor:pointer;"><input type="radio" name="u12_q' + (i + 1) + '" value="' + s + '" /> ' + s + '</label>';
-    }
-    html += '</div>';
-  }
-  c.innerHTML = html;
-}
-
-function u12SubmitSurvey() {
-  var ratings = [];
-  var sum = 0;
-  for (var i = 1; i <= 14; i++) {
-    var sel = document.querySelector('input[name="u12_q' + i + '"]:checked');
-    if (!sel) {
-      var el = document.getElementById("u12-sq-" + i);
-      if (el) el.scrollIntoView({ behavior:"smooth", block:"center" });
-      alert("\u0e01\u0e23\u0e38\u0e13\u0e32\u0e15\u0e2d\u0e1a\u0e41\u0e1a\u0e1a\u0e2a\u0e2d\u0e1a\u0e16\u0e32\u0e21\u0e02\u0e49\u0e2d\u0e17\u0e35\u0e48 " + i + " \u0e43\u0e2b\u0e49\u0e04\u0e23\u0e1a\u0e04\u0e23\u0e31\u0e1a");
-      return;
-    }
-    var v = Number(sel.value);
-    ratings.push(v);
-    sum += v;
-  }
-  var mean = (sum / 14).toFixed(2);
-  var last = u12GetLastUser();
-  var payload = {
-    action: "Survey",
-    testType: "Survey",
-    studentId: u12State.studentId || last.id || "",
-    fullName: u12State.fullName || last.name || "",
-    lesson: U12_LESSON,
-    ratings: ratings,
-    scores: ratings,
-    meanScore: parseFloat(mean),
-    comment: (document.getElementById("u12-survey-comment").value || "").trim(),
-    device: u12GetDevice()
-  };
-  for (var k = 0; k < 14; k++) payload["q" + (k + 1)] = ratings[k];
-
-  u12SendPayload(payload, function(ok) {
-    document.getElementById("u12-survey-status").innerHTML = ok
-      ? '<div class="lms-ok-box">\u2705 \u0e2a\u0e48\u0e07\u0e41\u0e1a\u0e1a\u0e2a\u0e2d\u0e1a\u0e16\u0e32\u0e21\u0e40\u0e23\u0e35\u0e22\u0e1a\u0e23\u0e49\u0e2d\u0e22\u0e41\u0e25\u0e49\u0e27 (\u0e04\u0e48\u0e32\u0e40\u0e09\u0e25\u0e35\u0e48\u0e22 ' + mean + ')</div>'
-      : '<div class="lms-error-box">\u26a0\ufe0f \u0e40\u0e19\u0e47\u0e15\u0e2b\u0e25\u0e38\u0e14 \u0e40\u0e01\u0e47\u0e1a\u0e41\u0e1a\u0e1a\u0e2a\u0e2d\u0e1a\u0e16\u0e32\u0e21\u0e44\u0e27\u0e49\u0e43\u0e19\u0e04\u0e34\u0e27\u0e2a\u0e33\u0e23\u0e2d\u0e07\u0e41\u0e25\u0e49\u0e27</div>';
-  });
-}
-
-// Init
 (function() {
-  u12BuildSurvey();
   u12UpdateQueueUI();
   u12UpdateGateUI();
 
@@ -1758,71 +1549,66 @@ function u12SubmitSurvey() {
   document.getElementById("u12-prev-page").onclick = function() { u12RenderPage(u12State.currentPage - 1); };
   document.getElementById("u12-next-page").onclick = function() { u12RenderPage(u12State.currentPage + 1); };
   document.getElementById("u12-export-pdf-btn").onclick = u12ExportAllPDF;
-  document.getElementById("u12-start-quiz-btn").onclick = u12StartQuiz;
-  document.getElementById("u12-submit-quiz-btn").onclick = u12SubmitQuiz;
-  document.getElementById("u12-submit-survey-btn").onclick = u12SubmitSurvey;
-  document.getElementById("u12-sync-btn").onclick = u12SyncFromSheet;
 
   document.getElementById("u12-finish-study-btn").onclick = function() {
-    clearInterval(u12State.studyTimer);
     var last = u12GetLastUser();
     var sid = u12State.studentId || last.id;
-    var sname = u12State.fullName || last.name;
+    if (!sid) {
+      alert("\u0e01\u0e23\u0e38\u0e13\u0e32\u0e17\u0e33 Pre-test \u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e23\u0e30\u0e1a\u0e38\u0e23\u0e2b\u0e31\u0e2a\u0e19\u0e31\u0e01\u0e28\u0e36\u0e01\u0e29\u0e32\u0e01\u0e48\u0e2d\u0e19\u0e04\u0e23\u0e31\u0e1a");
+      return;
+    }
     var p = u12GetProgress(sid);
     p.studyDone = true;
-    p.studySec = u12State.studySec > 0 ? u12State.studySec : 1;
-    u12SaveProgress(sid, sname, p);
+    u12SaveProgress(sid, last.name || "", p);
     u12SendPayload({
+      submissionId: "u12_study_" + sid + "_" + Date.now(),
       studentId: sid,
-      fullName: sname,
+      fullName: last.name || sid,
       lesson: U12_LESSON,
       testType: "Self-study",
       score: 20,
       total: 20,
-      timeSpentSec: p.studySec,
+      timeSpentSec: 1,
       attempt: 1,
-      wrongItems: "Completed 20/20 pages",
+      wrongItems: "Completed 20 pages",
       device: u12GetDevice()
     });
     u12UpdateGateUI();
-    alert("\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e40\u0e27\u0e25\u0e32\u0e40\u0e23\u0e35\u0e22\u0e19\u0e40\u0e23\u0e35\u0e22\u0e1a\u0e23\u0e49\u0e2d\u0e22\u0e41\u0e25\u0e30\u0e1b\u0e25\u0e14\u0e25\u0e47\u0e2d\u0e01\u0e14\u0e48\u0e32\u0e19 Practice \u0e41\u0e25\u0e49\u0e27\u0e04\u0e23\u0e31\u0e1a!");
+    alert("\u0e1b\u0e25\u0e14\u0e25\u0e47\u0e2d\u0e01\u0e14\u0e48\u0e32\u0e19 Practice \u0e40\u0e23\u0e35\u0e22\u0e1a\u0e23\u0e49\u0e2d\u0e22\u0e41\u0e25\u0e49\u0e27!");
     u12OpenQuiz("Practice");
   };
 
-  // Background audio
+  document.getElementById("u12-start-quiz-btn").onclick = u12StartQuiz;
+  document.getElementById("u12-submit-quiz-btn").onclick = u12SubmitQuiz;
+  document.getElementById("u12-sync-btn").onclick = u12SyncFromSheet;
+
   var bgAudio = document.getElementById("u12-bg-audio");
   var bgBtn = document.getElementById("u12-bg-toggle");
   var bgVol = document.getElementById("u12-bg-vol");
-  bgAudio.volume = 0.25;
-  bgBtn.onclick = function() {
-    if (bgAudio.paused) {
-      bgAudio.play().catch(function() {});
-      bgBtn.textContent = "\u23f8\ufe0f \u0e1b\u0e34\u0e14\u0e40\u0e1e\u0e25\u0e07";
-    } else {
-      bgAudio.pause();
-      bgBtn.textContent = "\u25b6\ufe0f \u0e40\u0e1b\u0e34\u0e14\u0e40\u0e1e\u0e25\u0e07";
-    }
-  };
-  bgVol.oninput = function() { bgAudio.volume = Number(bgVol.value); };
+  if (bgAudio && bgBtn) {
+    bgAudio.volume = 0.25;
+    bgVol.oninput = function() { bgAudio.volume = parseFloat(bgVol.value); };
+    bgBtn.onclick = function() {
+      if (bgAudio.paused) {
+        bgAudio.play().catch(function() {});
+        bgBtn.textContent = "\u23f8\ufe0f \u0e1b\u0e34\u0e14\u0e40\u0e1e\u0e25\u0e07";
+      } else {
+        bgAudio.pause();
+        bgBtn.textContent = "\u25b6\ufe0f \u0e40\u0e1b\u0e34\u0e14\u0e40\u0e1e\u0e25\u0e07";
+      }
+    };
+  }
 
-  // Font resizer
-  var app = document.getElementById("u12app");
-  document.getElementById("u12-fs-down").onclick = function() {
-    u12State.fontScale = Math.max(0, u12State.fontScale - 1);
-    app.setAttribute("data-font-scale", String(u12State.fontScale));
-  };
-  document.getElementById("u12-fs-reset").onclick = function() {
-    u12State.fontScale = 1;
-    app.setAttribute("data-font-scale", "1");
-  };
-  document.getElementById("u12-fs-up").onclick = function() {
-    u12State.fontScale = Math.min(3, u12State.fontScale + 1);
-    app.setAttribute("data-font-scale", String(u12State.fontScale));
-  };
-  document.getElementById("u12-fs-min").onclick = function() {
-    document.getElementById("u12-font-float").classList.toggle("lms-min");
-  };
+  var appEl = document.getElementById("u12app");
+  var ff = document.getElementById("u12-font-float");
+  function setScale(s) {
+    u12State.fontScale = Math.max(0, Math.min(3, s));
+    appEl.setAttribute("data-font-scale", String(u12State.fontScale));
+  }
+  document.getElementById("u12-fs-down").onclick = function() { setScale(u12State.fontScale - 1); };
+  document.getElementById("u12-fs-reset").onclick = function() { setScale(1); };
+  document.getElementById("u12-fs-up").onclick = function() { setScale(u12State.fontScale + 1); };
+  document.getElementById("u12-fs-min").onclick = function() { ff.classList.toggle("lms-min"); };
 })();
-
 /*]]>*/</script>
 </div>
