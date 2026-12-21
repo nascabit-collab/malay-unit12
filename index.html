@@ -1336,34 +1336,81 @@
       }
     }
     clearInterval(quizTimer);
-    var score = 0; var wrong = [];
-    var cats = { vocab:{ok:0,tot:0,pages:[8,13],lbl:"\u0e04\u0e33\u0e28\u0e31\u0e1e\u0e17\u0e4c"}, grammar:{ok:0,tot:0,pages:[3,17],lbl:"\u0e44\u0e27\u0e22\u0e32\u0e01\u0e23\u0e13\u0e4c"}, reading:{ok:0,tot:0,pages:[6,7],lbl:"\u0e01\u0e32\u0e23\u0e2d\u0e48\u0e32\u0e19"}, usage:{ok:0,tot:0,pages:[4,14],lbl:"\u0e01\u0e32\u0e23\u0e43\u0e0a\u0e49\u0e20\u0e32\u0e29\u0e32"} };
+
+    var score = 0;
+    var wrong = [];
+    var cats = {
+      vocab:{ok:0,tot:0,pages:[8,13],lbl:"\u0e04\u0e33\u0e28\u0e31\u0e1e\u0e17\u0e4c"},
+      grammar:{ok:0,tot:0,pages:[3,17],lbl:"\u0e44\u0e27\u0e22\u0e32\u0e01\u0e23\u0e13\u0e4c"},
+      reading:{ok:0,tot:0,pages:[6,7],lbl:"\u0e01\u0e32\u0e23\u0e2d\u0e48\u0e32\u0e19"},
+      usage:{ok:0,tot:0,pages:[4,14],lbl:"\u0e01\u0e32\u0e23\u0e43\u0e0a\u0e49\u0e20\u0e32\u0e29\u0e32"}
+    };
+
+    /* 1. คำนวณเวลาตอบคำถามรายข้อ Q01-Q20 สำหรับแท็บ Item_Response_Times */
+    var itemTimesMap = {};
+    var sumItemSec = 0;
+    var longestQ = "Q01";
+    var longestSec = -1;
+
     activeQuestions.forEach(function(q) {
       var ok = (q.type === "seq") ? (userAnswers[q.id] === q.correctSeq) : q.opts[userAnswers[q.id]].isCorrect;
       cats[q.cat].tot++;
       if (ok) { score++; cats[q.cat].ok++; } else { wrong.push(q.id); }
+
+      var sec = itemDurations[q.id] || 1;
+      itemTimesMap[q.id] = sec;
+      sumItemSec += sec;
+      if (sec > longestSec) {
+        longestSec = sec;
+        longestQ = q.id;
+      }
     });
+
+    var avgSecPerItem = Number((sumItemSec / activeQuestions.length).toFixed(1));
+    var longestItemStr = longestQ + " (" + longestSec + "s)";
+
     var sid = document.getElementById("u12-sid").value.trim();
     var fname = document.getElementById("u12-fname").value.trim();
     var p = u12GetProgress(sid);
     if (currentStage === "Pre-test") p.preDone = true;
     if (currentStage === "Practice") p.pracDone = true;
-    if (currentStage === "Post-test") { p.postDone = true; p.postScore = Math.max(p.postScore || 0, score); p.bestPostScore = p.postScore; }
+    if (currentStage === "Post-test") {
+      p.postDone = true;
+      p.postScore = Math.max(p.postScore || 0, score);
+      p.bestPostScore = p.postScore;
+    }
     p.coins = (p.coins || 0) + (score * 5);
     u12SaveProgress(sid, fname, p);
+
     var dev = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? "Mobile" : "Desktop";
+    var finalTotalSec = Math.max(1, quizSeconds);
+
+    /* 2. ส่งข้อมูลครบทุกฟิลด์รวม itemTimes ไปที่ Google Apps Script */
     sendToSheets({
       submissionId: makeSubmissionId(sid, currentStage),
-      studentId: sid, fullName: fname, lesson: LESSON_NAME, testType: currentStage,
-      score: score, total: 20, timeSpentSec: Math.max(1, quizSeconds), attempt: 1,
-      wrongItems: wrong.length ? wrong.join(", ") : "None", device: dev
+      studentId: sid,
+      fullName: fname,
+      lesson: LESSON_NAME,
+      testType: currentStage,
+      score: score,
+      total: 20,
+      timeSpentSec: finalTotalSec,
+      attempt: 1,
+      wrongItems: wrong.length ? wrong.join(", ") : "None",
+      device: dev,
+      /* ฟิลด์สำหรับแท็บ Item_Response_Times */
+      avgSecPerItem: avgSecPerItem,
+      longestItem: longestItemStr,
+      itemTimes: itemTimesMap
     });
+
     if (score >= PASS_SCORE) playCheerEffect();
 
     var pct = Math.round(score / 20 * 100);
     var sumHtml = '<div class="lms-card" style="text-align:center;background:#f0fdfa;border:2px solid #0f766e;">' +
       '<h2>\u0e2a\u0e23\u0e38\u0e1b\u0e1c\u0e25 ' + currentStage + ': ' + score + ' / 20 (' + pct + '%)</h2>' +
-      '<p><b>' + (pct >= 80 ? "Cemerlang! \u0e22\u0e2d\u0e14\u0e40\u0e22\u0e35\u0e48\u0e22\u0e21\u0e21\u0e32\u0e01!" : "Jangan putus asa, cuba lagi ya!") + '</b></p>';
+      '<p><b>' + (pct >= 80 ? "Cemerlang! \u0e22\u0e2d\u0e14\u0e40\u0e22\u0e35\u0e48\u0e22\u0e21\u0e21\u0e32\u0e01!" : "Jangan putus asa, cuba lagi ya!") + '</b></p>' +
+      '<p style="font-size:13px;color:#475569;">⏱️ เวลาเฉลี่ยต่อข้อ: <b>' + avgSecPerItem + ' วินาที</b> | ข้อที่ใช้เวลานานสุด: <b>' + longestItemStr + '</b></p>';
     if (currentStage !== "Pre-test") {
       Object.keys(cats).forEach(function(k) {
         var c = cats[k]; var cp = Math.round(c.ok / c.tot * 100);
